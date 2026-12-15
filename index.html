@@ -11,10 +11,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cogitator">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 36 11v18L20 38 4 29V11z' fill='%230a0c0f' stroke='%238ecbff' stroke-width='2.5'/%3E%3Ccircle cx='20' cy='20' r='8' fill='none' stroke='%238ecbff' stroke-width='2.5'/%3E%3Cpath d='M20 20V14M20 20l4 3' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Chakra+Petch:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" crossorigin="anonymous">
 <style>
 :root{
   color-scheme:dark;
@@ -481,6 +483,108 @@ label.set-row{cursor:pointer}
 @media(max-width:980px){.p-title small,.p-keys{display:none}.nudge{grid-column:1/-1;justify-content:flex-start;margin-top:6px!important}.p-tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.p-tools::-webkit-scrollbar{display:none}.p-tools>*{flex:none}}
 @media(max-width:560px){.p-next{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ----- faction picture button, codex ----- */
+.fh-pic{position:relative;padding:0;border:0;background:none;border-radius:14px;line-height:0;cursor:pointer;flex:none}
+.fh-pic .fh-emb{transition:transform .2s,filter .2s}
+.fh-emb.own{object-fit:cover;border-radius:12px;border:1px solid rgba(var(--fc-rgb),.45)}
+.cx-pe{position:absolute;right:-4px;bottom:-4px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--panel3);border:1px solid var(--line3);color:var(--ink);opacity:.85;transition:opacity .15s,transform .15s;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.cx-pe .i{width:14px;height:14px}
+.fh-pic:hover .cx-pe,.cx-pic:hover .cx-pe,.fh-pic:focus-visible .cx-pe,.cx-pic:focus-visible .cx-pe{opacity:1;transform:scale(1.08);border-color:rgba(var(--accent-rgb),.7)}
+.fh-pic:hover .fh-emb{transform:scale(1.03)}
+.fh-acts{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:560px){.fh-acts{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.fh-acts>*{padding:0 10px}.fh-acts>.pri{grid-column:1/-1;order:-1}}
+.fhead>div:not(.fh-acts){flex:1 1 200px}
+@media(max-width:560px){.cx-kinds{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.cx-kinds::-webkit-scrollbar{display:none}.cx-kinds button{flex:none}}
+.ico.md{width:52px;height:52px;border-radius:9px;font-size:17px}
+.ico.xl{width:112px;height:112px;border-radius:14px;font-size:30px}
+.cx-tools .search{max-width:none;flex:1 1 260px}
+.cx-src{color:var(--ink3);font-size:13px;margin:0 0 14px}
+.cx-sec{margin:0 0 26px}
+.cx-sec:not(:has(.cx-card:not([hidden]))){display:none}
+.cx-none{display:none}
+.cx-all:not(:has(.cx-card:not([hidden]))) .cx-none{display:block}
+.cx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.cx-card{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 70%),var(--panel);color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s,transform .15s}
+.cx-card:hover,.cx-card:focus-visible{border-color:rgba(var(--accent-rgb),.5);background:linear-gradient(180deg,rgba(var(--accent-rgb),.07),transparent 70%),var(--panel)}
+.cx-card[hidden]{display:none}
+.cx-b{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.cx-b b{font-family:var(--display);font-weight:600;font-size:15.5px;line-height:1.2}
+.cx-b small{color:var(--ink3);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-m{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:13px;margin-top:3px}
+.cx-head{display:flex;gap:20px;align-items:flex-start;padding:18px;margin-bottom:16px}
+.cx-pic{position:relative;padding:0;border:0;background:none;border-radius:16px;line-height:0;cursor:pointer;flex:none}
+.cx-pic .ico.xl{border-color:rgba(var(--fc-rgb),.55);box-shadow:0 12px 30px -10px rgba(var(--fc-rgb),.6)}
+.cx-hb{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}
+.cx-hb .h1{margin:0}
+.cx-hb .sub{margin:-6px 0 0}
+.cx-hm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.cx-acts{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0}
+.cx-cols{columns:2 380px;column-gap:16px}
+.cx-blk{break-inside:avoid;margin:0 0 16px;padding:14px 16px}
+.cx-blk h2{font-family:var(--display);font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin:0 0 12px}
+.cx-h3{font-family:var(--display);font-size:14px;font-weight:600;color:var(--ink);margin:14px 0 8px}
+.cx-h3:first-child{margin-top:0}
+.cx-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:0}
+.cx-st{padding:8px 10px;border-radius:10px;background:var(--field);border:1px solid var(--line)}
+.cx-st dt{color:var(--ink3);font-size:12.5px}
+.cx-st dd{margin:2px 0 0;font-family:var(--mono);font-size:17px;color:var(--ink)}
+.cx-st small{display:block;color:var(--ink3);font-size:12px}
+.cx-dmg{display:flex;flex-direction:column;gap:9px;margin:0}
+.cx-dmg>div{display:grid;grid-template-columns:minmax(90px,30%) 1fr;align-items:center;gap:10px}
+.cx-dmg dt{color:var(--ink2);font-size:14px}
+.cx-dmg dd{margin:0;display:flex;align-items:center;gap:8px}
+.cx-bar{position:relative;flex:1;height:8px;border-radius:99px;background:var(--field);border:1px solid var(--line);overflow:hidden}
+.cx-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:99px}
+.cx-bar i.r{background:rgba(var(--accent-rgb),.35);border-radius:0 99px 99px 0}
+.cx-dn{font-family:var(--mono);font-size:13px;color:var(--ink);min-width:3.2em;text-align:right}
+.cx-dw{font-size:12.5px;min-width:5.5em;color:var(--ink3)}
+.cx-dw.w-excellent{color:var(--ok)}.cx-dw.w-good{color:#a6e36b}.cx-dw.w-fair{color:var(--warn)}.cx-dw.w-poor{color:var(--bad)}
+.cx-tw{overflow-x:auto;margin:0 -4px;padding:0 4px}
+.cx-tbl{border-collapse:collapse;width:100%;font-size:14px}
+.cx-tbl th,.cx-tbl td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.cx-tbl thead th{color:var(--ink3);font-weight:500;font-size:12.5px}
+.cx-tbl tbody th{font-weight:600;color:var(--ink);white-space:normal;min-width:110px}
+.cx-tbl td{font-family:var(--mono);color:var(--ink)}
+.cx-tbl tbody tr:last-child>*{border-bottom:0}
+.cx-opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cx-opt{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:var(--field);border:1px solid var(--line)}
+.cx-oi{line-height:0;flex:none}
+.cx-ob{flex:1;min-width:0}
+.cx-ob b{font-family:var(--display);font-weight:600;font-size:15px}
+.cx-ob b a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(var(--accent-rgb),.4)}
+.cx-ob b a:hover{color:var(--accent)}
+.cx-ob p{margin:4px 0 0;color:var(--ink2);font-size:14px;line-height:1.45}
+.cx-or{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:13px;flex:none;max-width:42%;text-align:right}
+.cx-meta{color:var(--ink3);font-size:12.5px}
+.cx-fx{display:flex;flex-wrap:wrap;gap:5px}
+.cx-fx span{padding:2px 8px;border-radius:6px;background:rgba(var(--accent-rgb),.09);border:1px solid rgba(var(--accent-rgb),.22);color:var(--ink);font-size:13px}
+p.cx-req{color:var(--ink3);font-size:13px}
+.cx-desc{margin:0 0 8px;color:var(--ink2);line-height:1.5}
+.cx-links{display:flex;flex-wrap:wrap;gap:8px}
+.cx-ln{display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border-radius:999px;background:var(--field);border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-size:14px}
+span.cx-ln{padding-left:10px}
+a.cx-ln:hover{border-color:rgba(var(--accent-rgb),.55)}
+.cx-ln .ico.sm{border-radius:50%}
+.cx-ctrs{display:flex;flex-direction:column;gap:6px}
+.cx-ctr.good .cx-h3{color:var(--ok)}
+.cx-ctr.bad .cx-h3{color:var(--bad)}
+@media(max-width:560px){
+  .cx-head{flex-direction:column;align-items:center;text-align:center;padding:16px 14px}
+  .cx-hm,.cx-acts,.cx-head .chips{justify-content:center}
+  .cx-grid{grid-template-columns:1fr}
+  .cx-opt{flex-wrap:wrap}
+  .cx-or{max-width:none;width:100%;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;text-align:left;padding-left:64px}
+  .cx-opt:not(:has(.cx-oi)) .cx-or{padding-left:0}
+  .cx-blk{padding:12px}
+}
+/* settings: app card */
+.set-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.set-ok{display:inline-flex;align-items:center;gap:7px;color:var(--ok);font-weight:600}
+.set-ok .i{width:18px;height:18px}
+.off-state{margin-top:8px}
+.off-state small{color:var(--ink2)!important}
+.off-bar{display:block;height:6px;margin-top:6px;border-radius:99px;background:var(--field);border:1px solid var(--line);overflow:hidden;max-width:320px}
+.off-bar i{display:block;height:100%;background:var(--accent);transition:width .2s}
 </style>
 </head>
 <body>
@@ -833,6 +937,22 @@ const ALIASES = {
    --------------------------------------------------------------------- */
 const I18N = {
   en: {
+    codex: 'Codex', cx_sub: 'Units, commanders, buildings and research', cx_h: 'Commanders', cx_u: 'Units', cx_b: 'Buildings', cx_g: 'Upgrades', cx_r: 'Research', cx_all: 'All',
+    cx_search: 'Search the codex…', cx_src: 'Stats from metabot.gg · game build {b}', cx_loading: 'Loading stats…',
+    cx_unavail: 'Stats could not be loaded (the codex.json file sits next to the app on the hosted site). Pictures and costs still work.',
+    cx_stats: 'Stats', cx_dmg: 'Damage by target', cx_effect: 'Effect', cx_weapons: 'Weapons', cx_dps: 'Damage per second', cx_ab: 'Abilities', cx_wg: 'Wargear & upgrades',
+    cx_tiers: 'Tiers', cx_inc: 'Income', cx_mk: 'Produces', cx_ug: 'Upgrades', cx_rs: 'Research', cx_where: 'Where to get it', cx_by: 'Built by', cx_ctr: 'Counters',
+    cx_resAt: 'Available at:', cx_open: 'Open in the codex', cx_none: 'Nothing matches.', changeFacImg: 'Change the faction picture',
+    s_app: 'App', s_install: 'Install the app', s_installTxt: 'Opens full screen from your home screen or desktop, like a real app, and keeps working without internet.',
+    install: 'Install', installed: 'Installed: you are using the app.', installIOS: 'On iPhone / iPad: open this site in Safari, tap Share, then “Add to Home Screen”.',
+    installManual: 'Use your browser menu: “Install app” or “Add to Home screen”.', installNA: 'Installing needs the hosted site (https).',
+    s_full: 'Full screen', s_fullTxt: 'Hides the browser bars. Also in the live player.', fullOn: 'Full screen', fullOff: 'Exit full screen', fullNA: 'Not available in this browser. On iPhone, install the app instead.',
+    s_offline: 'Offline pictures', s_offlineTxt: 'Saves all {n} game pictures (about {mb}) in this browser’s storage on this device, so they still show without internet or if the website is down. This uses space on your device; you can delete them anytime.',
+    offDl: 'Download the pictures ({mb})', offDel: 'Delete offline pictures', offState: '{c} of {n} pictures saved on this device', offNone: 'Not downloaded: pictures come from the website.',
+    offProg: 'Downloading… {c} / {n}', offDone: 'Pictures saved on this device', offFail: '{n} pictures could not be downloaded. Try again.', offDeleted: 'Offline pictures deleted',
+    offNA: 'Not available here: open the hosted site (https) to keep pictures offline.', offUsage: 'Space used by this site on this device: {u}', offPersist: 'Protected from automatic clean-up by the browser.',
+    offConfirmT: 'Save the pictures on this device?', offConfirm: 'This downloads {n} pictures and keeps about {mb} in this browser’s storage on this device. You can delete them later in Settings.', offOk: 'Download',
+    appOffline: 'The app also opens without internet once it has been loaded here.',
     tagline: 'Dawn of War IV build orders', home: 'Home', journal: 'Journal', addBuild: 'Add build', settings: 'Settings',
     recent: 'Recent builds', factions: 'Factions', noRecent: 'No builds yet. Pick a faction below or add one.',
     nSteps: '{n} steps', nBuilds1: '1 build', nBuilds: '{n} builds', play: 'Play', playBuild: 'Play this build',
@@ -883,7 +1003,7 @@ const I18N = {
     s_scroll: 'Keep the current step in view', s_timeline: 'Default timing', s_timelineTxt: 'For builds with two timing columns, like the metabot.gg ones.',
     tlFirst: '1st column (base income)', tlSecond: '2nd column (2 points + 1 node)',
     s_images: 'Images', s_unitImg: 'Unit images', s_unitImgTxt: 'Show an icon for each unit, building and upgrade.', s_srcImg: 'Production building', s_srcImgTxt: 'Show the building each unit comes from.',
-    s_remote: 'Load images from metabot.gg', s_remoteTxt: 'Needs internet. When off or unreachable, generated icons are shown. Your own images always win.',
+    s_remote: 'Game pictures', s_remoteTxt: 'Unit, building and faction pictures from the game (they come with the app, metabot.gg as backup). When off, generated icons are shown. Your own pictures always win.',
     s_factionImgs: 'Faction tiles', s_factionImgsTxt: 'Use your own artwork on the home screen tiles. Tip: click any unit icon on a build page to change its picture.',
     change: 'Change', reset2: 'Reset',
     s_theme: 'Theme', s_themeMode: 'Colours', s_themeTxt: 'By default each faction has its own colour. Custom uses yours everywhere.', themeFaction: 'Faction colours', themeCustom: 'Custom',
@@ -895,7 +1015,7 @@ const I18N = {
     confirmResetAll: 'Erase every build, journal entry and setting on this device?', defaultsRestored: 'Default builds restored', erased: 'All data erased',
     s_about: 'About', aboutTxt: 'Fan-made and unofficial. Default builds, game data and pictures come from metabot.gg (opening guides by Dakota Chinnick). Text format compatible with dow4builds.win. Warhammer 40,000 and Dawn of War belong to their owners.',
     shortcuts: 'Keyboard shortcuts during a match', k_space: 'Start the match / confirm the current step', k_undo: 'Undo the last confirmation', k_pause: 'Pause / resume',
-    k_size: 'Smaller / larger rows', k_nudge: 'Shift the timer by 1 second', k_note: 'Quick note', k_esc: 'Leave (the match keeps running)',
+    k_size: 'Smaller / larger rows', k_nudge: 'Shift the timer by 1 second', k_note: 'Quick note', k_full: 'Full screen', k_esc: 'Leave (the match keeps running)',
     imgTitle: 'Picture for {n}', imgUpload: 'Choose an image', imgUrl: 'or paste an image address (URL)', use: 'Use', imgReset: 'Back to default', imgSaved: 'Picture updated', imgHint: 'Pictures are saved in this browser.',
     storageFull: 'Storage is full: export a backup and remove some custom pictures.', storageOff: 'This browser blocks storage: changes will be lost when you close it.',
     mbName: '{f} opening · metabot.gg',
@@ -907,6 +1027,22 @@ const I18N = {
     keyHint: 'Shortcuts: Space confirm · Backspace undo · P pause · +/− size · N note',
   },
   fr: {
+    codex: 'Codex', cx_sub: 'Unités, commandants, bâtiments et recherches', cx_h: 'Commandants', cx_u: 'Unités', cx_b: 'Bâtiments', cx_g: 'Améliorations', cx_r: 'Recherches', cx_all: 'Tout',
+    cx_search: 'Chercher dans le codex…', cx_src: 'Statistiques de metabot.gg · version du jeu {b}', cx_loading: 'Chargement des statistiques…',
+    cx_unavail: 'Les statistiques n\'ont pas pu être chargées (le fichier codex.json est à côté de l\'appli sur le site hébergé). Les images et les coûts marchent quand même.',
+    cx_stats: 'Statistiques', cx_dmg: 'Dégâts par cible', cx_effect: 'Effet', cx_weapons: 'Armes', cx_dps: 'Dégâts par seconde', cx_ab: 'Capacités', cx_wg: 'Équipement et améliorations',
+    cx_tiers: 'Paliers', cx_inc: 'Revenus', cx_mk: 'Produit', cx_ug: 'Améliorations', cx_rs: 'Recherches', cx_where: 'Où l\'obtenir', cx_by: 'Construit par', cx_ctr: 'Contres',
+    cx_resAt: 'Disponible à :', cx_open: 'Ouvrir dans le codex', cx_none: 'Aucun résultat.', changeFacImg: 'Changer l\'image de la faction',
+    s_app: 'Application', s_install: 'Installer l\'application', s_installTxt: 'S\'ouvre en plein écran depuis l\'écran d\'accueil ou le bureau, comme une vraie appli, et continue de marcher sans internet.',
+    install: 'Installer', installed: 'Installée : tu utilises l\'appli.', installIOS: 'Sur iPhone / iPad : ouvre ce site dans Safari, touche Partager, puis « Sur l\'écran d\'accueil ».',
+    installManual: 'Passe par le menu du navigateur : « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».', installNA: 'L\'installation demande le site hébergé (https).',
+    s_full: 'Plein écran', s_fullTxt: 'Cache les barres du navigateur. Aussi dans le lecteur en direct.', fullOn: 'Plein écran', fullOff: 'Quitter le plein écran', fullNA: 'Pas disponible dans ce navigateur. Sur iPhone, installe plutôt l\'appli.',
+    s_offline: 'Images hors ligne', s_offlineTxt: 'Enregistre les {n} images du jeu (environ {mb}) dans le stockage de ce navigateur, sur cet appareil, pour qu\'elles s\'affichent même sans internet ou si le site ne marche pas. Ça utilise de l\'espace sur ton appareil ; tu peux les supprimer quand tu veux.',
+    offDl: 'Télécharger les images ({mb})', offDel: 'Supprimer les images hors ligne', offState: '{c} images sur {n} enregistrées sur cet appareil', offNone: 'Pas téléchargées : les images viennent du site web.',
+    offProg: 'Téléchargement… {c} / {n}', offDone: 'Images enregistrées sur cet appareil', offFail: '{n} images n\'ont pas pu être téléchargées. Réessaie.', offDeleted: 'Images hors ligne supprimées',
+    offNA: 'Pas disponible ici : ouvre le site hébergé (https) pour garder les images hors ligne.', offUsage: 'Espace utilisé par ce site sur cet appareil : {u}', offPersist: 'Protégées du nettoyage automatique du navigateur.',
+    offConfirmT: 'Enregistrer les images sur cet appareil ?', offConfirm: 'Ça télécharge {n} images et garde environ {mb} dans le stockage de ce navigateur, sur cet appareil. Tu pourras les supprimer plus tard dans les Paramètres.', offOk: 'Télécharger',
+    appOffline: 'L\'appli s\'ouvre aussi sans internet une fois chargée ici.',
     tagline: 'Build orders Dawn of War IV', home: 'Accueil', journal: 'Journal', addBuild: 'Ajouter un build', settings: 'Paramètres',
     recent: 'Builds récents', factions: 'Factions', noRecent: 'Aucun build pour l\'instant. Choisis une faction ou ajoutes-en un.',
     nSteps: '{n} étapes', nBuilds1: '1 build', nBuilds: '{n} builds', play: 'Jouer', playBuild: 'Jouer ce build',
@@ -957,7 +1093,7 @@ const I18N = {
     s_scroll: 'Garder l\'étape en cours visible', s_timeline: 'Timing par défaut', s_timelineTxt: 'Pour les builds à deux colonnes de timing, comme ceux de metabot.gg.',
     tlFirst: '1re colonne (revenu de base)', tlSecond: '2e colonne (2 points + 1 nœud)',
     s_images: 'Images', s_unitImg: 'Images des unités', s_unitImgTxt: 'Une icône pour chaque unité, bâtiment et amélioration.', s_srcImg: 'Bâtiment de production', s_srcImgTxt: 'Montrer le bâtiment d\'où vient chaque unité.',
-    s_remote: 'Charger les images depuis metabot.gg', s_remoteTxt: 'Nécessite internet. Désactivé ou inaccessible : des icônes générées s\'affichent. Tes propres images passent toujours en premier.',
+    s_remote: 'Images du jeu', s_remoteTxt: 'Images des unités, bâtiments et factions du jeu (fournies avec l\'appli, metabot.gg en secours). Désactivé : des icônes générées s\'affichent. Tes propres images passent toujours en premier.',
     s_factionImgs: 'Tuiles des factions', s_factionImgsTxt: 'Mets tes propres illustrations sur les tuiles de l\'accueil. Astuce : clique sur l\'icône d\'une unité dans un build pour changer son image.',
     change: 'Changer', reset2: 'Réinitialiser',
     s_theme: 'Thème', s_themeMode: 'Couleurs', s_themeTxt: 'Par défaut, chaque faction a sa couleur. Personnalisé applique les tiennes partout.', themeFaction: 'Couleurs de faction', themeCustom: 'Personnalisé',
@@ -969,7 +1105,7 @@ const I18N = {
     confirmResetAll: 'Effacer tous les builds, le journal et les réglages de cet appareil ?', defaultsRestored: 'Builds par défaut restaurés', erased: 'Toutes les données sont effacées',
     s_about: 'À propos', aboutTxt: 'Appli de fan, non officielle. Les builds par défaut, les données et les images viennent de metabot.gg (guides d\'ouverture de Dakota Chinnick). Format texte compatible avec dow4builds.win. Warhammer 40,000 et Dawn of War appartiennent à leurs propriétaires.',
     shortcuts: 'Raccourcis clavier en match', k_space: 'Lancer le match / confirmer l\'étape en cours', k_undo: 'Annuler la dernière confirmation', k_pause: 'Pause / reprise',
-    k_size: 'Lignes plus petites / plus grandes', k_nudge: 'Décaler le chrono d\'une seconde', k_note: 'Note rapide', k_esc: 'Quitter (le match continue)',
+    k_size: 'Lignes plus petites / plus grandes', k_nudge: 'Décaler le chrono d\'une seconde', k_note: 'Note rapide', k_full: 'Plein écran', k_esc: 'Quitter (le match continue)',
     imgTitle: 'Image pour {n}', imgUpload: 'Choisir une image', imgUrl: 'ou colle l\'adresse d\'une image (URL)', use: 'Utiliser', imgReset: 'Revenir au défaut', imgSaved: 'Image mise à jour', imgHint: 'Les images sont enregistrées dans ce navigateur.',
     storageFull: 'Stockage plein : exporte une sauvegarde et retire quelques images personnalisées.', storageOff: 'Ce navigateur bloque le stockage : tes changements seront perdus à la fermeture.',
     mbName: 'Ouverture {f} · metabot.gg',
@@ -1104,6 +1240,10 @@ const ICONS = {
   layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>', db: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
   palette: '<path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.5-.8 1.5-1.5 0-1.2-1-1.5-1-2.5s.8-1.5 1.8-1.5H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+  codex: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', shrink: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
+  install: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/>',
+  cloud: '<path d="M7 18.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 10a4.2 4.2 0 0 1-.6 8.5z"/><path d="M12 10.5v6M9.5 14l2.5 2.5 2.5-2.5"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>', bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', sort: '<path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/>',
 };
 const ic = (n, cls = '') => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ''}</svg>`;
@@ -1202,12 +1342,17 @@ function initials(n) {
 
 /* ----- pictures ----- */
 const badImg = new Set();
+/* Game pictures: copies in img/ next to the app, metabot.gg when a copy is missing. */
+const LOCAL_IMG = 'img/';
+const noLocal = new Set();
+const gameImg = (p) => (noLocal.has(p) ? MB : LOCAL_IMG) + p;
+const catImgPath = (e) => e.img.replace(/^c\//, 'cards/').replace(/^i\//, 'icons/') + '.webp';
 function itemKey(f, m, name) { return m ? 'item:' + f + ':' + m.e.id : 'name:' + f + ':' + norm(name); }
 function itemSrc(f, m, name) {
   const own = S.images[itemKey(f, m, name)];
   if (own) return own;
   if (!m || !S.settings.remoteImg) return null;
-  return MB + m.e.img.replace(/^c\//, 'cards/').replace(/^i\//, 'icons/') + '.webp';
+  return gameImg(catImgPath(m.e));
 }
 function icoHTML(f, m, name, kind, cls = '') {
   const src = itemSrc(f, m, name);
@@ -1218,9 +1363,15 @@ function icoHTML(f, m, name, kind, cls = '') {
 }
 function embHTML(f, cls = 'em') {
   if (!FACTIONS[f]) return fallbackEmblem('sm', cls);
-  const src = S.settings.remoteImg ? MB + 'factions/' + FACTIONS[f].slug + '.webp' : null;
+  const src = S.settings.remoteImg ? factionImg(f) : null;
   if (src && !badImg.has(src)) return `<img class="${cls}" src="${esc(src)}" alt="" decoding="async" data-emb="${f}">`;
   return fallbackEmblem(f, cls);
+}
+const factionImg = (f) => gameImg('factions/' + FACTIONS[f].slug + '.webp');
+/* The faction picture the player chose, else the game emblem. */
+function facPicHTML(f, cls) {
+  const own = S.images['faction:' + f];
+  return own ? `<img class="${cls} own" src="${esc(own)}" alt="" decoding="async" data-emb="${f}">` : embHTML(f, cls);
 }
 function producerHTML(f, m) {
   if (!S.settings.srcImg || !m || !m.e.from || !IDX[f]) return '';
@@ -1232,7 +1383,9 @@ function producerHTML(f, m) {
 document.addEventListener('error', (ev) => {
   const img = ev.target;
   if (!(img instanceof HTMLImageElement)) return;
-  badImg.add(img.getAttribute('src'));
+  const src = img.getAttribute('src') || '';
+  if (src.startsWith(LOCAL_IMG)) { const p = src.slice(LOCAL_IMG.length); noLocal.add(p); img.src = MB + p; return; }
+  badImg.add(src);
   if (img.dataset.fb != null) { const sp = img.parentElement; sp.classList.add('fb'); sp.textContent = img.dataset.fb; }
   else if (img.dataset.emb) { const tmp = document.createElement('div'); tmp.innerHTML = fallbackEmblem(img.dataset.emb, img.getAttribute('class') || 'em'); img.replaceWith(tmp.firstChild); }
   else if (img.dataset.hide != null) img.remove();
@@ -1255,7 +1408,8 @@ async function fileToDataURL(file, max = 720) {
 function costHTML(cost) {
   if (!cost) return '';
   const parts = RIDS.filter((r) => cost[r]).map((r) => {
-    const icon = RES[r].img && S.settings.remoteImg && !badImg.has(MB + RES[r].img + '.webp') ? `<img src="${MB + RES[r].img}.webp" alt="" width="16" height="16" data-hide>` : '<i></i>';
+    const rs = RES[r].img ? gameImg(RES[r].img + '.webp') : '';
+    const icon = rs && S.settings.remoteImg && !badImg.has(rs) ? `<img src="${rs}" alt="" width="16" height="16" data-hide>` : '<i></i>';
     return `<span class="res ${r}" title="${esc(resName(r))}">${icon}<b>${cost[r]}</b><em>${esc(resName(r))}</em></span>`;
   });
   return parts.length ? `<span class="cost">${parts.join('')}</span>` : '';
@@ -1897,7 +2051,7 @@ const fstyle = (f) => { const c = (FACTIONS[f] || {}).color || NEUTRAL; return `
 const bname = (b) => L(b.name) || t('untitled');
 const safeURL = (u) => { u = String(u ?? '').trim(); return /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : ''; };
 const locale = () => (lang() === 'fr' ? 'fr-FR' : 'en-GB');
-const mbSrc = (m) => (m ? MB + m.e.img.replace(/^c\//, 'cards/').replace(/^i\//, 'icons/') + '.webp' : null);
+const mbSrc = (m) => (m ? gameImg(catImgPath(m.e)) : null);
 const closeModals = () => modalStack.slice().forEach((m) => m.close());
 const joinAnd = (a) => (a.length < 2 ? a[0] || '' : a.slice(0, -1).join(', ') + ' ' + t('and') + ' ' + a[a.length - 1]);
 const secH = (title, extra = '') => `<div class="sec-h"><h2>${esc(title)}</h2><span class="rule"></span>${extra}</div>`;
@@ -1930,6 +2084,7 @@ function parseRoute() {
 }
 function go(hash) { if (location.hash === hash) route(true); else location.hash = hash; }
 let routeKey = '';
+const scrollMem = {};
 function route(keep) {
   if (/^#import=/.test(location.hash)) { handleImportLink(location.hash.slice(8)); return; }
   const r = parseRoute(), key = r.name + '-' + r.arg, same = key === routeKey;
@@ -1939,6 +2094,8 @@ function route(keep) {
     if (!/^(edit|new)-/.test(key)) S.draft = null;
     if (key !== 'entry-new') S.entryDraft = null;
   }
+  const prevName = S.route ? S.route.name : '';
+  if (!same && routeKey) scrollMem[routeKey] = window.scrollY;
   S.route = r; routeKey = key;
   document.body.dataset.view = r.name;
   const y = window.scrollY;
@@ -1951,8 +2108,8 @@ function route(keep) {
   applyTheme(S.viewF);
   document.title = (v.title ? v.title + ' · ' : '') + APP.name;
   renderTop(); renderLivebar();
-  window.scrollTo(0, keep === true || same ? y : 0);
   if (v.after) v.after();
+  window.scrollTo(0, keep === true || same ? y : v.keepScroll && prevName === 'card' ? scrollMem[key] || 0 : 0);
 }
 const rerender = () => route(true);
 
@@ -1971,7 +2128,6 @@ function tileHTML(f, count) {
   return `<div class="tile${own ? ' custom' : ''}" data-go="#faction-${f}" tabindex="0" role="link" aria-label="${esc(fname(f))}" style="${fstyle(f)}">
     ${own ? `<img class="bgimg" src="${esc(own)}" alt="" data-hide>` : embHTML(f, 'emb')}
     <h3>${esc(fname(f))}</h3><div class="tcnt"><i></i>${esc(nBuilds(count))}</div>
-    <button class="btn sm icon tedit" data-act="tileImg" data-f="${f}" title="${T('changeImg')}" aria-label="${T('changeImg')}">${ic('image')}</button>
   </div>`;
 }
 const footHTML = () => `<footer class="foot"><span>${APP.name} v${APP.version}</span><span>${T('fanMade')} <a href="https://metabot.gg/en/dawn-of-war-4/guides" target="_blank" rel="noopener">metabot.gg</a></span><a href="#prefs">${T('settings')}</a></footer>`;
@@ -1989,8 +2145,8 @@ function vFaction(f) {
   if (!FACTIONS[f]) return { redirect: '#home' };
   const list = allBuilds().filter((b) => b.faction === f).sort((a, b) => recency(b) - recency(a));
   return { f, title: fname(f), html: `<nav class="crumbs"><a href="#home">${ic('back')}${T('home')}</a></nav>
-    <div class="fhead">${embHTML(f, 'fh-emb')}<div><h1 class="h1">${esc(fname(f))}</h1><p class="sub">${esc(nBuilds(list.length))}</p></div><span class="sp"></span>
-      <button class="btn" data-act="add" data-f="${f}">${ic('upload')}${T('importShort')}</button><button class="btn pri" data-act="newBuild" data-f="${f}">${ic('plus')}${T('newBuild')}</button></div>
+    <div class="fhead">${facPicButton(f)}<div><h1 class="h1">${esc(fname(f))}</h1><p class="sub">${esc(nBuilds(list.length))}</p></div><span class="sp"></span>
+      <div class="fh-acts"><a class="btn" href="#codex-${f}">${ic('codex')}${T('codex')}</a><button class="btn" data-act="add" data-f="${f}">${ic('upload')}${T('importShort')}</button><button class="btn pri" data-act="newBuild" data-f="${f}">${ic('plus')}${T('newBuild')}</button></div></div>
     ${list.length > 4 ? `<div class="toolbar"><label class="search">${ic('search')}<input class="inp" type="search" data-filter=".blist .bcard" placeholder="${T('searchBuilds')}" aria-label="${T('searchBuilds')}"></label></div>` : ''}
     ${list.length ? `<div class="blist">${list.map(bcardHTML).join('')}</div>` : `<div class="empty">${T('noBuilds')}</div>`}` };
 }
@@ -2002,7 +2158,7 @@ function stepHTML(b, s, i, tl) {
   const main = timeOf(s, tl), other = hasAlt(b) ? timeOf(s, tl ? 0 : 1) : null, note = L(s.note);
   return `<li class="step">
     <div class="tm">${main != null ? fmt(main) : '—'}${other != null && other !== main ? `<small title="${esc(tlLabel(b, tl ? 0 : 1))}">${fmt(other)}</small>` : ''}</div>
-    ${S.settings.unitImg ? `<button class="icob" data-act="img" data-id="${esc(b.id)}" data-i="${i}" title="${T('changeImg')}" aria-label="${T('changeImg')}">${icoHTML(b.faction, m, name, kind)}</button>` : '<span></span>'}
+    ${S.settings.unitImg ? `<button class="icob" data-act="img" data-id="${esc(b.id)}" data-i="${i}" title="${T(m ? 'cx_open' : 'changeImg')}" aria-label="${T(m ? 'cx_open' : 'changeImg')}">${icoHTML(b.faction, m, name, kind)}</button>` : '<span></span>'}
     <div><div class="st-name">${esc(name)}${s.count > 1 ? `<span class="cnt">×${s.count}</span>` : ''}</div>
       <div class="st-meta">${costHTML(s.cost)}${s.bt != null ? `<span class="bt" title="${T('buildTime')}">${ic('clock')}${s.bt}s</span>` : ''}${producerHTML(b.faction, m)}</div>
       ${note ? `<p class="st-note">${esc(note)}</p>` : ''}</div>
@@ -2080,7 +2236,8 @@ ACT.exp = (el) => {
 ACT.img = (el) => {
   const b = getBuild(el.dataset.id), s = b && b.steps[+el.dataset.i]; if (!s) return;
   const m = matchStep(s, b.faction);
-  openImgPicker(itemKey(b.faction, m, s.name), stepName(s, m), { def: S.settings.remoteImg ? mbSrc(m) : null });
+  if (m) { go('#card-' + b.faction + '-' + m.e.id); return; }
+  openImgPicker(itemKey(b.faction, m, s.name), stepName(s, m), { def: null });
 };
 
 /* ----- editor ----- */
@@ -2418,7 +2575,7 @@ function openImgPicker(key, label, { big = false, def = null } = {}) {
   q('#img-url').addEventListener('keydown', (e) => { if (e.key === 'Enter') q('#img-use').click(); });
   if (q('#img-reset')) q('#img-reset').addEventListener('click', () => set(null));
 }
-ACT.tileImg = (el) => { const f = el.dataset.f; openImgPicker('faction:' + f, fname(f), { big: true, def: S.settings.remoteImg ? MB + 'factions/' + FACTIONS[f].slug + '.webp' : null }); };
+ACT.tileImg = (el) => { const f = el.dataset.f; openImgPicker('faction:' + f, fname(f), { big: true, def: S.settings.remoteImg ? factionImg(f) : null }); };
 ACT.tileReset = (el) => { delete S.images['faction:' + el.dataset.f]; save('images'); rerender(); };
 
 /* ----- settings ----- */
@@ -2431,9 +2588,10 @@ function vPrefs() {
   const colors = (k) => `<div class="swatches">${SWATCHES.map((c) => `<button class="sw" style="--c:${c}" data-act="sw" data-k="${k}" data-v="${c}" aria-pressed="${String(st[k]).toLowerCase() === c}" aria-label="${c}"></button>`).join('')}<input type="color" class="inp" data-set="${k}" value="${esc(st[k])}"></div>`;
   const card = (icon, title, body) => `<section class="set-card"><h2>${ic(icon)}${esc(title)}</h2>${body}</section>`;
   const pv = (name, cls, tm, dl, dlc, w) => { const m = matchItem(name, 'sm'); const nm = stepName({ name }, m); return `<li class="row ${cls}"><div class="tm">${tm}</div>${icoHTML('sm', m, nm, m ? KIND_OF[m.e.k] : 'unit')}<div><div class="nm">${esc(nm)}</div></div><span class="dl ${dlc}">${esc(dl)}</span><span class="chk">${ic('check')}</span>${w != null ? `<span class="prog" style="width:${w}%"></span>` : ''}</li>`; };
-  const keys = [['Space', 'k_space'], ['⌫ / U', 'k_undo'], ['P', 'k_pause'], ['− / +', 'k_size'], ['← / →', 'k_nudge'], ['N', 'k_note'], ['Esc', 'k_esc']];
-  return { title: t('settings'), html: `<h1 class="h1" style="margin-bottom:20px">${T('settings')}</h1><div class="set">
+  const keys = [['Space', 'k_space'], ['⌫ / U', 'k_undo'], ['P', 'k_pause'], ['− / +', 'k_size'], ['← / →', 'k_nudge'], ['N', 'k_note'], ['F', 'k_full'], ['Esc', 'k_esc']];
+  return { title: t('settings'), after: refreshOffline, html: `<h1 class="h1" style="margin-bottom:20px">${T('settings')}</h1><div class="set">
     ${card('globe', t('s_general'), row(t('s_lang'), t('s_langTxt'), seg('lang', [['en', 'English'], ['fr', 'Français']])))}
+    ${appCardHTML(card, row)}
     ${card('clock', t('s_live'), [
       row(t('s_mode'), t('s_modeTxt'), seg('mode', [['check', t('modeCheckLong')], ['auto', t('modeAutoLong')]])),
       row(t('s_size'), t('s_sizeTxt'), seg('size', SIZE_LABELS.map((l, i) => [i, l]))),
@@ -2618,7 +2776,325 @@ ACT.delEntry = async () => {
 };
 function filterList(el) {
   const q = norm(el.value);
+  if (el.id === 'cx-q') S.cxQ = el.value;
   $$(el.dataset.filter).forEach((c) => { c.hidden = !!q && !(c.dataset.q || '').includes(q); });
+}
+
+/* ---------------------------------------------------------------------
+   Codex: every unit, commander, building, upgrade and research of a
+   faction, with stats from codex.json (read from metabot.gg pages).
+   --------------------------------------------------------------------- */
+let CODEX = null, codexP = null, codexErr = false;
+function loadCodex() {
+  if (CODEX) return Promise.resolve(CODEX);
+  if (!codexP) {
+    codexP = fetch('codex.json').then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then((d) => { CODEX = d; codexErr = false; return d; })
+      .catch((e) => { codexP = null; codexErr = true; throw e; });
+  }
+  return codexP;
+}
+/* Re-render the codex screens once the data arrives (or fails). */
+function needCodex() {
+  if (CODEX || codexErr) return;
+  const key = routeKey;
+  const again = () => { if (routeKey === key) rerender(); };
+  loadCodex().then(again, again);
+}
+const CX_KINDS = ['h', 'u', 'b', 'g', 'r'];
+const cxData = (f, id) => (CODEX && CODEX.f[f] && CODEX.f[f][id]) || null;
+const cxCost = (c) => (c ? { req: c.r, pow: c.p, wgh: c.w, dom: c.d } : null);
+/* French number style for values read from the English pages: 1,400 → 1 400 ; 66.7 → 66,7 */
+function cxNum(v) {
+  let s = L(v);
+  if (lang() === 'fr' && typeof s === 'string') s = s.replace(/(\d),(?=\d{3}\b)/g, '$1 ').replace(/(\d)\.(\d)/g, '$1,$2');
+  return s;
+}
+function findEntry(id, pref) {
+  for (const k of [id, String(id).replace(/-(sm-)?tier-\d+$|-(i|ii|iii)$/, '')]) {
+    if (pref && IDX[pref] && IDX[pref].byId[k]) return IDX[pref].byId[k];
+    for (const f of FIDS) if (IDX[f].byId[k]) return IDX[f].byId[k];
+  }
+  return null;
+}
+const cardHref = (e) => '#card-' + e.f + '-' + e.id;
+function cxIco(e, cls = '') {
+  const m = { e, tier: '', exact: true };
+  return icoHTML(e.f, m, entryName(e), KIND_OF[e.k], cls);
+}
+function timeChip(t) { return t ? `<span class="bt" title="${T('buildTime')}">${ic('clock')}${esc(cxNum(String(t).replace(/\s*s$/, '')))}s</span>` : ''; }
+/* A link to another entry, or plain text when it isn't in the catalog. */
+function cxLink(o, f) {
+  const e = o.id ? findEntry(o.id, f) : null;
+  const name = e ? entryName(e) : L(o.n);
+  return e ? `<a class="cx-ln" href="${cardHref(e)}">${S.settings.unitImg ? cxIco(e, 'sm') : ''}<span>${esc(name)}</span></a>` : `<span class="cx-ln">${esc(name)}</span>`;
+}
+
+function cxCardHTML(e) {
+  const d = cxData(e.f, e.id);
+  const sub = d && d.sub ? L(d.sub) : T('kind_' + KIND_OF[e.k]);
+  const q = norm([e.en, e.fr, L(d && d.sub)].join(' '));
+  const bt = e.bt != null ? e.bt : null;
+  return `<a class="cx-card" href="${cardHref(e)}" data-q="${esc(q)}">${S.settings.unitImg ? cxIco(e, 'md') : ''}
+    <span class="cx-b"><b>${esc(entryName(e))}</b><small>${esc(sub)}</small><span class="cx-m">${costHTML(cxCost(e.cost))}${bt != null ? timeChip(bt) : ''}</span></span></a>`;
+}
+function vCodex(f) {
+  if (!FACTIONS[f]) return { redirect: '#home' };
+  needCodex();
+  if (S.cxF !== f) { S.cxF = f; S.cxQ = ''; S.cxKind = 'all'; }
+  const kind = CX_KINDS.includes(S.cxKind) ? S.cxKind : 'all';
+  const list = IDX[f].list;
+  const kinds = CX_KINDS.filter((k) => list.some((e) => e.k === k));
+  const q = norm(S.cxQ || '');
+  const groups = kinds.filter((k) => kind === 'all' || k === kind).map((k) => {
+    const items = list.filter((e) => e.k === k);
+    return `<section class="cx-sec">${secH(t('cx_' + k) + ' · ' + items.length)}<div class="cx-grid">${items.map(cxCardHTML).join('')}</div></section>`;
+  }).join('');
+  const note = CODEX ? `<p class="cx-src">${T('cx_src', { b: CODEX.build })}</p>` : codexErr ? `<p class="p-notice">${T('cx_unavail')}</p>` : `<p class="cx-src">${T('cx_loading')}</p>`;
+  return {
+    f, title: t('codex') + ' · ' + fname(f), keepScroll: true,
+    after: () => { const i = $('#cx-q'); if (i && q) filterList(i); },
+    html: `<nav class="crumbs"><a href="#faction-${f}">${ic('back')}${esc(fname(f))}</a></nav>
+    <div class="fhead">${facPicButton(f)}<div><h1 class="h1">${T('codex')}</h1><p class="sub">${esc(fname(f))} · ${T('cx_sub')}</p></div></div>
+    <div class="toolbar cx-tools"><label class="search">${ic('search')}<input class="inp" id="cx-q" type="search" data-filter=".cx-card" value="${esc(S.cxQ || '')}" placeholder="${T('cx_search')}" aria-label="${T('cx_search')}"></label>
+      <div class="seg sm cx-kinds" role="group">${['all', ...kinds].map((k) => `<button data-act="cxKind" data-v="${k}" aria-pressed="${kind === k}">${T(k === 'all' ? 'cx_all' : 'cx_' + k)}</button>`).join('')}</div></div>
+    ${note}<div class="cx-all">${groups}<p class="empty cx-none">${T('cx_none')}</p></div>`,
+  };
+}
+ACT.cxKind = (el) => { S.cxKind = el.dataset.v; rerender(); };
+
+/* ----- one entry ----- */
+function cxTable(tb, cls = '') {
+  if (!tb || !tb.r || !tb.r.length) return '';
+  return `<div class="cx-tw"><table class="cx-tbl ${cls}"><thead><tr>${tb.h.map((h) => `<th>${esc(L(h))}</th>`).join('')}</tr></thead><tbody>${tb.r.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${esc(cxNum(c))}</td>` : `<th scope="row">${esc(cxNum(c))}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function cxOpt(o, f) {
+  const c = o.c || {};
+  const right = `${costHTML(cxCost(c))}${timeChip(c.t)}${o.m ? `<small class="cx-meta">${esc(L(o.m))}</small>` : ''}`;
+  const e = o.id ? findEntry(o.id, f) : null;
+  const rid = !e && o.n ? IDX[f].byId[slugId(L(o.n.en ? o.n.en : o.n))] : null;
+  const target = e || rid;
+  const name = target ? `<a href="${cardHref(target)}">${esc(entryName(target))}</a>` : esc(L(o.n));
+  return `<li class="cx-opt">${target && S.settings.unitImg ? `<a class="cx-oi" href="${cardHref(target)}" tabindex="-1" aria-hidden="true">${cxIco(target, 'md')}</a>` : ''}
+    <div class="cx-ob"><b>${name}</b>${o.d ? `<p>${esc(L(o.d))}</p>` : ''}${o.fx ? `<p class="cx-fx">${o.fx.map((x) => `<span>${esc(cxNum(x))}</span>`).join('')}</p>` : ''}${o.q ? `<p class="cx-req">${esc(L(o.q))}</p>` : ''}</div>
+    ${right.trim() ? `<div class="cx-or">${right}</div>` : ''}</li>`;
+}
+const slugId = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+function cxBlock(title, body) { return body ? `<section class="card cx-blk"><h2>${esc(title)}</h2>${body}</section>` : ''; }
+function dmgHTML(rows) {
+  if (!rows || !rows.length) return '';
+  return `<dl class="cx-dmg">${rows.map(([cls, num, word, lvl, solid, start, w]) => `<div><dt>${esc(L(cls))}</dt><dd><span class="cx-bar" role="img" aria-label="${esc(L(word))} (${esc(num)})"><i style="width:${+solid || 0}%"></i><i class="r" style="left:${+start || 0}%;width:${+w || 0}%"></i></span><span class="cx-dn">${esc(num)}</span><span class="cx-dw w-${esc(lvl)}">${esc(L(word))}</span></dd></div>`).join('')}</dl>`;
+}
+function vCard(arg) {
+  const i = arg.indexOf('-'), f = arg.slice(0, i), id = arg.slice(i + 1);
+  const e = FACTIONS[f] && IDX[f].byId[id];
+  if (!e) return notFound();
+  needCodex();
+  const d = cxData(f, id) || {};
+  const name = entryName(e), kind = KIND_OF[e.k];
+  const key = 'item:' + f + ':' + id, own = S.images[key];
+  const bld = e.from && IDX[f].byId[e.from];
+  const stats = (d.st || []).map(([l, v, n]) => `<div class="cx-st"><dt>${esc(L(l))}</dt><dd>${esc(cxNum(v))}</dd>${n ? `<small>${esc(cxNum(n))}</small>` : ''}</div>`).join('');
+  const wargear = (d.wg || []).map((g) => `${L(g.s) ? `<h3 class="cx-h3">${esc(L(g.s))}</h3>` : ''}<ul class="cx-opts">${g.o.map((o) => cxOpt(o, f)).join('')}</ul>`).join('');
+  const list = (arr) => (arr && arr.length ? `<ul class="cx-opts">${arr.map((o) => cxOpt(o, f)).join('')}</ul>` : '');
+  const links = (arr) => (arr && arr.length ? `<div class="cx-links">${arr.map((o) => cxLink(o, f)).join('')}</div>` : '');
+  const counters = (d.ctr || []).map(([h, arr], j) => `<div class="cx-ctr ${j ? 'bad' : 'good'}"><h3 class="cx-h3">${esc(L(h))}</h3>${links(arr)}</div>`).join('');
+  const seen = new Set();
+  const where = list((d.at || []).filter((o) => { const k = L(o.n); if (seen.has(k)) return false; seen.add(k); return true; }));
+  const fromRes = d.bld && IDX[f].byId[d.bld];
+  const loading = !CODEX && !codexErr;
+  const html = `<nav class="crumbs"><a href="#codex-${f}">${ic('back')}${T('codex')} · ${esc(fname(f))}</a></nav>
+    <div class="cx-head card">
+      <button class="cx-pic" data-act="cxImg" data-f="${f}" data-id="${esc(id)}" title="${T('changeImg')}" aria-label="${T('changeImg')}">${cxIco(e, 'xl')}<span class="cx-pe">${ic('image')}</span></button>
+      <div class="cx-hb">
+        <h1 class="h1">${esc(name)}</h1>
+        <p class="sub">${esc(d.sub ? L(d.sub) : T('kind_' + kind))}${lang() === 'fr' && e.en !== e.fr ? ` · <span class="muted">${esc(e.en)}</span>` : ''}</p>
+        <div class="cx-hm">${costHTML(cxCost(e.cost))}${e.bt != null ? timeChip(e.bt) : ''}${bld ? `<a class="cx-ln" href="${cardHref(bld)}">${S.settings.unitImg ? cxIco(bld, 'sm') : ''}<span>${esc(entryName(bld))}</span></a>` : ''}</div>
+        ${d.pts ? `<div class="chips">${d.pts.map((p) => `<span class="chip">${esc(L(p))}</span>`).join('')}</div>` : ''}
+        <div class="actions cx-acts"><button class="btn sm" data-act="cxImg" data-f="${f}" data-id="${esc(id)}">${ic('image')}${T('changeImg')}</button>${own ? `<button class="btn sm ghost" data-act="cxImgReset" data-f="${f}" data-id="${esc(id)}">${ic('reset')}${T('imgReset')}</button>` : ''}${d.p ? `<a class="btn sm ghost" href="https://metabot.gg/${lang() === 'fr' ? 'fr_FR' : 'en'}/dawn-of-war-4/${esc(d.p)}" target="_blank" rel="noopener">${ic('link')}metabot.gg</a>` : ''}</div>
+      </div>
+    </div>
+    ${loading ? `<p class="cx-src">${T('cx_loading')}</p>` : codexErr ? `<p class="p-notice">${T('cx_unavail')}</p>` : ''}
+    <div class="cx-cols">
+      ${cxBlock(t('cx_stats'), stats ? `<dl class="cx-stats">${stats}</dl>` : '')}
+      ${cxBlock(t('cx_dmg'), dmgHTML(d.dmg))}
+      ${d.d || d.fx || d.q ? cxBlock(t('cx_effect'), `${d.d ? `<p class="cx-desc">${esc(L(d.d))}</p>` : ''}${d.fx ? `<p class="cx-fx">${d.fx.map((x) => `<span>${esc(cxNum(x))}</span>`).join('')}</p>` : ''}${d.q ? `<p class="cx-req">${esc(L(d.q))}</p>` : ''}${fromRes ? `<p class="cx-req">${T('cx_resAt')} ${cxLink({ id: fromRes.id }, f)}</p>` : ''}`) : ''}
+      ${cxBlock(t('cx_weapons'), cxTable(d.wp))}
+      ${cxBlock(t('cx_dps'), cxTable(d.dps))}
+      ${cxBlock(t('cx_ab'), list(d.ab))}
+      ${cxBlock(t('cx_wg'), wargear)}
+      ${cxBlock(t('cx_tiers'), cxTable(d.tiers))}
+      ${cxBlock(t('cx_inc'), cxTable(d.inc))}
+      ${cxBlock(t('cx_mk'), list(d.mk))}
+      ${cxBlock(t('cx_ug'), list(d.ug))}
+      ${cxBlock(t('cx_rs'), list(d.rs))}
+      ${cxBlock(t('cx_where'), where)}
+      ${cxBlock(t('cx_by'), links(d.by))}
+      ${counters ? cxBlock(t('cx_ctr'), `<div class="cx-ctrs">${counters}</div>`) : ''}
+    </div>
+    ${CODEX ? `<p class="cx-src">${T('cx_src', { b: CODEX.build })}</p>` : ''}`;
+  return { f, title: name, html };
+}
+ACT.cxImg = (el) => {
+  const f = el.dataset.f, e = IDX[f] && IDX[f].byId[el.dataset.id]; if (!e) return;
+  openImgPicker('item:' + f + ':' + e.id, entryName(e), { def: S.settings.remoteImg ? gameImg(catImgPath(e)) : null });
+};
+ACT.cxImgReset = (el) => { delete S.images['item:' + el.dataset.f + ':' + el.dataset.id]; save('images'); rerender(); };
+/* The faction picture, tappable to change it (faction page and codex). */
+function facPicButton(f) {
+  return `<button class="fh-pic" data-act="tileImg" data-f="${f}" title="${T('changeFacImg')}" aria-label="${T('changeFacImg')}">${facPicHTML(f, 'fh-emb')}<span class="cx-pe">${ic('image')}</span></button>`;
+}
+VIEWS.codex = vCodex;
+VIEWS.card = vCard;
+
+/* ---------------------------------------------------------------------
+   Installable app (PWA), full screen and offline pictures.
+   --------------------------------------------------------------------- */
+const HOSTED = /^https?:$/.test(location.protocol) && !framed && window.isSecureContext;
+const standalone = () => !!(window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches)) || navigator.standalone === true;
+const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; if (S.route && S.route.name === 'prefs') rerender(); });
+window.addEventListener('appinstalled', () => { installEvt = null; toast(t('installed')); if (S.route && S.route.name === 'prefs') rerender(); });
+if (HOSTED && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+ACT.install = async () => {
+  if (!installEvt) return;
+  const e = installEvt; installEvt = null;
+  try { e.prompt(); await e.userChoice; } catch (err) { /* dismissed */ }
+  rerender();
+};
+
+/* ----- full screen ----- */
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+const fsOK = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+function toggleFS() {
+  const d = document.documentElement;
+  try {
+    if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else { const p = (d.requestFullscreen || d.webkitRequestFullscreen).call(d, { navigationUI: 'hide' }); if (p && p.catch) p.catch(() => toast(t('fullNA'), 'bad')); }
+  } catch (err) { toast(t('fullNA'), 'bad'); }
+}
+ACT.fs = () => toggleFS();
+function fsBtn(cls, label) {
+  if (!fsOK()) return '';
+  const on = !!fsEl(), tt = t(on ? 'fullOff' : 'fullOn');
+  return `<button class="btn ${cls}" data-act="fs" title="${esc(tt)} (F)" aria-label="${esc(tt)}" aria-pressed="${on}">${ic(on ? 'shrink' : 'expand')}${label ? `<span class="lbl">${esc(tt)}</span>` : ''}</button>`;
+}
+function onFSChange() {
+  $$('[data-act=fs]').forEach((b) => {
+    const on = !!fsEl(), tt = t(on ? 'fullOff' : 'fullOn');
+    b.setAttribute('aria-pressed', on); b.title = tt + ' (F)'; b.setAttribute('aria-label', tt);
+    b.querySelector('svg').outerHTML = ic(on ? 'shrink' : 'expand');
+    const l = b.querySelector('.lbl'); if (l) l.textContent = tt;
+  });
+}
+document.addEventListener('fullscreenchange', onFSChange);
+document.addEventListener('webkitfullscreenchange', onFSChange);
+
+/* ----- offline pictures: every game picture copied into the Cache API ----- */
+const IMG_CACHE = 'cog-img-v1';
+const IMG_MB = 1.4; // size of the img/ folder
+const cacheOK = () => HOSTED && 'caches' in window;
+function allImgPaths() {
+  const set = new Set();
+  for (const f of FIDS) {
+    set.add('factions/' + FACTIONS[f].slug + '.webp');
+    for (const e of IDX[f].list) if (e.img) set.add(catImgPath(e));
+  }
+  for (const r of Object.keys(RES)) if (RES[r].img) set.add(RES[r].img + '.webp');
+  return [...set];
+}
+const mbTxt = (n) => (lang() === 'fr' ? String(n).replace('.', ',') + ' Mo' : n + ' MB');
+function bytesTxt(b) {
+  if (!(b >= 0)) return '';
+  const u = lang() === 'fr' ? ['o', 'Ko', 'Mo', 'Go'] : ['B', 'KB', 'MB', 'GB'];
+  let i = 0; while (b >= 1000 && i < 3) { b /= 1000; i++; }
+  return (i ? b.toFixed(b < 10 ? 1 : 0) : String(b)).replace('.', lang() === 'fr' ? ',' : '.') + ' ' + u[i];
+}
+const OFF = { busy: false, done: 0, total: 0, count: null, persisted: false, usage: null };
+async function offlineCount() {
+  if (!cacheOK()) return 0;
+  try { const c = await caches.open(IMG_CACHE); return (await c.keys()).length; } catch (e) { return 0; }
+}
+async function refreshOffline() {
+  if (!cacheOK()) return;
+  OFF.count = await offlineCount();
+  try { if (navigator.storage && navigator.storage.persisted) OFF.persisted = await navigator.storage.persisted(); } catch (e) { /* ignore */ }
+  try { if (navigator.storage && navigator.storage.estimate) OFF.usage = (await navigator.storage.estimate()).usage; } catch (e) { /* ignore */ }
+  paintOffline();
+}
+function offlineStateHTML() {
+  const n = allImgPaths().length;
+  if (!cacheOK()) return `<small>${T('offNA')}</small>`;
+  if (OFF.busy) return `<small>${T('offProg', { c: OFF.done, n: OFF.total })}</small><span class="off-bar"><i style="width:${OFF.total ? Math.round((OFF.done / OFF.total) * 100) : 0}%"></i></span>`;
+  if (OFF.count == null) return '<small>…</small>';
+  const parts = [OFF.count ? T('offState', { c: Math.min(OFF.count, n), n }) : T('offNone')];
+  if (OFF.count && OFF.persisted) parts.push(T('offPersist'));
+  if (OFF.usage) parts.push(T('offUsage', { u: bytesTxt(OFF.usage) }));
+  return `<small>${parts.join('<br>')}</small>`;
+}
+function paintOffline() {
+  const el = $('#off-state'); if (el) el.innerHTML = offlineStateHTML();
+  const n = allImgPaths().length;
+  const dl = $('#off-dl'), del = $('#off-del');
+  if (dl) { dl.disabled = OFF.busy; dl.hidden = !!OFF.count && OFF.count >= n && !OFF.busy; }
+  if (del) del.hidden = !OFF.count || OFF.busy;
+}
+ACT.offDl = async () => {
+  if (!cacheOK() || OFF.busy) return;
+  const paths = allImgPaths();
+  if (!(await confirmBox(t('offConfirmT'), t('offConfirm', { n: paths.length, mb: mbTxt(IMG_MB) }), { ok: t('offOk') }))) return;
+  OFF.busy = true; OFF.done = 0; OFF.total = paths.length; paintOffline();
+  try { if (navigator.storage && navigator.storage.persist) await navigator.storage.persist(); } catch (e) { /* not granted: still works */ }
+  let fail = 0;
+  try {
+    const c = await caches.open(IMG_CACHE);
+    const have = new Set((await c.keys()).map((r) => new URL(r.url).pathname));
+    const queue = paths.slice();
+    const worker = async () => {
+      while (queue.length) {
+        const p = queue.shift(), url = new URL(LOCAL_IMG + p, location.href);
+        try {
+          if (!have.has(url.pathname)) {
+            const r = await fetch(url, { cache: 'no-cache' });
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            await c.put(url, r);
+          }
+        } catch (e) { fail++; }
+        OFF.done++; if (OFF.done % 4 === 0 || !queue.length) paintOffline();
+      }
+    };
+    await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
+  } catch (e) { fail = fail || paths.length; }
+  OFF.busy = false;
+  noLocal.clear(); badImg.clear();
+  if (fail) toast(t('offFail', { n: fail }), 'bad'); else toast(t('offDone'));
+  await refreshOffline();
+};
+ACT.offDel = async () => {
+  if (!cacheOK() || OFF.busy) return;
+  try { await caches.delete(IMG_CACHE); } catch (e) { /* ignore */ }
+  toast(t('offDeleted'));
+  await refreshOffline();
+};
+
+/* The "App" card of the settings. */
+function appCardHTML(card, row) {
+  let inst;
+  if (standalone()) inst = `<span class="set-ok">${ic('check')}${T('installed')}</span>`;
+  else if (installEvt) inst = `<button class="btn pri" data-act="install">${ic('install')}${T('install')}</button>`;
+  else if (!HOSTED) inst = `<small class="muted">${T('installNA')}</small>`;
+  else inst = `<small class="muted">${T(isIOS() ? 'installIOS' : 'installManual')}</small>`;
+  const fs = fsOK() ? fsBtn('', true) : `<small class="muted">${T('fullNA')}</small>`;
+  const n = allImgPaths().length;
+  return card('install', t('s_app'), [
+    `<div class="set-row"><div class="txt"><b>${T('s_install')}</b><small>${T('s_installTxt')}</small></div><div class="set-ctl">${inst}</div></div>`,
+    row(t('s_full'), t('s_fullTxt'), fs),
+    `<div class="set-row off-row"><div class="txt"><b>${T('s_offline')}</b><small>${T('s_offlineTxt', { n, mb: mbTxt(IMG_MB) })}</small><div class="off-state" id="off-state" aria-live="polite">${offlineStateHTML()}</div></div>
+      <div class="set-ctl">${cacheOK() ? `<button class="btn" data-act="offDl" id="off-dl">${ic('cloud')}${T('offDl', { mb: mbTxt(IMG_MB) })}</button><button class="btn ghost danger" data-act="offDel" id="off-del" hidden>${ic('trash')}${T('offDel')}</button>` : ''}</div></div>`,
+  ].join(''));
 }
 
 /* =====================================================================
@@ -2711,6 +3187,7 @@ function vPlay(id) {
         <button class="btn sm ghost" data-act="pSizeDef" id="p-szdef"${ss.scale === S.settings.size ? ' hidden' : ''}>${T('setDefault')}</button>
         <button class="btn sm" data-act="pNote" title="${T('quickNote')} (N)" aria-label="${T('quickNote')}">${ic('note')}<span class="lbl">${T('quickNote')}</span></button>
         <button class="btn sm icon ghost" data-act="pSound" id="p-snd" title="${T('sound')}" aria-label="${T('sound')}">${ic(S.settings.sound === 'off' ? 'mute' : 'vol')}</button>
+        ${fsBtn('sm icon ghost', false)}
       </div>
       ${timed ? '' : `<p class="p-notice">${T('noTimesNotice')}</p>`}
       <p class="muted p-keys">${T('keyHint')}</p>
@@ -2951,6 +3428,7 @@ function playerKey(e) {
   else if (k === 'ArrowLeft') nudge(e.shiftKey ? -5 : -1);
   else if (k === 'ArrowRight') nudge(e.shiftKey ? 5 : 1);
   else if (k === 'n' || k === 'N') quickNote();
+  else if ((k === 'f' || k === 'F') && fsOK()) toggleFS();
   else if (k === 'Escape') go('#build-' + b.id);
   else handled = false;
   if (handled) e.preventDefault();

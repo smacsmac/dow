@@ -1,6 +1,6 @@
 # Cogitator · Dawn of War IV build orders
 
-Une petite web app (un seul fichier `index.html`) pour importer des build orders de **Warhammer 40,000: Dawn of War IV** et les suivre en direct pendant un match : chrono, étape en cours surlignée, confirmations, notes de match et journal.
+Une petite web app (tout tient dans `index.html`, plus les images et les statistiques à côté) pour importer des build orders de **Warhammer 40,000: Dawn of War IV** et les suivre en direct pendant un match : chrono, étape en cours surlignée, confirmations, notes de match et journal.
 
 *A single-file web app to import Dawn of War IV build orders and follow them live during a match. English below.*
 
@@ -25,21 +25,31 @@ Une petite web app (un seul fichier `index.html`) pour importer des build orders
 - **Notes rapides** pendant le match (touche N), puis un **rapport de fin de match** (résultat, adversaire, carte, notes) qui va dans le **Journal**.
 - **Paramètres** : anglais (par défaut) ou français, images des unités et des bâtiments de production, mode de suivi, taille des lignes, thème (couleur de la faction par défaut, ou tes propres couleurs, y compris la couleur de la ligne en cours), sons, sauvegarde.
 - **Partager un build** avec tes amis : bouton « Partager / exporter » → lien de partage, texte ou fichier JSON.
+- **Codex** (bouton à côté de « Importer » sur la page d'une faction) : toutes les unités, commandants, bâtiments, améliorations et recherches de la faction, avec image, coût, temps de production et, pour chacun, les statistiques (PV, armure, vitesse…), les dégâts par type de cible, les armes, les capacités, l'équipement, les paliers, ce que le bâtiment produit ou recherche et les contres. Touche l'image pour la changer. Dans la page d'un build, toucher l'icône d'une étape ouvre sa fiche du Codex.
+- **Appli installable**, en plein écran, qui marche aussi sans Internet (voir plus bas).
 
 ### Mettre l'appli en ligne avec GitHub Pages
 
-1. Mets `index.html` sur la branche `main`. Le travail est sur la branche `claude/kind-archimedes-6deyio` : fusionne-la dans `main` avec une Pull Request, ou choisis directement cette branche à l'étape 3.
+1. Mets les fichiers du dépôt (`index.html`, `codex.json`, `sw.js`, `manifest.webmanifest`, dossiers `img/` et `icons/`) sur la branche `main`. Le travail est sur la branche `claude/kind-archimedes-6deyio` : fusionne-la dans `main` avec une Pull Request, ou choisis directement cette branche à l'étape 3.
 2. Sur GitHub, ouvre le dépôt → **Settings** → **Pages**.
 3. Sous **Build and deployment**, choisis **Source : Deploy from a branch**, puis la branche `main` (ou l'autre) et le dossier **/ (root)**, puis **Save**.
 4. Après une minute environ, l'appli est en ligne à `https://<ton-utilisateur>.github.io/<nom-du-dépôt>/`, ici `https://smacsmac.github.io/dow/`.
 
 > **Dépôt privé :** avec un compte GitHub gratuit, GitHub Pages ne marche que pour un dépôt **public**. Rends le dépôt public (**Settings → General → Danger Zone → Change visibility**) ou prends un abonnement GitHub Pro. Le site publié est de toute façon visible par toute personne qui a le lien.
 
-Sur téléphone, « Ajouter à l'écran d'accueil » donne une icône pour ouvrir l'appli directement.
+### Installer l'appli (plein écran)
+
+Ouvre le site hébergé (`https://…`), puis :
+
+- **Android, ordinateur (Chrome, Edge)** : **Paramètres → Application → Installer**, ou le menu du navigateur → « Installer l'application ». L'appli s'ouvre alors en plein écran depuis l'écran d'accueil ou le bureau.
+- **iPhone / iPad** : dans Safari, bouton **Partager** → **Sur l'écran d'accueil**.
+- Sans installer : **Paramètres → Application → Plein écran**, ou la touche **F** pendant un match.
+
+Une fois chargée une première fois, l'appli (et le Codex) s'ouvre aussi sans Internet.
 
 ### Sans hébergement
 
-Télécharge `index.html` et ouvre-le dans ton navigateur (double-clic). Tout marche, sauf les liens de partage, qui ont besoin d'une adresse `https://`. Utilise alors « Copier en texte » ou le fichier JSON.
+Télécharge le dépôt (bouton **Code → Download ZIP**) et ouvre `index.html` dans ton navigateur (double-clic). Presque tout marche ; les liens de partage, l'installation et les images hors ligne ont besoin d'une adresse `https://`, et certains navigateurs bloquent alors le chargement des statistiques du Codex. Utilise alors « Copier en texte » ou le fichier JSON.
 
 ### Importer un build
 
@@ -55,9 +65,10 @@ Avant d'enregistrer, l'appli affiche un aperçu avec la faction détectée et de
 
 ### Images
 
-- Les images des unités, des bâtiments et des factions viennent directement de metabot.gg. Il faut donc Internet, et elles peuvent disparaître si le site change. Sans elles, l'appli affiche des initiales ou un emblème dessiné.
-- **Tes propres images** : bouton image sur une tuile de faction, clic sur l'icône d'une étape dans la page d'un build, ou **Paramètres → Images**. Choisis un fichier (il est réduit et gardé dans le navigateur) ou colle une adresse d'image.
-- On peut tout désactiver dans les paramètres (images des unités, bâtiments de production, images en ligne).
+- Les images des unités, des bâtiments et des factions sont dans le dossier `img/` du dépôt (copiées de metabot.gg, environ 1,4 Mo). Si une image manque, l'appli essaie metabot.gg, puis affiche des initiales ou un emblème dessiné.
+- **Images hors ligne** : **Paramètres → Application → Télécharger les images** enregistre les 179 images (environ 1,4 Mo) dans le stockage du navigateur, sur ton appareil. Elles s'affichent alors même sans Internet ou si le site ne répond pas. **Supprimer les images hors ligne** libère cet espace.
+- **Tes propres images** : touche l'image de la faction sur sa page (ou dans le Codex), touche l'image d'une unité ou d'un bâtiment dans sa fiche du Codex, ou passe par **Paramètres → Images**. Choisis un fichier (il est réduit et gardé dans le navigateur) ou colle une adresse d'image.
+- On peut tout désactiver dans les paramètres (images des unités, bâtiments de production, images du jeu).
 
 ### Raccourcis clavier pendant un match
 
@@ -98,7 +109,7 @@ Le format de l'appli (`dow4-build-order`) est décrit en entier dans le prompt I
 
 ### Crédits
 
-Projet de fans, sans lien avec Games Workshop, Relic Entertainment, metabot.gg ou dow4builds.win. Warhammer 40,000 et Dawn of War sont des marques de leurs propriétaires. Les builds par défaut et les images viennent des guides de [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides) (guides de Dakota Chinnick). Le format texte suit celui de [dow4builds.win](https://dow4builds.win).
+Projet de fans, sans lien avec Games Workshop, Relic Entertainment, metabot.gg ou dow4builds.win. Warhammer 40,000 et Dawn of War sont des marques de leurs propriétaires. Les builds par défaut, les images (© Games Workshop / Relic Entertainment) et les statistiques du Codex (`codex.json`, version du jeu 7037.119288) viennent de [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides) (guides de Dakota Chinnick). Le format texte suit celui de [dow4builds.win](https://dow4builds.win).
 
 ---
 
@@ -114,21 +125,27 @@ Projet de fans, sans lien avec Games Workshop, Relic Entertainment, metabot.gg o
 - **Quick notes** during the match (N key), then an **end-of-match report** (result, opponent, map, notes) saved to the **Journal**.
 - **Settings**: English (default) or French, unit and production-building pictures, tracking mode, row size, theme (faction colors by default, or your own colors including the current-row highlight), sound, backups.
 - **Share** a build with a link, as text or as a JSON file.
+- **Codex** (button next to "Import" on a faction page): every unit, commander, building, upgrade and research of the faction, with picture, cost, build time and, for each one, stats (HP, armour, speed…), damage by target type, weapons, abilities, wargear, tiers, what a building produces or researches, and counters. Tap the picture to change it. On a build page, tapping a step icon opens its Codex entry.
+- **Installable app**, full screen, that also works offline (see below).
 
 ### Hosting on GitHub Pages
 
-1. Get `index.html` onto `main`: merge the `claude/kind-archimedes-6deyio` branch with a pull request, or pick that branch in step 3.
+1. Get the files (`index.html`, `codex.json`, `sw.js`, `manifest.webmanifest`, `img/`, `icons/`) onto `main`: merge the `claude/kind-archimedes-6deyio` branch with a pull request, or pick that branch in step 3.
 2. Open the repository on GitHub → **Settings** → **Pages**.
 3. Under **Build and deployment**, choose **Source: Deploy from a branch**, the branch and the **/ (root)** folder, then **Save**.
 4. After about a minute the app is live at `https://<user>.github.io/<repository>/`.
 
 > **Private repository:** on a free GitHub plan, Pages only works for **public** repositories. Make the repository public or use GitHub Pro. A published site can be opened by anyone who has the link.
 
-You can also just open `index.html` locally. Everything works except share links, which need an `https://` address.
+You can also just open `index.html` locally. Everything works except share links, installing and offline pictures, which need an `https://` address.
+
+### Installing (full screen)
+
+On the hosted site: **Settings → App → Install** (Android, Chrome or Edge on a computer), or **Share → Add to Home Screen** in Safari on iPhone / iPad. The app then opens full screen. Without installing, use **Settings → App → Full screen** or the **F** key during a match. Once loaded, the app and the Codex also open without internet.
 
 ### Images
 
-Unit, building and faction pictures are loaded straight from metabot.gg, so they need an internet connection and may break if that site changes. Fallback initials and emblems are shown instead. You can use your own pictures (faction tile image button, click a step icon on a build page, or **Settings → Images**), and you can turn pictures off.
+Unit, building and faction pictures are in the `img/` folder (copied from metabot.gg, about 1.4 MB); if one is missing the app tries metabot.gg, then shows initials or an emblem. **Settings → App → Download the pictures** keeps all 179 pictures (about 1.4 MB) in the browser storage on your device so they show offline or if the site is down, and **Delete offline pictures** frees that space. You can use your own pictures (tap the faction picture on its page or in the Codex, tap a picture in a Codex entry, or **Settings → Images**), and you can turn pictures off.
 
 ### Data
 
@@ -136,4 +153,4 @@ Everything is stored in your browser (localStorage) and nothing is sent anywhere
 
 ### Credits
 
-Fan-made, not affiliated with Games Workshop, Relic Entertainment, metabot.gg or dow4builds.win. Warhammer 40,000 and Dawn of War are trademarks of their respective owners. Default builds and pictures come from the [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides) guides (by Dakota Chinnick). The text format follows [dow4builds.win](https://dow4builds.win).
+Fan-made, not affiliated with Games Workshop, Relic Entertainment, metabot.gg or dow4builds.win. Warhammer 40,000 and Dawn of War are trademarks of their respective owners. Default builds, pictures (© Games Workshop / Relic Entertainment) and Codex stats (`codex.json`, game build 7037.119288) come from [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides) (guides by Dakota Chinnick). The text format follows [dow4builds.win](https://dow4builds.win).
