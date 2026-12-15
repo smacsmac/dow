@@ -20,7 +20,9 @@ Une petite web app (tout tient dans `index.html`, plus les images et les statist
 - **Jouer un build** : le chrono attend que tu cliques sur **Lancer le match** (ou Espace) au moment où la partie démarre. Deux modes :
   - **Confirmer** : un bouton ✓ par ligne pour dire « c'est construit ». L'appli note ton avance ou ton retard ;
   - **Chrono** : l'appli suit le temps et considère chaque étape comme faite.
-- Taille des lignes réglable en match (A− / A+), avec une taille par défaut dans les paramètres.
+- Pendant le match, un grand bouton Lancer / Pause / Reprendre qui ne change pas de taille, et en dessous : annuler la dernière étape, recommencer, terminer le match et plein écran.
+- Taille des lignes : bouton **Aa** en match (A− / A+ et « Taille par défaut »), ou dans les paramètres.
+- La flèche ← en haut du lecteur le quitte sans arrêter le match : une barre en haut des autres pages montre le chrono, avec **Revenir** et un **X** pour fermer le build (appuie 2 fois).
 - Signal avant chaque étape (bip ou voix), écran gardé allumé pendant le match.
 - **Notes rapides** pendant le match (touche N), puis un **rapport de fin de match** (résultat, adversaire, carte, notes) qui va dans le **Journal**.
 - **Paramètres** : anglais (par défaut) ou français, images des unités et des bâtiments de production, mode de suivi, taille des lignes, thème (couleur de la faction par défaut, ou tes propres couleurs, y compris la couleur de la ligne en cours), sons, sauvegarde.
@@ -43,7 +45,8 @@ Ouvre le site hébergé (`https://…`), puis :
 
 - **Android, ordinateur (Chrome, Edge)** : **Paramètres → Application → Installer**, ou le menu du navigateur → « Installer l'application ». L'appli s'ouvre alors en plein écran depuis l'écran d'accueil ou le bureau.
 - **iPhone / iPad** : dans Safari, bouton **Partager** → **Sur l'écran d'accueil**.
-- Sans installer : **Paramètres → Application → Plein écran**, ou la touche **F** pendant un match.
+- Sans installer : **Paramètres → Application → Plein écran**, le bouton plein écran du lecteur, ou la touche **F** pendant un match.
+- **Boutons d'Android** (Paramètres → Application, sur Android) : garde visibles les boutons du bas (retour, accueil, applis récentes), même en plein écran. Pour l'appli déjà installée, Android ne permet pas de changer ça pendant qu'elle est installée : désinstalle-la puis réinstalle-la après avoir changé l'option (Chrome peut aussi la mettre à jour tout seul après un moment).
 
 Une fois chargée une première fois, l'appli (et le Codex) s'ouvre aussi sans Internet.
 
@@ -121,7 +124,8 @@ Projet de fans, sans lien avec Games Workshop, Relic Entertainment, metabot.gg o
 - **4 default builds**, one per faction, taken from the [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides) guides.
 - **Add build** (top right): import a file, paste text (metabot.gg tables, dow4builds.win "Copy as text", numbered or plain lists and JSON are detected automatically), type it in, or **copy the AI prompt** to convert a build from any other source with ChatGPT, Claude or Gemini.
 - **Play a build**: the timer waits for **Start match** (or Space) when the game starts. In **Confirm** mode you tick each step and see how early or late you are. In **Timer** mode the app follows the clock and assumes each step is done.
-- Row size can be changed during a match, with a default size in Settings. There are beep or voice cues before each step, and the screen stays awake during a match.
+- During a match: one big Start / Pause / Resume button that keeps its size, with undo, restart, end match and full screen below it. Row size is behind the **Aa** button (A− / A+, "Use as default size"). The ← arrow leaves the player without stopping the match; the bar shown at the top of other pages has **Return** and an **X** that closes the build (tap it twice).
+- Row size can also be set in Settings. There are beep or voice cues before each step, and the screen stays awake during a match.
 - **Quick notes** during the match (N key), then an **end-of-match report** (result, opponent, map, notes) saved to the **Journal**.
 - **Settings**: English (default) or French, unit and production-building pictures, tracking mode, row size, theme (faction colors by default, or your own colors including the current-row highlight), sound, backups.
 - **Share** a build with a link, as text or as a JSON file.
@@ -142,6 +146,8 @@ You can also just open `index.html` locally. Everything works except share links
 ### Installing (full screen)
 
 On the hosted site: **Settings → App → Install** (Android, Chrome or Edge on a computer), or **Share → Add to Home Screen** in Safari on iPhone / iPad. The app then opens full screen. Without installing, use **Settings → App → Full screen** or the **F** key during a match. Once loaded, the app and the Codex also open without internet.
+
+**Android buttons** (Settings → App, on Android) keeps Android's bottom buttons (back, home, recent apps) visible, even in full screen. An app that is already installed keeps its look until it is installed again (uninstall, change the option, install), or until Chrome updates it by itself.
 
 ### Images
 
