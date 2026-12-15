@@ -72,7 +72,7 @@ button{cursor:pointer}
 .btn.big .i{width:24px;height:24px}
 
 /* top bar */
-.top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:8px;height:calc(var(--top) + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));background:rgba(9,11,14,.8);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:8px;height:calc(var(--top) + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));background:#0b0d11;border-bottom:1px solid var(--line)}
 .top::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(var(--accent-rgb),.55),transparent);opacity:.7}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;margin-right:auto;padding:6px 4px;border-radius:8px}
 .brand svg{width:34px;height:34px;color:var(--accent);flex:none;filter:drop-shadow(0 0 8px rgba(var(--accent-rgb),.35))}
@@ -358,8 +358,7 @@ label.set-row{cursor:pointer}
 .p-state.paused{color:var(--warn)}.p-state.paused::before{background:var(--warn)}
 .clock{font-family:var(--mono);font-size:clamp(64px,9vw,112px);line-height:1;margin:6px 0 12px;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#fff}
 .fx .clock{text-shadow:0 0 28px rgba(var(--hl-rgb),.45)}
-.p-ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.p-ctl .grow{flex:1 1 100%}
+.p-ctl{display:flex;flex-direction:column;gap:8px}
 .nudge{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
 .nudge .btn{min-width:48px;padding:0 8px;font-family:var(--mono);font-weight:400}
 .p-hint{margin-top:10px;color:var(--ink3);font-size:13px}
@@ -408,12 +407,12 @@ label.set-row{cursor:pointer}
 .p-end b{display:block;font-family:var(--display);font-size:22px;margin-bottom:10px;color:var(--ok)}
 @media(max-width:980px){
   .player{grid-template-columns:minmax(0,1fr);gap:12px}
-  .p-side{position:sticky;top:calc(var(--top) + env(safe-area-inset-top));z-index:30;margin:-22px calc(-1 * max(16px,env(safe-area-inset-left))) 0;padding:10px max(16px,env(safe-area-inset-left)) 10px;gap:8px;background:rgba(9,11,14,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .p-side{position:sticky;top:calc(var(--top) + env(safe-area-inset-top));z-index:30;margin:-22px calc(-1 * max(16px,env(safe-area-inset-left))) 0;padding:10px max(16px,env(safe-area-inset-left)) 10px;gap:8px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 10px 24px -14px rgba(0,0,0,.9)}
+  .p-side::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:calc(env(safe-area-inset-top) + 80px);background:var(--bg)}
   .p-clockbox{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 14px;padding:10px 12px;text-align:left}
   .p-clockbox .p-state{grid-column:1;grid-row:1}
   .clock{grid-column:1;grid-row:2;font-size:clamp(44px,13vw,70px);margin:0}
-  .p-ctl{grid-column:2;grid-row:1/3;justify-content:flex-end}
-  .p-ctl .grow{flex:1 1 auto}
+  .p-ctl{grid-column:2;grid-row:1/3;align-self:center}
   .p-hint{display:none}
   .p-next{padding:8px 12px;gap:4px}
   .p-next .v,.p-next .w{font-size:15px}
@@ -422,9 +421,6 @@ label.set-row{cursor:pointer}
   .row{scroll-margin:46vh 0 30vh}
 }
 @media(max-width:560px){
-  .p-ctl .btn{min-height:40px}
-  .p-ctl .btn .lbl{display:none}
-  .p-ctl .btn.pri .lbl{display:inline}
   .nudge{display:none}
   /* rows: time above the picture, so the text gets the width */
   .row{grid-template-columns:calc(56px * var(--s)) minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;grid-template-areas:"tm bd ck" "ic bd ck" "ic dl ck";gap:calc(4px * var(--s)) calc(10px * var(--s));align-items:start;padding:calc(9px * var(--s)) calc(10px * var(--s))}
@@ -440,8 +436,6 @@ label.set-row{cursor:pointer}
   .p-title .btn.icon{min-height:32px;width:32px}
   .p-tools{gap:4px}
   .p-tools .seg.sm button{padding:0 6px;min-width:0}
-  .p-size .btn{width:28px;min-height:30px}
-  .p-size span{min-width:20px;font-size:12px}
   .p-tools [data-act=pNote] .lbl{display:none}
 }
 /* playing on a phone: the app bar scrolls away, the match controls stay */
@@ -585,6 +579,42 @@ a.cx-ln:hover{border-color:rgba(var(--accent-rgb),.55)}
 .off-state small{color:var(--ink2)!important}
 .off-bar{display:block;height:6px;margin-top:6px;border-radius:99px;background:var(--field);border:1px solid var(--line);overflow:hidden;max-width:320px}
 .off-bar i{display:block;height:100%;background:var(--accent);transition:width .2s}
+/* player controls (v1.1) */
+.p-go .btn{width:100%;min-height:60px;font-size:19px;gap:10px}
+.p-go .btn .i{width:22px;height:22px}
+.p-go .btn span{white-space:normal;line-height:1.1;text-align:center}
+.p-go .btn:not(.pri){background:var(--panel3);border-color:var(--line3)}
+.p-sec{display:flex;gap:8px}
+.p-sec .btn{flex:1 1 0;min-width:0;width:auto;padding:0;min-height:42px}
+.p-sec .btn:disabled{opacity:.35}
+.p-szb{gap:6px;padding:0 10px}
+.p-szb .p-szl{font-family:var(--mono);font-size:13px;color:var(--ink2);min-width:1.6em;text-align:left}
+.pop{position:fixed;z-index:90;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line3);box-shadow:0 18px 40px -10px rgba(0,0,0,.85);animation:fade .12s ease-out}
+.pop-t{font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.pop .p-size .btn{width:52px;min-height:44px;font-size:17px}
+.pop .p-size span{min-width:44px;font-size:15px;color:var(--ink)}
+.livebar{background:linear-gradient(90deg,rgba(var(--hl-rgb),.22),rgba(var(--hl-rgb),.08)),#0b0e12}
+.livebar .lb-x{width:32px;padding:0;gap:6px;transition:width .15s,background .15s}
+.livebar .lb-x .lbl:empty{display:none}
+.livebar .lb-x.arm{width:auto;padding:0 10px;color:#fff;background:var(--bad);border-color:transparent}
+@media(max-width:980px){
+  .clock{font-size:clamp(44px,12vw,70px)}
+  .p-go .btn{min-height:50px;font-size:17px;padding:0 10px}
+  .p-sec{gap:6px}
+  .p-sec .btn{min-height:38px}
+  .p-sec .btn .i{width:17px;height:17px}
+}
+@media(max-width:560px){
+  .p-tools .seg.sm button{padding:0 6px;font-size:13px;gap:4px}
+  .p-tools [data-act=pMode] .i{display:none}
+  .p-szb{padding:0 8px;gap:3px}
+  .p-szb .i{width:16px;height:16px}
+  .p-szb .p-szl{min-width:1em}
+  .p-tools .p-note{width:36px;padding:0}
+}
+@media(max-width:420px){.p-tools [data-act=pMode] .lbl{display:none}.p-tools [data-act=pMode] .i{display:inline-block;width:15px;height:15px}.p-tools [data-act=pMode]{min-width:34px!important}}
+@media(max-width:340px){.p-tools{flex-wrap:wrap!important;overflow:visible!important}}
+@media(max-width:560px){.livebar{gap:8px;padding-right:max(10px,env(safe-area-inset-right))}.livebar .t{font-size:18px}.livebar .btn.sm:not(.lb-x){padding:0 9px}}
 </style>
 </head>
 <body>
@@ -601,7 +631,7 @@ a.cx-ln:hover{border-color:rgba(var(--accent-rgb),.55)}
    Cogitator — Dawn of War IV build order tracker
    One self-contained file: open it in a browser or host it on GitHub Pages.
    ===================================================================== */
-const APP = { name: 'Cogitator', version: '1.0.0', ns: 'cog1.' };
+const APP = { name: 'Cogitator', version: '1.1.0', ns: 'cog1.' };
 // Unit, building and faction pictures are loaded from metabot.gg (see the README to use your own).
 const MB = 'https://metabot.gg/web/dawn-of-war-4/';
 
@@ -937,6 +967,9 @@ const ALIASES = {
    --------------------------------------------------------------------- */
 const I18N = {
   en: {
+    pMin: 'Leave the player (the match keeps running)', lbClose: 'Close this build (tap twice)', lbArm: 'Close?', buildClosed: 'Build closed', k_spaceKey: 'Space',
+    s_navBar: 'Android buttons', s_navBarTxt: 'Keep Android’s bottom buttons (back, home, recent apps) visible, even in full screen.',
+    navBarReinstall: 'The installed app keeps its current look until it is installed again: uninstall it, then use Install above. (Chrome may also update it by itself after a while.)',
     codex: 'Codex', cx_sub: 'Units, commanders, buildings and research', cx_h: 'Commanders', cx_u: 'Units', cx_b: 'Buildings', cx_g: 'Upgrades', cx_r: 'Research', cx_all: 'All',
     cx_search: 'Search the codex…', cx_src: 'Stats from metabot.gg · game build {b}', cx_loading: 'Loading stats…',
     cx_unavail: 'Stats could not be loaded (the codex.json file sits next to the app on the hosted site). Pictures and costs still work.',
@@ -1027,6 +1060,9 @@ const I18N = {
     keyHint: 'Shortcuts: Space confirm · Backspace undo · P pause · +/− size · N note',
   },
   fr: {
+    pMin: 'Quitter le lecteur (le match continue)', lbClose: 'Fermer ce build (appuie 2 fois)', lbArm: 'Fermer ?', buildClosed: 'Build fermé', k_spaceKey: 'Espace',
+    s_navBar: 'Boutons d\'Android', s_navBarTxt: 'Garde visibles les boutons du bas d\'Android (retour, accueil, applis récentes), même en plein écran.',
+    navBarReinstall: 'L\'appli installée garde son allure actuelle tant qu\'elle n\'est pas réinstallée : désinstalle-la, puis utilise Installer ci-dessus. (Chrome peut aussi la mettre à jour tout seul après un moment.)',
     codex: 'Codex', cx_sub: 'Unités, commandants, bâtiments et recherches', cx_h: 'Commandants', cx_u: 'Unités', cx_b: 'Bâtiments', cx_g: 'Améliorations', cx_r: 'Recherches', cx_all: 'Tout',
     cx_search: 'Chercher dans le codex…', cx_src: 'Statistiques de metabot.gg · version du jeu {b}', cx_loading: 'Chargement des statistiques…',
     cx_unavail: 'Les statistiques n\'ont pas pu être chargées (le fichier codex.json est à côté de l\'appli sur le site hébergé). Les images et les coûts marchent quand même.',
@@ -1163,7 +1199,7 @@ const DEFAULT_SETTINGS = {
   lang: 'en', mode: 'check', size: 2, notes: true, autoscroll: true, timeline: 0,
   unitImg: true, srcImg: true, remoteImg: true,
   theme: 'faction', accent: '#8ecbff', hlMode: 'auto', highlight: '#ffd166', fx: true,
-  sound: 'off', lead: 5, wake: true,
+  sound: 'off', lead: 5, wake: true, navBar: false,
 };
 const S = {
   settings: Object.assign({}, DEFAULT_SETTINGS, LS.get('settings', {})),
@@ -1240,6 +1276,7 @@ const ICONS = {
   layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>', db: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
   palette: '<path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.5-.8 1.5-1.5 0-1.2-1-1.5-1-2.5s.8-1.5 1.8-1.5H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+  arrowL: '<path d="M20 12H5M11 5l-7 7 7 7"/>', textsize: '<path d="M3 19l5-14 5 14M5 14h6"/><path d="M14 19l3.5-9 3.5 9M15.2 16h4.6"/>',
   codex: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
   expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', shrink: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
   install: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/>',
@@ -2070,9 +2107,50 @@ function renderLivebar() {
   const el = $('#livebar'), ss = S.session, b = ss && getBuild(ss.buildId);
   const show = !!(running() && b && S.route.name !== 'play');
   el.className = show ? 'livebar' + (ss.pausedAt ? ' paused' : '') : '';
-  el.innerHTML = show ? `<span class="dot"></span><span class="t" id="lb-t">${fmt(elapsed())}</span><span class="n">${T(ss.pausedAt ? 'paused' : 'matchInProgress')} · ${esc(bname(b))}</span><span class="sp"></span><a class="btn sm" href="#play-${esc(b.id)}">${T('returnTo')}${ic('next')}</a>` : '';
+  el.innerHTML = show ? `<span class="dot"></span><span class="t" id="lb-t">${fmt(elapsed())}</span><span class="n">${T(ss.pausedAt ? 'paused' : 'matchInProgress')} · ${esc(bname(b))}</span><span class="sp"></span><a class="btn sm" href="#play-${esc(b.id)}">${T('returnTo')}${ic('next')}</a><button class="btn sm lb-x" data-act="lbClose" title="${T('lbClose')}" aria-label="${T('lbClose')}">${ic('x')}<span class="lbl"></span></button>` : '';
   if (show) el.dataset.go = '#play-' + b.id; else delete el.dataset.go;
+  lbArmed = false; clearTimeout(lbTimer);
 }
+/* The X of the live bar closes the build, on a second tap within 3 seconds. */
+let lbArmed = false, lbTimer = 0;
+ACT.lbClose = (el) => {
+  if (!lbArmed) {
+    lbArmed = true; el.classList.add('arm'); el.querySelector('.lbl').textContent = t('lbArm'); el.setAttribute('aria-label', t('lbArm'));
+    clearTimeout(lbTimer);
+    lbTimer = setTimeout(() => { lbArmed = false; if (el.isConnected) { el.classList.remove('arm'); el.querySelector('.lbl').textContent = ''; el.setAttribute('aria-label', t('lbClose')); } }, 3000);
+    return;
+  }
+  lbArmed = false; clearTimeout(lbTimer);
+  endSession(); renderLivebar(); toast(t('buildClosed'));
+};
+
+/* ----- small popover anchored to a button (row size in the player) ----- */
+let popAnchor = null;
+const popOpen = (el) => !!$('#pop') && popAnchor === el;
+function closePop() {
+  const p = $('#pop'); if (p) p.parentNode.removeChild(p);
+  if (popAnchor) popAnchor.setAttribute('aria-expanded', 'false');
+  popAnchor = null;
+}
+function placePop() {
+  const p = $('#pop'); if (!p) return;
+  if (!popAnchor || !popAnchor.isConnected) { closePop(); return; }
+  const r = popAnchor.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
+  let top = r.bottom + 8; if (top + h > innerHeight - 8 && r.top - h - 8 > 8) top = r.top - h - 8;
+  p.style.top = Math.round(top) + 'px';
+  p.style.left = Math.round(clamp(r.left + r.width / 2 - w / 2, 8, innerWidth - w - 8)) + 'px';
+}
+function openPop(anchor, html, label) {
+  closePop();
+  const p = document.createElement('div');
+  p.id = 'pop'; p.className = 'pop'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', label || '');
+  p.innerHTML = html; document.body.appendChild(p);
+  popAnchor = anchor; anchor.setAttribute('aria-expanded', 'true');
+  placePop();
+}
+document.addEventListener('pointerdown', (e) => { const p = $('#pop'); if (p && !p.contains(e.target) && !(popAnchor && popAnchor.contains(e.target))) closePop(); }, true);
+window.addEventListener('resize', () => placePop());
+window.addEventListener('scroll', () => placePop(), { passive: true });
 
 /* ----- router: #home, #faction-sm, #build-ID, #edit-ID, #new-sm, #play-ID, #journal, #entry-ID, #prefs ----- */
 const VIEWS = { home: vHome, faction: vFaction, build: vBuild, edit: vEdit, new: vNew, play: vPlay, journal: vJournal, entry: vEntry, prefs: vPrefs };
@@ -2097,6 +2175,7 @@ function route(keep) {
   const prevName = S.route ? S.route.name : '';
   if (!same && routeKey) scrollMem[routeKey] = window.scrollY;
   S.route = r; routeKey = key;
+  if (!same) closePop();
   document.body.dataset.view = r.name;
   const y = window.scrollY;
   let v;
@@ -2591,7 +2670,7 @@ function vPrefs() {
   const keys = [['Space', 'k_space'], ['⌫ / U', 'k_undo'], ['P', 'k_pause'], ['− / +', 'k_size'], ['← / →', 'k_nudge'], ['N', 'k_note'], ['F', 'k_full'], ['Esc', 'k_esc']];
   return { title: t('settings'), after: refreshOffline, html: `<h1 class="h1" style="margin-bottom:20px">${T('settings')}</h1><div class="set">
     ${card('globe', t('s_general'), row(t('s_lang'), t('s_langTxt'), seg('lang', [['en', 'English'], ['fr', 'Français']])))}
-    ${appCardHTML(card, row)}
+    ${appCardHTML(card, row, trow)}
     ${card('clock', t('s_live'), [
       row(t('s_mode'), t('s_modeTxt'), seg('mode', [['check', t('modeCheckLong')], ['auto', t('modeAutoLong')]])),
       row(t('s_size'), t('s_sizeTxt'), seg('size', SIZE_LABELS.map((l, i) => [i, l]))),
@@ -2652,6 +2731,7 @@ function onSettingChange(el) {
   if (el.type === 'checkbox') {
     S.settings[k] = el.checked; save('settings');
     if (k === 'remoteImg') badImg.clear();
+    if (k === 'navBar') setManifest();
     rerender();
   } else if (el.type === 'color') { S.settings[k] = el.value; save('settings'); rerender(); }
 }
@@ -2952,6 +3032,17 @@ VIEWS.card = vCard;
    --------------------------------------------------------------------- */
 const HOSTED = /^https?:$/.test(location.protocol) && !framed && window.isSecureContext;
 const standalone = () => !!(window.matchMedia && (matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches)) || navigator.standalone === true;
+const isAndroid = () => /Android/i.test(navigator.userAgent);
+/* Android: the installed app runs full screen (manifest.webmanifest) or, with the
+   "Android buttons" option, as a normal app window that keeps the system buttons
+   (manifest-nav.webmanifest). A web app can't switch this once installed. */
+function setManifest() {
+  const l = document.querySelector('link[rel=manifest]');
+  const want = S.settings.navBar ? 'manifest-nav.webmanifest' : 'manifest.webmanifest';
+  if (l && l.getAttribute('href') !== want) l.setAttribute('href', want);
+}
+setManifest();
+const installedMode = () => (fsEl() ? '' : !window.matchMedia ? '' : matchMedia('(display-mode: fullscreen)').matches ? 'fullscreen' : matchMedia('(display-mode: standalone)').matches ? 'standalone' : '');
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 let installEvt = null;
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; if (S.route && S.route.name === 'prefs') rerender(); });
@@ -2973,7 +3064,7 @@ function toggleFS() {
   const d = document.documentElement;
   try {
     if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-    else { const p = (d.requestFullscreen || d.webkitRequestFullscreen).call(d, { navigationUI: 'hide' }); if (p && p.catch) p.catch(() => toast(t('fullNA'), 'bad')); }
+    else { const p = (d.requestFullscreen || d.webkitRequestFullscreen).call(d, { navigationUI: S.settings.navBar ? 'show' : 'hide' }); if (p && p.catch) p.catch(() => toast(t('fullNA'), 'bad')); }
   } catch (err) { toast(t('fullNA'), 'bad'); }
 }
 ACT.fs = () => toggleFS();
@@ -3081,7 +3172,7 @@ ACT.offDel = async () => {
 };
 
 /* The "App" card of the settings. */
-function appCardHTML(card, row) {
+function appCardHTML(card, row, trow) {
   let inst;
   if (standalone()) inst = `<span class="set-ok">${ic('check')}${T('installed')}</span>`;
   else if (installEvt) inst = `<button class="btn pri" data-act="install">${ic('install')}${T('install')}</button>`;
@@ -3092,6 +3183,8 @@ function appCardHTML(card, row) {
   return card('install', t('s_app'), [
     `<div class="set-row"><div class="txt"><b>${T('s_install')}</b><small>${T('s_installTxt')}</small></div><div class="set-ctl">${inst}</div></div>`,
     row(t('s_full'), t('s_fullTxt'), fs),
+    isAndroid() ? trow('navBar', t('s_navBar'), t('s_navBarTxt')) : '',
+    isAndroid() && ((S.settings.navBar && installedMode() === 'fullscreen') || (!S.settings.navBar && installedMode() === 'standalone')) ? `<div class="set-row"><p class="p-notice">${T('navBarReinstall')}</p></div>` : '',
     `<div class="set-row off-row"><div class="txt"><b>${T('s_offline')}</b><small>${T('s_offlineTxt', { n, mb: mbTxt(IMG_MB) })}</small><div class="off-state" id="off-state" aria-live="polite">${offlineStateHTML()}</div></div>
       <div class="set-ctl">${cacheOK() ? `<button class="btn" data-act="offDl" id="off-dl">${ic('cloud')}${T('offDl', { mb: mbTxt(IMG_MB) })}</button><button class="btn ghost danger" data-act="offDel" id="off-del" hidden>${ic('trash')}${T('offDel')}</button>` : ''}</div></div>`,
   ].join(''));
@@ -3171,23 +3264,22 @@ function vPlay(id) {
   return { f: b.faction, title: bname(b), after: () => { Object.assign(SES, { lastState: '', lastCur: null, lastClock: '', lastNext: '', first: true }); playerTick(); if (running()) keepAwake(true); }, html: `
   <div class="player${ss.mode === 'auto' ? ' auto' : ''}" id="player" style="--s:${SIZES[ss.scale] || 1}">
     <aside class="p-side">
-      <div class="p-title">${embHTML(b.faction, 'em-xs')}<div><b>${esc(bname(b))}</b><small>${esc(fname(b.faction))}${b.matchup ? ' · ' + esc(b.matchup) : ''}</small></div><span class="sp"></span><a class="btn ghost sm icon" href="#build-${esc(b.id)}" title="${T('back')} (Esc)" aria-label="${T('back')}">${ic('x')}</a></div>
+      <div class="p-title">${embHTML(b.faction, 'em-xs')}<div><b>${esc(bname(b))}</b><small>${esc(fname(b.faction))}${b.matchup ? ' · ' + esc(b.matchup) : ''}</small></div><span class="sp"></span><a class="btn ghost sm icon p-min" href="#build-${esc(b.id)}" title="${T('pMin')} (Esc)" aria-label="${T('pMin')}">${ic('arrowL')}</a></div>
       <div class="p-clockbox hud">
         <div class="p-state" id="p-state"></div>
         <div class="clock" id="p-clock" role="timer">0:00</div>
-        <div class="p-ctl" id="p-ctl"></div>
+        <div class="p-ctl" id="p-ctl"><div class="p-go" id="p-go"></div>
+          <div class="p-sec">${ss.mode !== 'auto' ? secBtn('pUndo', 'undo', 'undo', ' (⌫)') : ''}${secBtn('pReset', 'reset', 'reset')}${secBtn('pEnd', 'flag', 'endMatch')}${fsBtn('', false)}</div></div>
         <div class="nudge" style="margin-top:10px">${[-5, -1, 1, 5].map((d) => `<button class="btn sm" data-act="pNudge" data-d="${d}" title="${T('k_nudge')}">${d > 0 ? '+' : '−'}${Math.abs(d)}s</button>`).join('')}</div>
         <p class="p-hint" id="p-hint"></p>
       </div>
       <div class="p-next" id="p-next" aria-live="polite"></div>
       <div class="p-tools">
-        ${timed ? `<div class="seg sm" role="group" aria-label="${T('s_mode')}">${[['check', 'modeCheck', 'modeCheckLong'], ['auto', 'modeAuto', 'modeAutoLong']].map(([v, l, lt]) => `<button data-act="pMode" data-v="${v}" aria-pressed="${ss.mode === v}" title="${T(lt)}">${T(l)}</button>`).join('')}</div>` : ''}
+        ${timed ? `<div class="seg sm" role="group" aria-label="${T('s_mode')}">${[['check', 'modeCheck', 'modeCheckLong'], ['auto', 'modeAuto', 'modeAutoLong']].map(([v, l, lt]) => `<button data-act="pMode" data-v="${v}" aria-pressed="${ss.mode === v}" title="${T(lt)}" aria-label="${T(lt)}">${ic(v === 'check' ? 'check' : 'clock')}<span class="lbl">${T(l)}</span></button>`).join('')}</div>` : ''}
         ${hasAlt(b) ? tlSeg(b, tl, 'pTl') : ''}
-        <div class="p-size" role="group" aria-label="${T('rowSize')}"><button class="btn" data-act="pSize" data-d="-1" title="${T('smaller')} (−)" aria-label="${T('smaller')}">A−</button><span id="p-sz">${SIZE_LABELS[ss.scale]}</span><button class="btn" data-act="pSize" data-d="1" title="${T('larger')} (+)" aria-label="${T('larger')}">A+</button></div>
-        <button class="btn sm ghost" data-act="pSizeDef" id="p-szdef"${ss.scale === S.settings.size ? ' hidden' : ''}>${T('setDefault')}</button>
-        <button class="btn sm" data-act="pNote" title="${T('quickNote')} (N)" aria-label="${T('quickNote')}">${ic('note')}<span class="lbl">${T('quickNote')}</span></button>
+        <button class="btn sm p-szb" data-act="pSizeMenu" id="p-szb" aria-haspopup="dialog" aria-expanded="false" title="${T('rowSize')} (− / +)" aria-label="${T('rowSize')}">${ic('textsize')}<span class="p-szl">${SIZE_LABELS[ss.scale]}</span></button>
+        <button class="btn sm p-note" data-act="pNote" title="${T('quickNote')} (N)" aria-label="${T('quickNote')}">${ic('note')}<span class="lbl">${T('quickNote')}</span></button>
         <button class="btn sm icon ghost" data-act="pSound" id="p-snd" title="${T('sound')}" aria-label="${T('sound')}">${ic(S.settings.sound === 'off' ? 'mute' : 'vol')}</button>
-        ${fsBtn('sm icon ghost', false)}
       </div>
       ${timed ? '' : `<p class="p-notice">${T('noTimesNotice')}</p>`}
       <p class="muted p-keys">${T('keyHint')}</p>
@@ -3198,15 +3290,17 @@ function vPlay(id) {
     </section>
   </div>` };
 }
+/* One big main button that keeps its size (start / pause / resume), the others below it. */
+const secBtn = (act, icon, label, key = '') => `<button class="btn" data-act="${act}" data-need title="${T(label)}${key}" aria-label="${T(label)}">${ic(icon)}</button>`;
 function renderControls(ss, state) {
-  const ctl = $('#p-ctl'), st = $('#p-state'), hint = $('#p-hint');
-  if (!ctl) return;
+  const box = $('#p-go'), st = $('#p-state'), hint = $('#p-hint');
+  if (!box) return;
   st.className = 'p-state' + (state === 'live' ? ' live' : state === 'paused' ? ' paused' : '');
   st.textContent = t(state);
-  const btn = (act, icon, label, cls = '', tip = '') => `<button class="btn ${cls}" data-act="${act}"${tip ? ` title="${tip}"` : ''}>${ic(icon)}<span class="lbl">${T(label)}</span></button>`;
-  if (state === 'ready') { ctl.innerHTML = btn('pStart', 'play', 'startMatch', 'pri big grow', 'Space'); hint.textContent = t('startHint'); }
-  else if (state === 'live') { ctl.innerHTML = btn('pPause', 'pause', 'pause', '', 'P') + (ss.mode !== 'auto' ? btn('pUndo', 'undo', 'undo', '', 'Backspace') : '') + btn('pEnd', 'flag', 'endMatch'); hint.textContent = ''; }
-  else { ctl.innerHTML = btn('pResume', 'play', 'resume', 'pri', 'P') + btn('pReset', 'reset', 'reset') + btn('pEnd', 'flag', 'endMatch'); hint.textContent = ''; }
+  const [act, icon, label, cls, key] = state === 'ready' ? ['pStart', 'play', 'startMatch', 'pri', t('k_spaceKey')] : state === 'live' ? ['pPause', 'pause', 'pause', '', 'P'] : ['pResume', 'play', 'resume', 'pri', 'P'];
+  box.innerHTML = `<button class="btn big ${cls}" data-act="${act}" title="${T(label)} (${esc(key)})">${ic(icon)}<span>${T(label)}</span></button>`;
+  $$('#p-ctl [data-need]').forEach((el) => { el.disabled = !ss.startedAt; });
+  hint.textContent = state === 'ready' ? t('startHint') : '';
 }
 function playerTick() {
   const ss = S.session, b = pbuild();
@@ -3305,7 +3399,7 @@ function sizeBy(d) {
   const ss = S.session; if (!ss) return;
   ss.scale = clamp(ss.scale + d, 0, SIZES.length - 1); save('session');
   const p = $('#player'); if (p) p.style.setProperty('--s', SIZES[ss.scale]);
-  const lb = $('#p-sz'); if (lb) lb.textContent = SIZE_LABELS[ss.scale];
+  $$('.p-szl').forEach((el) => { el.textContent = SIZE_LABELS[ss.scale]; });
   const def = $('#p-szdef'); if (def) def.hidden = ss.scale === S.settings.size;
   const row = SES.lastCur > 0 && document.getElementById('r' + SES.lastCur);
   if (row && S.settings.autoscroll) scrollToRow(row, false);
@@ -3392,6 +3486,13 @@ ACT.pMode = (el) => { const ss = S.session; if (!ss) return; ss.mode = el.datase
 ACT.pTl = (el) => { const ss = S.session; if (!ss) return; ss.timeline = +el.dataset.v; save('session'); rerender(); };
 ACT.pSize = (el) => { sizeBy(+el.dataset.d); };
 ACT.pSizeDef = (el) => { S.settings.size = S.session.scale; save('settings'); toast(t('sizeSaved')); el.hidden = true; };
+ACT.pSizeMenu = (el) => {
+  if (popOpen(el)) { closePop(); return; }
+  const ss = S.session; if (!ss) return;
+  openPop(el, `<b class="pop-t">${T('rowSize')}</b>
+    <div class="p-size" role="group"><button class="btn" data-act="pSize" data-d="-1" title="${T('smaller')} (−)" aria-label="${T('smaller')}">A−</button><span class="p-szl">${SIZE_LABELS[ss.scale]}</span><button class="btn" data-act="pSize" data-d="1" title="${T('larger')} (+)" aria-label="${T('larger')}">A+</button></div>
+    <button class="btn sm ghost" data-act="pSizeDef" id="p-szdef"${ss.scale === S.settings.size ? ' hidden' : ''}>${T('setDefault')}</button>`, t('rowSize'));
+};
 let lastSound = 'voice';
 ACT.pSound = (el) => {
   const cur = S.settings.sound;
@@ -3410,6 +3511,7 @@ ACT.pEnd = () => {
 };
 function playerKey(e) {
   if (S.route.name !== 'play' || modalStack.length || e.defaultPrevented) return;
+  if (e.key === 'Escape' && $('#pop')) { closePop(); e.preventDefault(); return; }
   const tg = e.target, tag = (tg.tagName || '').toLowerCase();
   if (tag === 'input' || tag === 'textarea' || tag === 'select' || tg.isContentEditable) return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;

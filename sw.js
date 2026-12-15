@@ -3,10 +3,10 @@
      refreshed from the network whenever it is reachable;
    - game pictures (img/) are served from the "offline pictures" store when
      the player downloaded them in Settings, otherwise from the network. */
-const SHELL = 'cog-shell-v2';
+const SHELL = 'cog-shell-v3';
 const IMG = 'cog-img-v1';
 const FONTS = 'cog-fonts-v1';
-const FILES = ['./', 'index.html', 'codex.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
+const FILES = ['./', 'index.html', 'codex.json', 'manifest.webmanifest', 'manifest-nav.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
