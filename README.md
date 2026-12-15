@@ -1,1 +1,139 @@
-# grammar
+# Cogitator · Dawn of War IV build orders
+
+Une petite web app (un seul fichier `index.html`) pour importer des build orders de **Warhammer 40,000: Dawn of War IV** et les suivre en direct pendant un match : chrono, étape en cours surlignée, confirmations, notes de match et journal.
+
+*A single-file web app to import Dawn of War IV build orders and follow them live during a match. English below.*
+
+---
+
+## Français
+
+### Ce que fait l'appli
+
+- **Accueil** : les 3 builds joués le plus récemment, puis les 4 factions (Space Marines, Orks, Nécrons, Adeptus Mechanicus).
+- **4 builds par défaut**, un par faction, repris des guides de [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides).
+- **Ajouter un build** (bouton en haut à droite) :
+  - importer un fichier (`.json`, `.txt`, `.md`, sauvegarde de l'appli) ;
+  - coller du texte : le format est détecté tout seul (tableau metabot.gg, « Copy as text » de dow4builds.win, liste numérotée ou simple, JSON) ;
+  - le taper à la main dans l'éditeur ;
+  - **copier le prompt IA** : on le colle dans ChatGPT, Claude ou Gemini avec un build de n'importe quel site, puis on colle la réponse dans « Coller du texte ».
+- **Jouer un build** : le chrono attend que tu cliques sur **Lancer le match** (ou Espace) au moment où la partie démarre. Deux modes :
+  - **Confirmer** : un bouton ✓ par ligne pour dire « c'est construit ». L'appli note ton avance ou ton retard ;
+  - **Chrono** : l'appli suit le temps et considère chaque étape comme faite.
+- Taille des lignes réglable en match (A− / A+), avec une taille par défaut dans les paramètres.
+- Signal avant chaque étape (bip ou voix), écran gardé allumé pendant le match.
+- **Notes rapides** pendant le match (touche N), puis un **rapport de fin de match** (résultat, adversaire, carte, notes) qui va dans le **Journal**.
+- **Paramètres** : anglais (par défaut) ou français, images des unités et des bâtiments de production, mode de suivi, taille des lignes, thème (couleur de la faction par défaut, ou tes propres couleurs, y compris la couleur de la ligne en cours), sons, sauvegarde.
+- **Partager un build** avec tes amis : bouton « Partager / exporter » → lien de partage, texte ou fichier JSON.
+
+### Mettre l'appli en ligne avec GitHub Pages
+
+1. Mets `index.html` sur la branche `main`. Le travail est sur la branche `claude/kind-archimedes-6deyio` : fusionne-la dans `main` avec une Pull Request, ou choisis directement cette branche à l'étape 3.
+2. Sur GitHub, ouvre le dépôt → **Settings** → **Pages**.
+3. Sous **Build and deployment**, choisis **Source : Deploy from a branch**, puis la branche `main` (ou l'autre) et le dossier **/ (root)**, puis **Save**.
+4. Après une minute environ, l'appli est en ligne à `https://<ton-utilisateur>.github.io/<nom-du-dépôt>/`, ici `https://smacsmac.github.io/dow/`.
+
+> **Dépôt privé :** avec un compte GitHub gratuit, GitHub Pages ne marche que pour un dépôt **public**. Rends le dépôt public (**Settings → General → Danger Zone → Change visibility**) ou prends un abonnement GitHub Pro. Le site publié est de toute façon visible par toute personne qui a le lien.
+
+Sur téléphone, « Ajouter à l'écran d'accueil » donne une icône pour ouvrir l'appli directement.
+
+### Sans hébergement
+
+Télécharge `index.html` et ouvre-le dans ton navigateur (double-clic). Tout marche, sauf les liens de partage, qui ont besoin d'une adresse `https://`. Utilise alors « Copier en texte » ou le fichier JSON.
+
+### Importer un build
+
+| Source | Comment faire |
+| --- | --- |
+| **metabot.gg** | Sélectionne le tableau du build sur la page du guide, copie-le et colle-le. Les deux colonnes de temps (par ex. *Base* / *+Eco*) sont gardées, et tu peux passer de l'une à l'autre pendant le match. |
+| **dow4builds.win** | Bouton **Copy as text** sur la page du build, puis colle le texte. |
+| **Autre site, vidéo, notes** | Une ligne par étape, par exemple `0:40 Intercessor Squad x2 (400 req)`. Les temps, quantités et coûts sont reconnus. |
+| **N'importe quoi d'autre** | **Copier le prompt IA**, donne-le à une IA avec le build, colle la réponse. |
+| **Fichier** | `.json` (format de l'appli ou sauvegarde), `.txt`, `.md`. Tu peux aussi le glisser-déposer dans la fenêtre d'import. |
+
+Avant d'enregistrer, l'appli affiche un aperçu avec la faction détectée et des avertissements (temps manquants, étapes non reconnues). **Vérifier dans l'éditeur** permet de corriger avant d'enregistrer.
+
+### Images
+
+- Les images des unités, des bâtiments et des factions viennent directement de metabot.gg. Il faut donc Internet, et elles peuvent disparaître si le site change. Sans elles, l'appli affiche des initiales ou un emblème dessiné.
+- **Tes propres images** : bouton image sur une tuile de faction, clic sur l'icône d'une étape dans la page d'un build, ou **Paramètres → Images**. Choisis un fichier (il est réduit et gardé dans le navigateur) ou colle une adresse d'image.
+- On peut tout désactiver dans les paramètres (images des unités, bâtiments de production, images en ligne).
+
+### Raccourcis clavier pendant un match
+
+| Touche | Action |
+| --- | --- |
+| Espace / Entrée | Lancer le match, puis confirmer l'étape en cours |
+| Retour arrière / U | Annuler la dernière confirmation |
+| P | Pause / reprise |
+| + / − | Lignes plus grandes / plus petites |
+| ← / → | Décaler le chrono d'1 s (Maj : 5 s) |
+| N | Note rapide |
+| Échap | Revenir au build (le match continue) |
+
+### Où sont mes données ?
+
+Tout reste **dans ton navigateur** (localStorage) : builds, journal, images, réglages. Rien n'est envoyé ailleurs. Chaque appareil et chaque navigateur a ses propres données. Pour changer d'appareil ou faire une copie : **Paramètres → Données → Exporter une sauvegarde**, puis **Importer une sauvegarde** sur l'autre appareil.
+
+### Format JSON
+
+Le format de l'appli (`dow4-build-order`) est décrit en entier dans le prompt IA (bouton **Voir le prompt** dans la fenêtre d'import). Exemple court :
+
+```json
+{
+  "format": "dow4-build-order",
+  "version": 1,
+  "name": "Barracks first into Captain",
+  "faction": "space_marines",
+  "matchup": "SM v X",
+  "steps": [
+    { "time": "0:00", "action": "Chapel Barracks", "type": "building", "cost": { "req": 200 } },
+    { "time": "0:39", "action": "Intercessor Squad", "type": "unit", "cost": { "req": 400 } },
+    { "time": "4:42", "action": "Captain", "type": "hero", "cost": { "req": 350, "power": 30 }, "note": "Long-range commander" }
+  ]
+}
+```
+
+`faction` : `space_marines`, `orks`, `necrons` ou `adeptus_mechanicus`. `type` : `unit`, `hero`, `building`, `upgrade`, `research` ou `other`. Coûts : `req`, `power`, `waaagh`, `dominion`.
+
+### Crédits
+
+Projet de fans, sans lien avec Games Workshop, Relic Entertainment, metabot.gg ou dow4builds.win. Warhammer 40,000 et Dawn of War sont des marques de leurs propriétaires. Les builds par défaut et les images viennent des guides de [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides) (guides de Dakota Chinnick). Le format texte suit celui de [dow4builds.win](https://dow4builds.win).
+
+---
+
+## English
+
+### Features
+
+- **Home**: your 3 most recently played builds, then the 4 factions (Space Marines, Orks, Necrons, Adeptus Mechanicus).
+- **4 default builds**, one per faction, taken from the [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides) guides.
+- **Add build** (top right): import a file, paste text (metabot.gg tables, dow4builds.win "Copy as text", numbered or plain lists and JSON are detected automatically), type it in, or **copy the AI prompt** to convert a build from any other source with ChatGPT, Claude or Gemini.
+- **Play a build**: the timer waits for **Start match** (or Space) when the game starts. In **Confirm** mode you tick each step and see how early or late you are. In **Timer** mode the app follows the clock and assumes each step is done.
+- Row size can be changed during a match, with a default size in Settings. There are beep or voice cues before each step, and the screen stays awake during a match.
+- **Quick notes** during the match (N key), then an **end-of-match report** (result, opponent, map, notes) saved to the **Journal**.
+- **Settings**: English (default) or French, unit and production-building pictures, tracking mode, row size, theme (faction colors by default, or your own colors including the current-row highlight), sound, backups.
+- **Share** a build with a link, as text or as a JSON file.
+
+### Hosting on GitHub Pages
+
+1. Get `index.html` onto `main`: merge the `claude/kind-archimedes-6deyio` branch with a pull request, or pick that branch in step 3.
+2. Open the repository on GitHub → **Settings** → **Pages**.
+3. Under **Build and deployment**, choose **Source: Deploy from a branch**, the branch and the **/ (root)** folder, then **Save**.
+4. After about a minute the app is live at `https://<user>.github.io/<repository>/`.
+
+> **Private repository:** on a free GitHub plan, Pages only works for **public** repositories. Make the repository public or use GitHub Pro. A published site can be opened by anyone who has the link.
+
+You can also just open `index.html` locally. Everything works except share links, which need an `https://` address.
+
+### Images
+
+Unit, building and faction pictures are loaded straight from metabot.gg, so they need an internet connection and may break if that site changes. Fallback initials and emblems are shown instead. You can use your own pictures (faction tile image button, click a step icon on a build page, or **Settings → Images**), and you can turn pictures off.
+
+### Data
+
+Everything is stored in your browser (localStorage) and nothing is sent anywhere. Use **Settings → Data → Export backup** to back up your builds or move them to another device.
+
+### Credits
+
+Fan-made, not affiliated with Games Workshop, Relic Entertainment, metabot.gg or dow4builds.win. Warhammer 40,000 and Dawn of War are trademarks of their respective owners. Default builds and pictures come from the [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides) guides (by Dakota Chinnick). The text format follows [dow4builds.win](https://dow4builds.win).
