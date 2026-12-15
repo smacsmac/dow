@@ -1344,7 +1344,20 @@ async function copyText(txt, okMsg) {
     textBox(okMsg || t('copied'), txt); return false;
   }
 }
+const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+/* Inside a frame (e.g. a Claude artifact preview) a plain download link does nothing:
+   use the viewer's save dialog when it offers one, otherwise show the text to copy. */
+let saveNS = null;
+try { if (framed && window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then((d) => { saveNS = d; }, () => {}); } catch (e) { /* not in a viewer */ }
 function download(name, text, type = 'application/json') {
+  if (framed) {
+    if (!saveNS) { textBox(name, text); return; }
+    saveNS.save({ filename: name, data: text }).then(() => toast(t('saved')), (e) => {
+      const c = e && e.code;
+      if (c !== 'declined' && c !== 'rate_limited') textBox(name, text);
+    });
+    return;
+  }
   try {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([text], { type }));
@@ -1353,7 +1366,6 @@ function download(name, text, type = 'application/json') {
   } catch (e) { textBox(name, text); }
 }
 const slugify = (s) => norm(s).replace(/ /g, '-').slice(0, 60) || 'build';
-const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 
 /* ----- sound, voice, wake lock ----- */
 let AC = null;
@@ -2462,7 +2474,7 @@ ACT.set = (el) => {
 };
 ACT.sw = (el) => { S.settings[el.dataset.k] = el.dataset.v; save('settings'); rerender(); };
 ACT.testCue = () => { primeAudio(); cue(t('cueIn', { names: t('testCue'), n: S.settings.lead })); };
-const backupName = () => 'cogitator-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+const backupName = () => { const d = new Date(); return `cogitator-backup-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`; };
 ACT.exportAll = () => download(backupName(), backupJSON());
 ACT.copyAll = () => copyText(backupJSON());
 ACT.importBackup = () => openImport('file');
