@@ -679,6 +679,36 @@ a.cx-ln:hover{border-color:rgba(var(--accent-rgb),.55)}
 /* editor: the step being edited gets the theme border */
 .ed-step{transition:border-color .15s,box-shadow .15s}
 .ed-step:focus-within{border-color:rgba(var(--accent-rgb),.8);box-shadow:0 0 0 1px rgba(var(--accent-rgb),.45),0 12px 28px -16px rgba(var(--accent-rgb),.85)}
+/* v1.3: player back arrow as a themed, glowing button */
+.p-title .btn.p-min{width:40px;min-width:40px;height:40px;min-height:40px;margin-left:0;padding:0;border:1px solid rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.12);color:var(--accent);border-radius:11px;box-shadow:0 0 16px -3px rgba(var(--accent-rgb),.6),inset 0 0 10px rgba(var(--accent-rgb),.12)}
+.p-title .btn.p-min .i{width:20px;height:20px;filter:drop-shadow(0 0 5px rgba(var(--accent-rgb),.85))}
+.p-title .btn.p-min:hover,.p-title .btn.p-min:focus-visible{background:rgba(var(--accent-rgb),.22);border-color:var(--accent);color:var(--accent);box-shadow:0 0 22px rgba(var(--accent-rgb),.7)}
+/* v1.3: faction page – no text selection, rename / reorder */
+.fpage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.fpage input,.fpage textarea{-webkit-user-select:text;user-select:text}
+.fpage .bcard img{-webkit-user-drag:none;pointer-events:none}
+.btn.f-edit[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 0 18px rgba(var(--accent-rgb),.5)}
+.f-edbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin:0 0 14px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(var(--accent-rgb),.55);background:rgba(var(--accent-rgb),.07)}
+.f-edbar>.i{color:var(--accent);flex:none}
+.f-edbar>div:not(.f-edacts){flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.f-edbar span{color:var(--ink2);font-size:13.5px;line-height:1.4}
+.f-edacts{display:flex;gap:8px;margin-left:auto}
+.bcard.bc-ed{cursor:default}
+.bcard.bc-ed:hover{transform:none}
+.inp.bc-name{display:block;width:100%;min-height:40px;padding:6px 10px;margin:0 0 4px;font-family:var(--display);font-size:17px;font-weight:600;border-color:rgba(var(--accent-rgb),.6)}
+.inp.bc-name:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.22)}
+.btn.bc-grip{touch-action:none;cursor:grab;color:var(--ink2)}
+.btn.bc-grip:active{cursor:grabbing}
+.bcard.holding{transform:scale(.985);transition:transform .38s ease}
+.bcard.dragging{position:relative;z-index:40;cursor:grabbing;transition:none!important;border-color:var(--accent);box-shadow:0 24px 50px -16px rgba(0,0,0,.9),0 0 0 2px rgba(var(--accent-rgb),.75),0 0 28px rgba(var(--accent-rgb),.45)}
+.bcard.settle{transition:transform .18s ease!important}
+body.drag-on,body.drag-on *{cursor:grabbing!important}
+body.drag-on .blist .bcard:not(.dragging){transition:transform .16s ease}
+.fpage .blist{position:relative}
+.f-tools .search{flex:1 1 200px}
+.f-tools .f-edit{margin-left:auto}
+.f-hint{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--ink3);font-size:13px}
+.f-hint .i{width:16px;height:16px;flex:none}
 </style>
 </head>
 <body>
@@ -695,7 +725,7 @@ a.cx-ln:hover{border-color:rgba(var(--accent-rgb),.55)}
    Cogitator — Dawn of War IV build order tracker
    One self-contained file: open it in a browser or host it on GitHub Pages.
    ===================================================================== */
-const APP = { name: 'Cogitator', version: '1.2.0', ns: 'cog1.' };
+const APP = { name: 'Cogitator', version: '1.3.0', ns: 'cog1.' };
 // Unit, building and faction pictures are loaded from metabot.gg (see the README to use your own).
 const MB = 'https://metabot.gg/web/dawn-of-war-4/';
 
@@ -1015,6 +1045,13 @@ const DEFAULT_BUILDS = [
     ]),
   },
 ];
+/* Community builds from dow4builds.win (copied on 16 Dec 2026): 13 of its 17 public builds.
+   The other 4 are the metabot.gg guides above, with the same steps and timings.
+   Authors, descriptions and steps as written. Costs and build times
+   come from the site or from the game data the importer matches them with. */
+const D4B_BUILDS = [{"id": "d4b-20","faction": "sm","matchup": "SM v X","tags": ["dow4builds","2v2","timing-attack"],"name": "Axelottol69 Captain Build","author": "guy4546b · dow4builds.win","source": "https://dow4builds.win/build/20/axelottol69-captain-build","patch": "1.0.5","description": "NOT MINE ALL CREDIT TO Axelottol69 on youtube\n\nwatch the video for a better explanation","steps": [{"name": "Infiltrator Squad","type": "unit","cost": {"req": 300},"bt": 10},{"name": "upgrade Power","type": "other"},{"name": "Upgrade Rec","type": "other"},{"name": "Captain","type": "hero","cost": {"req": 350,"pow": 30},"bt": 30},{"name": "WHILE CAPTAIN IS BEING BUILT BUY CHAPEL","type": "other"},{"name": "instigator carbine on Captain","type": "other"},{"name": "Invictor Tactical Warsuit w/ autocannon","type": "unit","count": 2},{"name": "armoury","type": "building","cost": {"req": 400,"pow": 45}},{"name": "tanks","type": "other"},{"name": "WIN","type": "other"}]},{"id": "d4b-7","faction": "sm","matchup": "SM v X","tags": ["dow4builds","1v1","timing-attack"],"name": "Early Barracks Infantry Push","author": "DoW4Builds · dow4builds.win","source": "https://dow4builds.win/build/7/early-barracks-infantry-push","patch": "1.0.5","description": "Three squads together on one objective, early. Best on small maps or when you expect an early fight. The Assault Intercessors are there to break up ranged lines.\nNo exact timings: do each step as soon as you can afford it.","steps": [{"name": "Starting Infiltrators","type": "unit","note": "capture a point close to base"},{"name": "Chapel Barracks","type": "building","cost": {"req": 200}},{"name": "Intercessor Squad","type": "unit","cost": {"req": 400},"bt": 15},{"name": "Assault Intercessor Squad","type": "unit","cost": {"req": 400},"bt": 15},{"name": "Group all three squads","type": "other","note": "push a contested objective together"},{"name": "Expand","type": "other","note": "take more points once their front line backs off"},{"name": "Economy","type": "other","note": "build it up before going for heavy vehicles"}]},{"id": "d4b-14","faction": "adm","matchup": "AdMech v X","tags": ["dow4builds","1v1","timing-attack"],"name": "Vanguard Swarm into Ruststalkers","author": "DoW4Builds · dow4builds.win","source": "https://dow4builds.win/build/14/vanguard-swarm-into-ruststalkers","patch": "1.0.5","description": "Five Skitarii Vanguard squads take the map while Sicarian Ruststalkers soak up melee. Against Orks, lean harder into Ruststalkers.\nWhat you want by about 5:00: two Altars, Vanguard and Ruststalkers out, upgraded nodes and Network Level 2. From there, head for the Omnissian Cult.\nNo exact timings: do each step as soon as you can afford it.","steps": [{"name": "Starting Vanguard","type": "other","note": "one squad to the closest Power node, one to a Requisition node (shift-queue the captures)"},{"name": "War Cohort Altar","type": "building","cost": {"req": 85},"note": "Datasmith builds it next to the Dominus Forge Shrine, then queues a second Altar linked to it"},{"name": "Free upgrades","type": "other","note": "queue them at the Dominus Forge Shrine while the Altars build"},{"name": "Skitarii Vanguards","type": "unit","count": 3,"cost": {"req": 100},"bt": 10,"note": "from the first Altar, five squads total. Send them to a second Power node"},{"name": "Sicarian Ruststalkers","type": "unit","cost": {"req": 240,"pow": 18},"bt": 20,"note": "from the second Altar"},{"name": "Network Level 2","type": "other","note": "one upgrade in each Altar"},{"name": "Sensoriums and Thermic Plasma Regulators","type": "building","note": "Sensoriums on safe Requisition nodes, Regulators on Power nodes"},{"name": "About 5:00","type": "other","note": "start toward the Omnissian Cult"}]},{"id": "d4b-19","faction": "sm","matchup": "SM v X","tags": ["dow4builds","1v1","all-in"],"name": "Outrider ALL-IN","author": "LaNole · dow4builds.win","source": "https://dow4builds.win/build/19/outrider-all-in","patch": "1.0.5","description": "All In/Cheese with outrider and Chaplain\n\nYou can build an additional Infiltrator if you need more early pressure.\n\nOnce you have 2 Outriders, you can easily apply a lot of pressure on the map and destroy buildings very quickly; the Chaplain provides excellent support for the Outriders with his upgrades.\n\nHowever, it’s sometimes better to play with 3 Outriders early on.","steps": [{"name": "Infiltrator Squad","type": "unit","cost": {"req": 300},"bt": 10},{"name": "Armoury","type": "building","cost": {"req": 400,"pow": 45}},{"name": "Devastating Charge","type": "research","bt": 180},{"name": "Reinforced Bulwarks","type": "research","bt": 180},{"name": "Outrider Squad","type": "unit","count": 2,"cost": {"req": 450,"pow": 15},"bt": 20},{"name": "Chaplain","type": "hero","cost": {"req": 550,"pow": 40},"bt": 40},{"name": "Outrider Squad","type": "unit","cost": {"req": 450,"pow": 15},"bt": 20},{"name": "FOR THE EMPEROR !","type": "other"}]},{"id": "d4b-18","faction": "ork","matchup": "Ork v X","tags": ["dow4builds","1v1","timing-attack"],"name": "DOOM SNAGGA !","author": "LaNole · dow4builds.win","source": "https://dow4builds.win/build/18/doom-snagga","patch": "1.0.5","description": "Rush/Pressure DOOM SNAGGA !\n\nHere are a few tips to keep in mind for the DOOM SNAGGA strategy:\n\n- As a general rule, when you play Orks, go with the Snagga! Forget the Shoota and Slugga—the true Ork unit is the SNAGGA BOYZ!\n\n- Why two Gretchin? To efficiently capture points on the map while erecting banners there. Waaagh banners are objectively useless, but early in the game—with the improved requisition points—they give you time to come back and defend. I often use two per objective. Later on, the Gretchin will help you construct buildings while advancing with your green horde.\n\n- Build the SNAGGA HUT as close to the center as possible on the objective you’ll take with your starting Shoota Boyz.\n\n- Once the HUT is built, don’t forget the upgrades, and deploy 2 SNAGGA BOYZ as quickly as possible. Be sure to upgrade the SNAGGA’s weapons—it’s super powerful!\n\n- After that, go get the Bosses as quickly as possible for the Master—in a squad, he’s very powerful with his hammer as a weapon and his two passives, and he also gets a free SNAGGA unit every X turns, so use this on cooldown.\n\n- Finally, if the game drags on, don’t forget to build two Fort Boyz to spam once the Waaagh! is at maximum.\n\n- If needed, I find that Flash Gitz and Deffcopta can be a good addition, or possibly a GunWagon could be interesting with your Gretchins providing support.\n\nHave fun playing!","steps": [{"name": "Gretchin","type": "unit","cost": {"req": 50},"bt": 10},{"name": "Gretchin","type": "unit","cost": {"req": 50},"bt": 10},{"name": "Beast Snagga Hut","type": "building","cost": {"req": 100,"pow": 5}},{"name": "'Arder Armour","type": "research","bt": 90},{"name": "Orky Outriderz","type": "research","bt": 90},{"name": "Beast Snagga","type": "unit","count": 2,"cost": {"req": 150,"pow": 15},"bt": 15},{"name": "Boss","type": "other"},{"name": "Beast Snagga","type": "unit","count": 2,"cost": {"req": 150,"pow": 15},"bt": 15},{"name": "The horde never stop ! WAAAAGH","type": "other"}]},{"id": "d4b-17","faction": "nec","matchup": "Nec v X","tags": ["dow4builds","1v1","economic"],"name": "Convergence Economy into Skorpekh Lord or Citadel II","author": "DoW4Builds · dow4builds.win","source": "https://dow4builds.win/build/17/convergence-economy-into-skorpekh-lord-or-citadel-ii","patch": "1.0.5","description": "A beginner-friendly Necron start that is all about Dominion income. Instead of teching early, you keep dropping cheap Convergences of Dominion and Protocol Relays inside your Power Matrix until income sits around 50 to 60 per minute. Only then do you decide how to spend it: a second Citadel tier if the game is calm, or a Skorpekh Lord if you want to fight.\n\nIncome numbers in the notes are rough checkpoints, not exact targets. Costs come from pre-launch data, so check them in your own games.\n\nNo exact timings: do each step as soon as you can afford it.","steps": [{"name": "Engrammatic Imprinting","type": "research","bt": 120,"note": "free research at the Tomb Citadel. Queue Territorial Imperative right after it, also free"},{"name": "Canoptek Scarabs","type": "unit","cost": {"dom": 6},"bt": 10,"note": "your second Scarab squad"},{"name": "Necron Warriors to the closest Requisition Point","type": "unit","note": "stay inside your Power Matrix"},{"name": "Convergence of Dominion","type": "building","count": 3,"cost": {"dom": 7},"note": "place one whenever you have 7. Take two Requisition Points meanwhile"},{"name": "Convergence of Dominion","type": "building","count": 2,"cost": {"dom": 7},"note": "income should now be roughly 40"},{"name": "Protocol Relay I","type": "building","cost": {"dom": 10},"note": "on your first captured point"},{"name": "Convergence of Dominion","type": "building","count": 2,"cost": {"dom": 7}},{"name": "Protocol Relay I","type": "building","count": 2,"cost": {"dom": 10},"note": "on points two and three. Send the Warriors to a Power Node"},{"name": "Pick a path at about 50 to 60 income","type": "other","note": "Tomb Citadel II (15 Dominion) to keep teching, or save 56 Dominion for a Skorpekh Lord to fight early"}]},{"id": "d4b-6","faction": "sm","matchup": "SM v X","tags": ["dow4builds","1v1","economic"],"name": "Two Infiltrator Squads for Map Control","author": "DoW4Builds · dow4builds.win","source": "https://dow4builds.win/build/6/two-infiltrator-squads-for-map-control","patch": "1.0.5","description": "An easy all-round opener that shines on large maps with lots of capture points. Two Infiltrator squads split up and grab ground while you build. If the enemy masses up on one squad, pull them back together.\nNo exact timings: do each step as soon as you can afford it.","steps": [{"name": "Starting Infiltrators","type": "unit","note": "go take a nearby Requisition Point"},{"name": "Infiltrator Squad","type": "unit","cost": {"req": 350},"bt": 10,"note": "from the Chapter Keep"},{"name": "Split the two squads","type": "other","note": "each takes a different point"},{"name": "Chapel Barracks","type": "building","cost": {"req": 200}},{"name": "Intercessor Squad","type": "unit","cost": {"req": 400},"bt": 15},{"name": "Take a Power Node","type": "other","note": "and upgrade a Requisition Point that is safe"},{"name": "Next production building","type": "other","note": "pick it based on what the enemy is making"}]},{"id": "d4b-8","faction": "ork","matchup": "Ork v X","tags": ["dow4builds","1v1","economic"],"name": "Balanced Beast Snagga Opener","author": "DoW4Builds · dow4builds.win","source": "https://dow4builds.win/build/8/balanced-beast-snagga-opener","patch": "1.0.5","description": "A safe Ork start. Sluggas go into enemy ranged infantry, Shootas hang back and support. If you end up with several infantry squads, consider researching 'Arder Armour early.\nNo exact timings: do each step as soon as you can afford it.","steps": [{"name": "Gretchin","type": "unit","cost": {"req": 50},"bt": 10,"note": "take a Requisition Point close to base"},{"name": "Starting Shoota Boyz","type": "unit","note": "scout and contest"},{"name": "Slugga Boyz","type": "unit","cost": {"req": 160},"bt": 15},{"name": "Take a Power Node","type": "other"},{"name": "Beast Snagga Hut","type": "building","cost": {"req": 100,"pow": 5}},{"name": "Beast Snagga Boyz","type": "unit","cost": {"req": 150,"pow": 15},"bt": 15},{"name": "Waaagh! Banner","type": "building","cost": {"req": 70},"note": "somewhere easy to defend"}]},{"id": "d4b-9","faction": "ork","matchup": "Ork v X","tags": ["dow4builds","1v1","all-in"],"name": "Stormboyz Rush","author": "DoW4Builds · dow4builds.win","source": "https://dow4builds.win/build/9/stormboyz-rush","patch": "1.0.5","description": "Jump Stormboyz onto exposed ranged squads early. Good against ranged-heavy factions like Space Marines and Adeptus Mechanicus, or on maps where Power is hard to get.\nNo exact timings: do each step as soon as you can afford it.","steps": [{"name": "Gretchin","type": "unit","cost": {"req": 50},"bt": 10,"note": "take a Requisition Point close to base"},{"name": "Slugga Boyz","type": "unit","cost": {"req": 160},"bt": 15},{"name": "Boyz Fort","type": "building","cost": {"req": 150}},{"name": "Secure Power","type": "other","note": "you need it for Stormboyz"},{"name": "Stormboyz","type": "unit","cost": {"req": 210,"pow": 5},"bt": 15},{"name": "Jump in","type": "other","note": "land on ranged squads that are out of position"},{"name": "Follow up","type": "other","note": "more Boyz, or start teching"}]},{"id": "d4b-10","faction": "nec","matchup": "Nec v X","tags": ["dow4builds","1v1","economic"],"name": "Power Matrix into Immortals","author": "DoW4Builds · dow4builds.win","source": "https://dow4builds.win/build/10/power-matrix-into-immortals","patch": "1.0.5","description": "A steady Necron opener that grows the Power Matrix before teching. Put the Convergence of Dominion where it extends your Matrix without leaving it open to raids.\nNo exact timings: do each step as soon as you can afford it.","steps": [{"name": "Starting Necron Warriors","type": "unit","note": "head to a nearby objective"},{"name": "Canoptek Scarabs","type": "unit","cost": {"dom": 6},"bt": 10,"note": "scout and contest"},{"name": "Convergence of Dominion","type": "building","cost": {"dom": 7},"note": "at the edge of your Power Matrix"},{"name": "Necron Warriors","type": "unit","cost": {"dom": 12},"bt": 15},{"name": "Protocol Relay","type": "building","cost": {"dom": 10},"note": "on a safe point"},{"name": "Tomb Citadel II","type": "upgrade","cost": {"dom": 15}},{"name": "Immortals","type": "unit","cost": {"dom": 20},"bt": 15}]},{"id": "d4b-11","faction": "nec","matchup": "Nec v X","tags": ["dow4builds","1v1","timing-attack"],"name": "Scarab Harass into Deathmarks","author": "DoW4Builds · dow4builds.win","source": "https://dow4builds.win/build/11/scarab-harass-into-deathmarks","patch": "1.0.5","description": "Use fast Scarabs to hit the enemy economy while Warriors hold your side of the map, then add Deathmarks. Keep the Deathmarks behind something that can take hits.\nNo exact timings: do each step as soon as you can afford it.","steps": [{"name": "Starting Canoptek Scarabs","type": "unit","note": "go to a contested point"},{"name": "Necron Warriors","type": "unit","cost": {"dom": 12},"bt": 15,"note": "lock down territory near base"},{"name": "Canoptek Scarabs","type": "unit","cost": {"dom": 6},"bt": 10},{"name": "Convergence of Dominion","type": "building","cost": {"dom": 7}},{"name": "Tomb Citadel II","type": "upgrade","cost": {"dom": 15}},{"name": "Deathmarks","type": "unit","cost": {"dom": 30},"bt": 30},{"name": "Next","type": "other","note": "Protocol Relay or more infantry once the pressure is dealt with"}]},{"id": "d4b-12","faction": "adm","matchup": "AdMech v X","tags": ["dow4builds","1v1","economic"],"name": "Noosphere Expansion Opener","author": "DoW4Builds · dow4builds.win","source": "https://dow4builds.win/build/12/noosphere-expansion-opener","patch": "1.0.5","description": "Cheap Skitarii up front while the Datasmith grows the network behind them. This build gets stronger the bigger the Noosphere gets, so keep connecting.\nNo exact timings: do each step as soon as you can afford it.","steps": [{"name": "War Cohort Altar","type": "building","cost": {"req": 85},"note": "built by the Datasmith (recruit one first if you have none)"},{"name": "Skitarii Rangers","type": "unit","cost": {"req": 100},"bt": 10},{"name": "Second Skitarii squad","type": "other","note": "Rangers for range, Vanguards for close pressure"},{"name": "Take Requisition and Power near base","type": "other"},{"name": "Cogitator Relay","type": "building","cost": {"req": 50},"note": "where it links into your network"},{"name": "Sensorium","type": "building","note": "on a resource point that is safe"},{"name": "Keep expanding","type": "other","note": "and keep the network protected"}]},{"id": "d4b-13","faction": "adm","matchup": "AdMech v X","tags": ["dow4builds","1v1","tech"],"name": "Early Kataphrons","author": "DoW4Builds · dow4builds.win","source": "https://dow4builds.win/build/13/early-kataphrons","patch": "1.0.5","description": "Get heavy infantry out early and accept a smaller network for a while. Destroyers if you need ranged damage, Breachers if you need to deal with armour.\nNo exact timings: do each step as soon as you can afford it.","steps": [{"name": "War Cohort Altar","type": "building","cost": {"req": 85}},{"name": "Two Skitarii squads","type": "other","cost": {"req": 200},"note": "total"},{"name": "Take a Power Node","type": "other"},{"name": "Omnissian Cult","type": "building","cost": {"req": 120,"pow": 10}},{"name": "Kataphron Destroyers or Breachers","type": "unit","cost": {"req": 190,"pow": 15},"note": "Destroyers for ranged, Breachers for anti-armour"},{"name": "Datasmith","type": "unit","cost": {"req": 90},"bt": 10,"note": "keep linking up the Noosphere"},{"name": "Economy","type": "other","note": "go back to upgrades once the front holds"}]}];
+D4B_BUILDS.forEach((b) => { b.builtin = true; b.steps = b.steps.map((s) => Object.assign({ count: 1, time: null, alt: null, cost: {}, bt: null, note: '' }, s)); });
+DEFAULT_BUILDS.push(...D4B_BUILDS);
 DEFAULT_BUILDS.forEach((b) => { b.created = b.updated = Date.parse('2026-12-01T12:00:00Z'); });
 const DEFAULT_IDS = DEFAULT_BUILDS.map((b) => b.id);
 
@@ -1042,7 +1079,10 @@ const I18N = {
     tlHelp0: 'Base income: timings with only your starting income. Use them when you can’t take extra points early.',
     tlHelp1: 'With 2 points + 1 node: faster timings, if you hold 2 extra capture points and 1 power node early. Use them when your map control is good.',
     tlHelpGen: 'This build has two timing columns. “{c}” is shown; switch above to use the other one. The live player uses the same choice.',
-    tlHelpHide: 'Hide these explanations on every build (tap twice)', tlHelpArm: 'Hide?', tlHelpHidden: 'Explanations hidden (Settings to show them again)',
+    tlHelpHide: 'Hide these explanations on every build (tap twice)', tlHelpArm: 'Hide?',
+    fEditBtn: 'Rename and reorder builds', fEdMode: 'Edit the list', fEdTxt: 'Tap a title to rename it. Drag ≡ (or long-press a build) to change the order.',
+    fRename: 'Build name', fDrag: 'Drag to change the order', fDragHint: 'Long-press a build, then drag it to change the order.',
+    fRenamed: 'Name saved', fOrderSaved: 'Order saved', fOrderDefault: 'Most recent first', fOrderReset: 'Order reset: most recent first', tlHelpHidden: 'Explanations hidden (Settings to show them again)',
     s_tlHelp: 'Timing column explanations', s_tlHelpTxt: 'A short explanation under the timing choice on build pages.',
     pMin: 'Leave the player (the match keeps running)', lbClose: 'Close this build (tap twice)', lbArm: 'Close?', buildClosed: 'Build closed', k_spaceKey: 'Space',
     s_navBar: 'Android buttons', s_navBarTxt: 'Keep Android’s bottom buttons (back, home, recent apps) visible, even in full screen.',
@@ -1148,7 +1188,10 @@ const I18N = {
     tlHelp0: 'Revenu de base : les timings avec seulement ton revenu de départ. Utilise-les si tu ne prends pas de points en plus tôt dans la partie.',
     tlHelp1: 'Avec 2 points + 1 nœud : des timings plus rapides, si tu tiens tôt 2 points de capture en plus et 1 nœud d\'énergie. Utilise-les quand ton contrôle de la carte est bon.',
     tlHelpGen: 'Ce build a deux colonnes de timing. « {c} » est affichée ; change au-dessus pour utiliser l\'autre. Le lecteur en direct utilise le même choix.',
-    tlHelpHide: 'Masquer ces explications sur tous les builds (appuie 2 fois)', tlHelpArm: 'Masquer ?', tlHelpHidden: 'Explications masquées (Paramètres pour les remettre)',
+    tlHelpHide: 'Masquer ces explications sur tous les builds (appuie 2 fois)', tlHelpArm: 'Masquer ?',
+    fEditBtn: 'Renommer et réordonner les builds', fEdMode: 'Modifier la liste', fEdTxt: 'Touche un titre pour le renommer. Glisse ≡ (ou appuie longuement sur un build) pour changer l\'ordre.',
+    fRename: 'Nom du build', fDrag: 'Glisser pour changer l\'ordre', fDragHint: 'Appuie longuement sur un build, puis glisse-le pour changer l\'ordre.',
+    fRenamed: 'Nom enregistré', fOrderSaved: 'Ordre enregistré', fOrderDefault: 'Plus récents en premier', fOrderReset: 'Ordre remis : plus récents en premier', tlHelpHidden: 'Explications masquées (Paramètres pour les remettre)',
     s_tlHelp: 'Explications des colonnes de timing', s_tlHelpTxt: 'Une petite explication sous le choix du timing, sur la page des builds.',
     pMin: 'Quitter le lecteur (le match continue)', lbClose: 'Fermer ce build (appuie 2 fois)', lbArm: 'Fermer ?', buildClosed: 'Build fermé', k_spaceKey: 'Espace',
     s_navBar: 'Boutons d\'Android', s_navBarTxt: 'Garde visibles les boutons du bas d\'Android (retour, accueil, applis récentes), même en plein écran.',
@@ -1299,6 +1342,7 @@ const S = {
   journal: LS.get('journal', []),
   images: LS.get('images', {}),
   session: LS.get('session', null),
+  order: LS.get('order', {}),
   draft: null, entryDraft: null, route: { name: 'home', arg: '' },
 };
 const save = (k) => LS.set(k, S[k]);
@@ -1339,6 +1383,7 @@ function applyTheme(f) {
 
 /* ----- icons (simple line icons drawn for this app) ----- */
 const ICONS = {
+  grip: '<path d="M5 9h14M5 15h14"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
   check: '<path d="M4.5 12.5l5 5L19.5 7"/>', back: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>',
   up: '<path d="M6 15l6-6 6 6"/>', down: '<path d="M6 9l6 6 6-6"/>',
@@ -2265,6 +2310,8 @@ function route(keep) {
     if (routeKey.startsWith('play-')) leavePlayer();
     if (!/^(edit|new)-/.test(key)) S.draft = null;
     if (key !== 'entry-new') S.entryDraft = null;
+    if (!key.startsWith('faction-')) FED = null;
+    dragCancel();
   }
   const prevName = S.route ? S.route.name : '';
   if (!same && routeKey) scrollMem[routeKey] = window.scrollY;
@@ -2287,13 +2334,13 @@ function route(keep) {
 const rerender = () => route(true);
 
 /* ----- home ----- */
-function bcardHTML(b) {
-  const lt = lastTime(b);
+function bcardHTML(b, ed) {
+  const lt = lastTime(b), id = esc(b.id);
   const q = norm([bname(b), b.matchup, b.author, (b.tags || []).join(' '), fname(b.faction), b.steps.map((s) => s.name).join(' ')].join(' '));
-  return `<div class="card bcard" data-go="#build-${esc(b.id)}" tabindex="0" role="link" data-q="${esc(q)}" style="${fstyle(b.faction)}">
+  return `<div class="card bcard${ed ? ' bc-ed' : ''}" ${ed ? '' : `data-go="#build-${id}" tabindex="0" role="link" `}data-id="${id}" data-q="${esc(q)}" style="${fstyle(b.faction)}">
     ${embHTML(b.faction, 'em')}
-    <div><h3>${esc(bname(b))}</h3><div class="meta"><span class="fac">${esc(fname(b.faction))}</span>${b.matchup ? `<span>${esc(b.matchup)}</span>` : ''}<span>${T('nSteps', { n: b.steps.length })}</span>${lt ? `<span>${T('untilT', { t: fmt(lt) })}</span>` : ''}</div></div>
-    <button class="btn pri icon" data-act="play" data-id="${esc(b.id)}" title="${T('playBuild')}" aria-label="${T('playBuild')}">${ic('play')}</button>
+    <div>${ed ? `<input class="inp bc-name" data-rn="${id}" value="${esc(bname(b))}" maxlength="120" enterkeyhint="done" aria-label="${T('fRename')}">` : `<h3>${esc(bname(b))}</h3>`}<div class="meta"><span class="fac">${esc(fname(b.faction))}</span>${b.matchup ? `<span>${esc(b.matchup)}</span>` : ''}<span>${T('nSteps', { n: b.steps.length })}</span>${lt ? `<span>${T('untilT', { t: fmt(lt) })}</span>` : ''}</div></div>
+    ${ed ? `<button class="btn ghost icon bc-grip" data-grip title="${T('fDrag')}" aria-label="${T('fDrag')}">${ic('grip')}</button>` : `<button class="btn pri icon" data-act="play" data-id="${id}" title="${T('playBuild')}" aria-label="${T('playBuild')}">${ic('play')}</button>`}
   </div>`;
 }
 function tileHTML(f, count) {
@@ -2314,14 +2361,154 @@ function vHome() {
 }
 
 /* ----- faction ----- */
+/* Builds of a faction: the order the player chose (S.order), with builds
+   that are not in it yet (new ones) first, most recent first. */
+let FED = null; // the faction whose list is in rename / reorder mode
+function factionList(f) {
+  const ord = (S.order && S.order[f]) || [];
+  return allBuilds().filter((b) => b.faction === f).sort((a, z) => {
+    const pa = ord.indexOf(a.id), pz = ord.indexOf(z.id);
+    if (pa < 0 && pz < 0) return recency(z) - recency(a);
+    if (pa < 0) return -1;
+    if (pz < 0) return 1;
+    return pa - pz;
+  });
+}
 function vFaction(f) {
   if (!FACTIONS[f]) return { redirect: '#home' };
-  const list = allBuilds().filter((b) => b.faction === f).sort((a, b) => recency(b) - recency(a));
-  return { f, title: fname(f), html: `<nav class="crumbs"><a href="#home">${ic('back')}${T('home')}</a></nav>
+  if (FED && FED !== f) FED = null;
+  const list = factionList(f), ed = FED === f && list.length > 0;
+  const own = !!(S.order[f] && S.order[f].length);
+  return { f, title: fname(f), html: `<div class="fpage${ed ? ' f-editing' : ''}"><nav class="crumbs"><a href="#home">${ic('back')}${T('home')}</a></nav>
     <div class="fhead">${facPicButton(f)}<div><h1 class="h1">${esc(fname(f))}</h1><p class="sub">${esc(nBuilds(list.length))}</p></div><span class="sp"></span>
       <div class="fh-acts"><a class="btn" href="#codex-${f}">${ic('codex')}${T('codex')}</a><button class="btn" data-act="add" data-f="${f}">${ic('upload')}${T('importShort')}</button><button class="btn pri" data-act="newBuild" data-f="${f}">${ic('plus')}${T('newBuild')}</button></div></div>
-    ${list.length > 4 ? `<div class="toolbar"><label class="search">${ic('search')}<input class="inp" type="search" data-filter=".blist .bcard" placeholder="${T('searchBuilds')}" aria-label="${T('searchBuilds')}"></label></div>` : ''}
-    ${list.length ? `<div class="blist">${list.map(bcardHTML).join('')}</div>` : `<div class="empty">${T('noBuilds')}</div>`}` };
+    ${list.length && !ed ? `<div class="toolbar f-tools">${list.length > 4 ? `<label class="search">${ic('search')}<input class="inp" type="search" data-filter=".blist .bcard" placeholder="${T('searchBuilds')}" aria-label="${T('searchBuilds')}"></label>` : ''}<button class="btn f-edit${list.length > 4 ? ' icon' : ''}" data-act="fEdit" data-f="${f}" aria-pressed="false" title="${T('fEditBtn')}" aria-label="${T('fEditBtn')}">${ic('edit')}${list.length > 4 ? '' : `<span>${T('fEdMode')}</span>`}</button></div>` : ''}
+    ${ed ? `<div class="f-edbar">${ic('edit')}<div><b>${T('fEdMode')}</b><span>${T('fEdTxt')}</span></div><div class="f-edacts">${own ? `<button class="btn ghost sm" data-act="fOrderReset" data-f="${f}">${T('fOrderDefault')}</button>` : ''}<button class="btn pri sm" data-act="fEdit" data-f="${f}">${ic('check')}${T('edDone')}</button></div></div>` : ''}
+    ${list.length ? `<div class="blist" id="blist" data-f="${f}">${list.map((b) => bcardHTML(b, ed)).join('')}</div>${!ed && list.length > 1 ? `<p class="f-hint">${ic('grip')}${T('fDragHint')}</p>` : ''}` : `<div class="empty">${T('noBuilds')}</div>`}</div>` };
+}
+ACT.fEdit = (el) => {
+  const a = document.activeElement; if (a && a.dataset && a.dataset.rn != null) fRename(a);
+  FED = FED === el.dataset.f ? null : el.dataset.f; rerender();
+};
+ACT.fOrderReset = (el) => { delete S.order[el.dataset.f]; save('order'); toast(t('fOrderReset')); rerender(); };
+/* keep what the player sees: write the current order down before a rename */
+function freezeOrder(f) { S.order[f] = factionList(f).map((b) => b.id); save('order'); }
+function fRename(el) {
+  const id = el.dataset.rn, b = getBuild(id); if (!b) return;
+  const v = el.value.replace(/\s+/g, ' ').trim();
+  if (!v) { el.value = bname(b); return; }
+  if (v === bname(b)) return;
+  freezeOrder(b.faction);
+  const c = S.builds.some((x) => x.id === id) ? b : deep(b);
+  c.name = v; saveBuild(c); el.value = v;
+  toast(t('fRenamed'));
+}
+
+/* ----- long-press (or ≡ handle) drag to reorder the builds of a faction page ----- */
+const DRAG = { t: 0, st: null, on: false, el: null, tx: 0, ty: 0, x: 0, y: 0, gx: 0, gy: 0, raf: 0, dropped: 0 };
+function dragDown(e) {
+  if (e.button > 0 || DRAG.st) return;
+  const card = e.target.closest && e.target.closest('.fpage .blist .bcard'); if (!card) return;
+  const grip = e.target.closest('[data-grip]');
+  if (!grip && e.target.closest('input,button,a,select,textarea,label')) return;
+  const r = card.getBoundingClientRect();
+  DRAG.st = { id: e.pointerId, x: e.clientX, y: e.clientY, card };
+  DRAG.gx = e.clientX - r.left; DRAG.gy = e.clientY - r.top;
+  if (grip) { e.preventDefault(); dragLift(); return; }
+  card.classList.add('holding');
+  DRAG.t = setTimeout(dragLift, 380);
+}
+function dragLift() {
+  DRAG.t = 0; const st = DRAG.st; if (!st || !st.card.isConnected) { dragCancel(); return; }
+  const card = st.card;
+  card.classList.remove('holding'); card.classList.add('dragging'); document.body.classList.add('drag-on');
+  DRAG.on = true; DRAG.el = card; DRAG.tx = DRAG.ty = 0; DRAG.x = st.x; DRAG.y = st.y;
+  const a = document.activeElement; if (a && a.blur && card.contains(a)) a.blur();
+  if (navigator.vibrate) try { navigator.vibrate(12); } catch (err) { /* ignore */ }
+  try { card.setPointerCapture(st.id); } catch (err) { /* ignore */ }
+  dragPlace();
+  DRAG.raf = requestAnimationFrame(dragLoop);
+}
+function dragMove(e) {
+  const st = DRAG.st; if (!st || e.pointerId !== st.id) return;
+  if (!DRAG.on) { if (Math.hypot(e.clientX - st.x, e.clientY - st.y) > 8) dragCancel(); return; }
+  DRAG.x = e.clientX; DRAG.y = e.clientY; dragPlace();
+}
+/* move the card in the list when the finger passes the middle of another one, then keep it under the finger */
+const layRect = (c, lr) => { const x = lr.left + c.offsetLeft, y = lr.top + c.offsetTop; return { left: x, top: y, right: x + c.offsetWidth, bottom: y + c.offsetHeight, width: c.offsetWidth, height: c.offsetHeight }; };
+function dragPlace() {
+  const card = DRAG.el; if (!card) return;
+  const list = card.parentNode, lr = list.getBoundingClientRect();
+  const sibs = [...list.children].filter((c) => c !== card && c.classList.contains('bcard') && !c.hidden);
+  const c0 = layRect(card, lr), px = DRAG.x, py = DRAG.y;
+  for (const s of sibs) {
+    const r = layRect(s, lr);
+    if (px < r.left || px > r.right || py < r.top || py > r.bottom) continue;
+    const all = [...list.children], after = all.indexOf(s) > all.indexOf(card);
+    const sameRow = Math.abs(r.top - c0.top) < 4, midX = r.left + r.width / 2, midY = r.top + r.height / 2;
+    const past = sameRow ? (after ? px > midX : px < midX) : (after ? py > midY : py < midY);
+    if (!past) break;
+    const before = new Map(sibs.map((c) => [c, c.getBoundingClientRect()]));
+    list.insertBefore(card, after ? s.nextSibling : s);
+    const lr2 = list.getBoundingClientRect();
+    for (const [c, r0] of before) {
+      const r1 = layRect(c, lr2), dx = r0.left - r1.left, dy = r0.top - r1.top;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+      c.style.transition = 'none'; c.style.transform = `translate(${dx}px,${dy}px)`;
+      c.getBoundingClientRect();
+      c.style.transition = ''; c.style.transform = '';
+    }
+    break;
+  }
+  const n = layRect(card, list.getBoundingClientRect());
+  DRAG.tx = px - DRAG.gx - n.left; DRAG.ty = py - DRAG.gy - n.top;
+  card.style.transform = `translate(${DRAG.tx}px,${DRAG.ty}px)`;
+}
+/* scroll the page while the card is held near the top or bottom of the screen */
+function dragLoop() {
+  if (!DRAG.on) return;
+  const bar = $('.top'), topB = (bar ? bar.getBoundingClientRect().bottom : 0) + 56, botB = window.innerHeight - 64;
+  let v = 0;
+  if (DRAG.y < topB) v = -Math.min(16, (topB - DRAG.y) / 4 + 2);
+  else if (DRAG.y > botB) v = Math.min(16, (DRAG.y - botB) / 4 + 2);
+  if (v) window.scrollBy(0, v);
+  dragPlace();
+  DRAG.raf = requestAnimationFrame(dragLoop);
+}
+function dragUp(e) {
+  const st = DRAG.st; if (!st || (e && e.pointerId !== st.id)) return;
+  if (DRAG.on) {
+    const card = DRAG.el, list = card.parentNode, f = list.dataset.f;
+    card.classList.add('settle'); card.style.transform = '';
+    setTimeout(() => card.classList.remove('settle'), 220);
+    const ids = [...list.querySelectorAll('.bcard')].map((c) => c.dataset.id);
+    if (ids.join('|') !== factionList(f).map((b) => b.id).join('|')) {
+      const rest = (S.order[f] || []).filter((id) => !ids.includes(id));
+      S.order[f] = ids.concat(rest); save('order'); toast(t('fOrderSaved'));
+    }
+    DRAG.dropped = Date.now();
+  }
+  dragCancel();
+}
+function dragCancel() {
+  if (DRAG.t) clearTimeout(DRAG.t);
+  if (DRAG.raf) cancelAnimationFrame(DRAG.raf);
+  const st = DRAG.st;
+  if (st && st.card) { st.card.classList.remove('holding', 'dragging'); if (!st.card.classList.contains('settle')) st.card.style.transform = ''; }
+  document.body.classList.remove('drag-on');
+  Object.assign(DRAG, { t: 0, st: null, on: false, el: null, raf: 0, tx: 0, ty: 0 });
+}
+/* keyboard: arrow keys on a ≡ handle move its build */
+function gripKey(e) {
+  const g = e.target.closest && e.target.closest('[data-grip]'); if (!g || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return false;
+  e.preventDefault();
+  const card = g.closest('.bcard'), list = card.parentNode, f = list.dataset.f;
+  if (e.key === 'ArrowUp' && card.previousElementSibling) list.insertBefore(card, card.previousElementSibling);
+  else if (e.key === 'ArrowDown' && card.nextElementSibling) list.insertBefore(card.nextElementSibling, card);
+  else return true;
+  S.order[f] = [...list.querySelectorAll('.bcard')].map((c) => c.dataset.id); save('order');
+  g.focus();
+  return true;
 }
 
 /* ----- build page ----- */
@@ -2828,9 +3015,9 @@ ACT.restoreDefaults = () => {
 };
 ACT.resetAll = async () => {
   if (!(await confirmBox(t('resetAll'), t('confirmResetAll'), { ok: t('resetAll'), danger: true }))) return;
-  for (const k of ['settings', 'builds', 'hidden', 'usage', 'journal', 'images', 'session']) LS.del(k);
+  for (const k of ['settings', 'builds', 'hidden', 'usage', 'journal', 'images', 'session', 'order']) LS.del(k);
   keepAwake(false);
-  Object.assign(S, { settings: Object.assign({}, DEFAULT_SETTINGS), builds: [], hidden: [], usage: {}, journal: [], images: {}, session: null, draft: null, entryDraft: null });
+  Object.assign(S, { settings: Object.assign({}, DEFAULT_SETTINGS), builds: [], hidden: [], usage: {}, journal: [], images: {}, session: null, order: {}, draft: null, entryDraft: null });
   stepMatchCache.clear(); toast(t('erased')); go('#home');
 };
 function onSettingChange(el) {
@@ -3795,6 +3982,14 @@ function playerKey(e) {
 /* =====================================================================
    Start-up & event wiring
    ===================================================================== */
+/* a long-press drag ends with a click: it must not open the build */
+document.addEventListener('click', (e) => { if (Date.now() - DRAG.dropped < 300) { e.stopPropagation(); e.preventDefault(); } }, true);
+document.addEventListener('pointerdown', dragDown);
+document.addEventListener('pointermove', dragMove);
+document.addEventListener('pointerup', dragUp);
+document.addEventListener('pointercancel', dragUp);
+document.addEventListener('touchmove', (e) => { if (DRAG.on) e.preventDefault(); }, { passive: false });
+document.addEventListener('contextmenu', (e) => { if (DRAG.on || DRAG.t) e.preventDefault(); });
 document.addEventListener('click', (e) => {
   const a = e.target.closest('[data-act]');
   if (a && !a.disabled && ACT[a.dataset.act]) {
@@ -3807,7 +4002,8 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-go]')) { e.preventDefault(); go(e.target.dataset.go); return; }
-  if (e.key === 'Enter' && e.target.dataset && e.target.dataset.ti != null) { e.preventDefault(); e.target.blur(); return; }
+  if (e.key === 'Enter' && e.target.dataset && (e.target.dataset.ti != null || e.target.dataset.rn != null)) { e.preventDefault(); e.target.blur(); return; }
+  if (gripKey(e)) return;
   playerKey(e);
 });
 document.addEventListener('input', (e) => {
@@ -3821,6 +4017,7 @@ document.addEventListener('input', (e) => {
 document.addEventListener('change', (e) => {
   const el = e.target;
   if (el.dataset.ti != null) pTimeChange(el);
+  else if (el.dataset.rn != null) fRename(el);
   else if (el.dataset.set != null) onSettingChange(el);
   else if (el.tagName === 'SELECT' && (el.dataset.b != null || el.dataset.s != null)) onDraftInput(el);
   else if (el.dataset.s === 'name') autofill(+el.dataset.i, true);
@@ -3840,6 +4037,7 @@ buildIndex();
 if (!Array.isArray(S.builds)) S.builds = [];
 S.builds = S.builds.filter((b) => isObj(b) && b.id && Array.isArray(b.steps));
 if (!Array.isArray(S.hidden)) S.hidden = [];
+if (!isObj(S.order)) S.order = {};
 if (!isObj(S.usage)) S.usage = {};
 if (!isObj(S.images)) S.images = {};
 S.journal = Array.isArray(S.journal) ? S.journal.filter(isObj).map(sanitizeEntry) : [];
