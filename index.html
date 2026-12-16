@@ -613,8 +613,72 @@ a.cx-ln:hover{border-color:rgba(var(--accent-rgb),.55)}
   .p-tools .p-note{width:36px;padding:0}
 }
 @media(max-width:420px){.p-tools [data-act=pMode] .lbl{display:none}.p-tools [data-act=pMode] .i{display:inline-block;width:15px;height:15px}.p-tools [data-act=pMode]{min-width:34px!important}}
+@media(max-width:400px){.p-tools{gap:3px}.p-tools .btn.sm.icon,.p-tools .p-note{width:32px}.p-tools .p-szb{padding:0 6px;gap:2px}.p-tools .seg.sm button{padding:0 4px}.p-tools [data-act=pMode]{min-width:30px!important}}
 @media(max-width:340px){.p-tools{flex-wrap:wrap!important;overflow:visible!important}}
 @media(max-width:560px){.livebar{gap:8px;padding-right:max(10px,env(safe-area-inset-right))}.livebar .t{font-size:18px}.livebar .btn.sm:not(.lb-x){padding:0 9px}}
+/* v1.2: theme-coloured ticks, end box in view, no text selection while playing */
+.row.done .chk{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.p-end{border-color:rgba(var(--accent-rgb),.5);background:rgba(var(--accent-rgb),.08)}
+.p-end b{color:var(--accent)}
+.p-steps{padding-bottom:0}
+.p-main{padding-bottom:30vh}
+@media(max-width:980px){.p-main{padding-bottom:45vh}}
+.player{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.player input,.player textarea{-webkit-user-select:text;user-select:text}
+.p-title .p-min{margin-left:-6px;flex:none}
+.p-edchip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600;color:var(--accent);border:1px solid rgba(var(--accent-rgb),.5);white-space:nowrap;flex:none}
+.p-edchip .i{width:12px;height:12px}
+/* edit mode */
+.p-edit[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.p-edbar{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(var(--accent-rgb),.65);background:rgba(var(--accent-rgb),.08)}
+.p-edbar>.i{width:20px;height:20px;color:var(--accent);flex:none}
+.p-edbar p{flex:1;font-size:14px;color:var(--ink2);margin:0;line-height:1.4}
+.p-edbar p b{display:block;color:var(--ink);font-family:var(--display);font-size:15px}
+.editing .chk,.editing .dl,.editing .prog{visibility:hidden}
+.tm-in{width:100%;max-width:5.4em;font:inherit;color:var(--ink);background:var(--field);border:1.5px solid rgba(var(--accent-rgb),.75);border-radius:8px;padding:.28em .3em;text-align:center}
+.tm-in:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.3)}
+.tm-in.bad{border-color:var(--bad)}
+.nm-ed{display:inline-flex;align-items:center;gap:.5em;max-width:100%;padding:.22em .55em;margin:-.22em 0 .1em -.55em;border:1.5px solid rgba(var(--accent-rgb),.75);border-radius:8px;background:rgba(var(--accent-rgb),.07);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.nm-ed .i{width:.95em;height:.95em;color:var(--accent);flex:none}
+.nm-ed:hover{background:rgba(var(--accent-rgb),.15)}
+.row.moved{animation:moved 1.4s ease-out}
+@keyframes moved{0%{box-shadow:0 0 0 2px var(--accent),0 0 24px rgba(var(--accent-rgb),.5)}100%{box-shadow:0 0 0 0 transparent}}
+@media(max-width:560px){.row>:nth-child(3) .nm-ed{margin-left:0}}
+/* unit picker */
+.pk-top{position:sticky;top:-18px;z-index:2;margin:-18px -20px 12px;padding:14px 20px 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+.pk-search{display:block;max-width:none;margin:0}
+.pk-sec{margin:0 0 14px}
+.pk-sec:not(:has(.pk-it:not([hidden]))){display:none}
+.pk-none{display:none}
+.pk-all:not(:has(.pk-it:not([hidden]))) .pk-none{display:block}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.pk-it{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.pk-it:hover,.pk-it:focus-visible{border-color:rgba(var(--accent-rgb),.6);outline:none}
+.pk-it.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:rgba(var(--accent-rgb),.1)}
+.pk-it[hidden]{display:none}
+.pk-b{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pk-b b{font-family:var(--display);font-weight:600;font-size:15px;line-height:1.2}
+.pk-m{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:12.5px}
+/* keep / copy / drop the changes */
+.ed-opts{display:flex;flex-direction:column;gap:8px}
+.ed-opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.ed-opt>.i{width:20px;height:20px;flex:none;color:var(--ink2)}
+.ed-opt b{display:block;font-family:var(--display);font-size:16px}
+.ed-opt small{display:block;color:var(--ink3);font-size:13.5px;margin-top:2px}
+.ed-opt:hover,.ed-opt:focus-visible{border-color:rgba(var(--accent-rgb),.6);outline:none}
+.ed-opt.pri{border-color:rgba(var(--accent-rgb),.6);background:rgba(var(--accent-rgb),.1)}
+.ed-opt.pri>.i{color:var(--accent)}
+.ed-tip{color:var(--ink);line-height:1.5}
+/* timing column help */
+.tl-help{display:flex;align-items:flex-start;gap:10px;margin:-4px 0 14px;padding:10px 8px 10px 12px;border-radius:12px;background:rgba(var(--accent-rgb),.06);border:1px solid rgba(var(--accent-rgb),.25);color:var(--ink2);font-size:14px;line-height:1.45}
+.tl-help>.i{width:18px;height:18px;color:var(--accent);flex:none;margin-top:1px}
+.tl-help p{flex:1;min-width:0;margin:0}
+.btn.sm.icon.tl-x{flex:none;min-height:30px;height:auto;width:auto;min-width:30px;padding:0 6px;gap:6px;white-space:nowrap}
+.tl-x .lbl:empty{display:none}
+.btn.sm.icon.tl-x.arm{color:#fff;background:var(--bad);padding:0 10px}
+/* editor: the step being edited gets the theme border */
+.ed-step{transition:border-color .15s,box-shadow .15s}
+.ed-step:focus-within{border-color:rgba(var(--accent-rgb),.8);box-shadow:0 0 0 1px rgba(var(--accent-rgb),.45),0 12px 28px -16px rgba(var(--accent-rgb),.85)}
 </style>
 </head>
 <body>
@@ -631,7 +695,7 @@ a.cx-ln:hover{border-color:rgba(var(--accent-rgb),.55)}
    Cogitator — Dawn of War IV build order tracker
    One self-contained file: open it in a browser or host it on GitHub Pages.
    ===================================================================== */
-const APP = { name: 'Cogitator', version: '1.1.0', ns: 'cog1.' };
+const APP = { name: 'Cogitator', version: '1.2.0', ns: 'cog1.' };
 // Unit, building and faction pictures are loaded from metabot.gg (see the README to use your own).
 const MB = 'https://metabot.gg/web/dawn-of-war-4/';
 
@@ -967,6 +1031,19 @@ const ALIASES = {
    --------------------------------------------------------------------- */
 const I18N = {
   en: {
+    pEditBtn: 'Edit this build for this match', pEditLive: 'Pause the match to edit the build', edMode: 'Edit mode', edModeTxt: 'Tap a time to type another one, or a unit / building to swap it. For this match only.',
+    edDone: 'Done', edChanged: 'edited', edTipT: 'Edit for this match', gotIt: 'Got it',
+    edTip: 'Your changes only apply to this match. When you end the match or close the build, you choose: update the build, save the changes as a new build, or drop them.',
+    edTip2: 'Times: type 1:30, or just 130. The step moves to its place in the order.', edTimeAria: 'Time of step {n}', edBadTime: 'Time not understood: type m:ss, e.g. 1:30',
+    pickTitle: 'Choose a unit or building', pickSearch: 'Search…', edDelStep: 'Remove this step', edStepRemoved: 'Step removed (this match only)',
+    edKeepT: 'Keep the changes?', edKeepTxt: 'You changed “{n}” for this match. What should happen to the changes?',
+    edUpdate: 'Update the build', edUpdateTxt: 'The build keeps these changes.', edCopy: 'Save as a new build', edCopyTxt: 'A copy with the changes; the original stays as it was.',
+    edDrop: 'Drop the changes', edDropTxt: 'The build stays as it was.', edBack: 'Back', edUpdated: 'Build updated', edCopied: 'New build saved: {n}', edCopySuffix: '(edited)',
+    tlHelp0: 'Base income: timings with only your starting income. Use them when you can’t take extra points early.',
+    tlHelp1: 'With 2 points + 1 node: faster timings, if you hold 2 extra capture points and 1 power node early. Use them when your map control is good.',
+    tlHelpGen: 'This build has two timing columns. “{c}” is shown; switch above to use the other one. The live player uses the same choice.',
+    tlHelpHide: 'Hide these explanations on every build (tap twice)', tlHelpArm: 'Hide?', tlHelpHidden: 'Explanations hidden (Settings to show them again)',
+    s_tlHelp: 'Timing column explanations', s_tlHelpTxt: 'A short explanation under the timing choice on build pages.',
     pMin: 'Leave the player (the match keeps running)', lbClose: 'Close this build (tap twice)', lbArm: 'Close?', buildClosed: 'Build closed', k_spaceKey: 'Space',
     s_navBar: 'Android buttons', s_navBarTxt: 'Keep Android’s bottom buttons (back, home, recent apps) visible, even in full screen.',
     navBarReinstall: 'The installed app keeps its current look until it is installed again: uninstall it, then use Install above. (Chrome may also update it by itself after a while.)',
@@ -1060,6 +1137,19 @@ const I18N = {
     keyHint: 'Shortcuts: Space confirm · Backspace undo · P pause · +/− size · N note',
   },
   fr: {
+    pEditBtn: 'Modifier ce build pour ce match', pEditLive: 'Mets le match en pause pour modifier le build', edMode: 'Mode modification', edModeTxt: 'Touche un temps pour en taper un autre, ou une unité / un bâtiment pour le remplacer. Pour ce match seulement.',
+    edDone: 'Terminé', edChanged: 'modifié', edTipT: 'Modifier pour ce match', gotIt: 'Compris',
+    edTip: 'Tes changements valent seulement pour ce match. Quand tu termines le match ou fermes le build, tu choisis : mettre à jour le build, enregistrer les changements comme nouveau build, ou les laisser tomber.',
+    edTip2: 'Temps : tape 1:30, ou simplement 130. L\'étape se place toute seule dans l\'ordre.', edTimeAria: 'Temps de l\'étape {n}', edBadTime: 'Temps pas compris : tape m:ss, par ex. 1:30',
+    pickTitle: 'Choisir une unité ou un bâtiment', pickSearch: 'Chercher…', edDelStep: 'Retirer cette étape', edStepRemoved: 'Étape retirée (pour ce match)',
+    edKeepT: 'Garder les changements ?', edKeepTxt: 'Tu as modifié « {n} » pour ce match. Que faire de ces changements ?',
+    edUpdate: 'Mettre à jour le build', edUpdateTxt: 'Le build garde ces changements.', edCopy: 'Enregistrer comme nouveau build', edCopyTxt: 'Une copie avec les changements ; l\'original reste comme avant.',
+    edDrop: 'Ne rien garder', edDropTxt: 'Le build reste comme avant.', edBack: 'Retour', edUpdated: 'Build mis à jour', edCopied: 'Nouveau build enregistré : {n}', edCopySuffix: '(modifié)',
+    tlHelp0: 'Revenu de base : les timings avec seulement ton revenu de départ. Utilise-les si tu ne prends pas de points en plus tôt dans la partie.',
+    tlHelp1: 'Avec 2 points + 1 nœud : des timings plus rapides, si tu tiens tôt 2 points de capture en plus et 1 nœud d\'énergie. Utilise-les quand ton contrôle de la carte est bon.',
+    tlHelpGen: 'Ce build a deux colonnes de timing. « {c} » est affichée ; change au-dessus pour utiliser l\'autre. Le lecteur en direct utilise le même choix.',
+    tlHelpHide: 'Masquer ces explications sur tous les builds (appuie 2 fois)', tlHelpArm: 'Masquer ?', tlHelpHidden: 'Explications masquées (Paramètres pour les remettre)',
+    s_tlHelp: 'Explications des colonnes de timing', s_tlHelpTxt: 'Une petite explication sous le choix du timing, sur la page des builds.',
     pMin: 'Quitter le lecteur (le match continue)', lbClose: 'Fermer ce build (appuie 2 fois)', lbArm: 'Fermer ?', buildClosed: 'Build fermé', k_spaceKey: 'Espace',
     s_navBar: 'Boutons d\'Android', s_navBarTxt: 'Garde visibles les boutons du bas d\'Android (retour, accueil, applis récentes), même en plein écran.',
     navBarReinstall: 'L\'appli installée garde son allure actuelle tant qu\'elle n\'est pas réinstallée : désinstalle-la, puis utilise Installer ci-dessus. (Chrome peut aussi la mettre à jour tout seul après un moment.)',
@@ -1199,7 +1289,7 @@ const DEFAULT_SETTINGS = {
   lang: 'en', mode: 'check', size: 2, notes: true, autoscroll: true, timeline: 0,
   unitImg: true, srcImg: true, remoteImg: true,
   theme: 'faction', accent: '#8ecbff', hlMode: 'auto', highlight: '#ffd166', fx: true,
-  sound: 'off', lead: 5, wake: true, navBar: false,
+  sound: 'off', lead: 5, wake: true, navBar: false, tlHelp: true, editTip: false,
 };
 const S = {
   settings: Object.assign({}, DEFAULT_SETTINGS, LS.get('settings', {})),
@@ -1276,6 +1366,7 @@ const ICONS = {
   layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>', db: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
   palette: '<path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.5-.8 1.5-1.5 0-1.2-1-1.5-1-2.5s.8-1.5 1.8-1.5H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+  swap: '<path d="M7 7h11l-3-3M17 17H6l3 3"/>',
   arrowL: '<path d="M20 12H5M11 5l-7 7 7 7"/>', textsize: '<path d="M3 19l5-14 5 14M5 14h6"/><path d="M14 19l3.5-9 3.5 9M15.2 16h4.6"/>',
   codex: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
   expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', shrink: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
@@ -2113,7 +2204,7 @@ function renderLivebar() {
 }
 /* The X of the live bar closes the build, on a second tap within 3 seconds. */
 let lbArmed = false, lbTimer = 0;
-ACT.lbClose = (el) => {
+ACT.lbClose = async (el) => {
   if (!lbArmed) {
     lbArmed = true; el.classList.add('arm'); el.querySelector('.lbl').textContent = t('lbArm'); el.setAttribute('aria-label', t('lbArm'));
     clearTimeout(lbTimer);
@@ -2121,7 +2212,10 @@ ACT.lbClose = (el) => {
     return;
   }
   lbArmed = false; clearTimeout(lbTimer);
+  const id = S.session && S.session.buildId;
+  const r = await resolveEdits(); if (!r) { renderLivebar(); return; }
   endSession(); renderLivebar(); toast(t('buildClosed'));
+  afterEdits(r, id);
 };
 
 /* ----- small popover anchored to a button (row size in the player) ----- */
@@ -2273,12 +2367,25 @@ function vBuild(id) {
       <span class="sp"></span>
       <button class="btn danger" data-act="del" data-id="${bid}">${ic('trash')}${T('delete')}</button>
     </div>
-    <section class="sec">${secH(t('steps'), alt ? tlSeg(b, tl) : '')}<ol class="steps">${b.steps.map((s, i) => stepHTML(b, s, i, tl)).join('')}</ol></section>
+    <section class="sec">${secH(t('steps'), alt ? tlSeg(b, tl) : '')}${alt && S.settings.tlHelp ? tlHelpHTML(b, tl) : ''}<ol class="steps">${b.steps.map((s, i) => stepHTML(b, s, i, tl)).join('')}</ol></section>
     <section class="sec">${secH(t('matchLog'), `<button class="btn sm" data-act="note" data-id="${bid}">${ic('note')}${T('writeNote')}</button>`)}
       ${statsHTML(entries, (S.usage[b.id] || {}).plays || 0)}
       <div class="jlist" style="margin-top:12px">${entries.length ? entries.map(jentryHTML).join('') : `<div class="empty">${T('noEntries')}</div>`}</div></section>` };
 }
 ACT.tl = (el) => { S.settings.timeline = +el.dataset.v; save('settings'); rerender(); };
+function tlHelpHTML(b, tl) {
+  const l0 = b.labels && b.labels[0], mb = norm(isObj(l0) ? l0.en : l0) === 'base income';
+  const txt = mb ? t('tlHelp' + tl) : t('tlHelpGen', { c: tlLabel(b, tl) });
+  return `<div class="tl-help">${ic('info')}<p>${esc(txt)}</p><button class="btn ghost sm icon tl-x" data-act="tlHelpX" title="${T('tlHelpHide')}" aria-label="${T('tlHelpHide')}">${ic('x')}<span class="lbl"></span></button></div>`;
+}
+/* A button that needs a second tap within 3 seconds. */
+const armed = new WeakMap();
+function twice(el, label, fn) {
+  if (armed.has(el)) { clearTimeout(armed.get(el)); armed.delete(el); fn(); return; }
+  el.classList.add('arm'); const l = el.querySelector('.lbl'); if (l) l.textContent = label;
+  armed.set(el, setTimeout(() => { armed.delete(el); el.classList.remove('arm'); if (l) l.textContent = ''; }, 3000));
+}
+ACT.tlHelpX = (el) => twice(el, t('tlHelpArm'), () => { S.settings.tlHelp = false; save('settings'); toast(t('tlHelpHidden')); rerender(); });
 ACT.edit = (el) => go('#edit-' + el.dataset.id);
 ACT.dup = (el) => {
   const b = getBuild(el.dataset.id); if (!b) return;
@@ -2675,7 +2782,7 @@ function vPrefs() {
       row(t('s_mode'), t('s_modeTxt'), seg('mode', [['check', t('modeCheckLong')], ['auto', t('modeAutoLong')]])),
       row(t('s_size'), t('s_sizeTxt'), seg('size', SIZE_LABELS.map((l, i) => [i, l]))),
       row(t('s_timeline'), t('s_timelineTxt'), seg('timeline', [[0, t('tlFirst')], [1, t('tlSecond')]])),
-      trow('notes', t('s_notes')), trow('autoscroll', t('s_scroll')),
+      trow('notes', t('s_notes')), trow('autoscroll', t('s_scroll')), trow('tlHelp', t('s_tlHelp'), t('s_tlHelpTxt')),
     ].join(''))}
     ${card('image', t('s_images'), [
       trow('unitImg', t('s_unitImg'), t('s_unitImgTxt')), trow('srcImg', t('s_srcImg'), t('s_srcImgTxt')), trow('remoteImg', t('s_remote'), t('s_remoteTxt')),
@@ -3223,7 +3330,9 @@ function computeState(b, ss) {
   for (let i = cur - 1; i >= 0; i--) if (eff[i] != null && (grp == null || eff[i] < grp)) { startT = eff[i]; break; }
   return { el, eff, done, cur, next, inGrp, startT };
 }
-const pbuild = () => (S.session ? getBuild(S.session.buildId) : null);
+/* The build being played, with the steps changed for this match (edit mode) if any. */
+const withSes = (b, ss = S.session) => (b && ss && ss.steps && ss.buildId === b.id ? Object.assign({}, b, { steps: ss.steps }) : b);
+const pbuild = () => (S.session ? withSes(getBuild(S.session.buildId)) : null);
 const blurActive = () => { const a = document.activeElement; if (a && a !== document.body && a.blur) a.blur(); };
 const nameOf = (b, s) => (s.count > 1 ? s.count + ' × ' : '') + stepName(s, matchStep(s, b.faction));
 
@@ -3237,12 +3346,13 @@ function scrollToRow(row, smooth) {
   else row.style.scrollMarginTop = '';
   row.scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
 }
-function playRowHTML(b, s, i, tl) {
+function playRowHTML(b, s, i, tl, ed) {
   const m = matchStep(s, b.faction), kind = stepKind(s, m), name = stepName(s, m), tm = timeOf(s, tl), note = L(s.note);
+  const nm = `<div class="nm">${esc(name)}${s.count > 1 ? `<span class="cnt">×${s.count}</span>` : ''}</div>`;
   return `<li class="row" id="r${i}">
-    <div class="tm">${tm != null ? fmt(tm) : '—'}</div>
+    <div class="tm">${ed ? `<input class="tm-in" data-ti="${i}" value="${tm != null ? fmt(tm) : ''}" inputmode="numeric" autocomplete="off" placeholder="m:ss" aria-label="${T('edTimeAria', { n: i + 1 })}">` : tm != null ? fmt(tm) : '—'}</div>
     ${S.settings.unitImg ? icoHTML(b.faction, m, name, kind) : '<span></span>'}
-    <div><div class="nm">${esc(name)}${s.count > 1 ? `<span class="cnt">×${s.count}</span>` : ''}</div>
+    <div>${ed ? `<button class="nm-ed" data-act="pPick" data-i="${i}" title="${T('pickTitle')}">${nm}${ic('swap')}</button>` : nm}
       <div class="mt">${costHTML(s.cost)}${producerHTML(b.faction, m)}</div>
       ${S.settings.notes && note ? `<div class="nt">${esc(note)}</div>` : ''}</div>
     <span class="dl" id="d${i}"></span>
@@ -3251,7 +3361,7 @@ function playRowHTML(b, s, i, tl) {
   </li>`;
 }
 function vPlay(id) {
-  const b = getBuild(id);
+  let b = getBuild(id);
   if (!b) return notFound();
   let ss = S.session;
   if (!ss || ss.buildId !== id || ss.ended) {
@@ -3259,12 +3369,14 @@ function vPlay(id) {
     if (other) return { f: b.faction, title: bname(b), html: `<div class="empty" style="max-width:620px;margin:40px auto"><p style="font-size:18px;color:var(--ink);margin-bottom:6px">${T('otherMatch', { name: bname(other) })}</p><p style="margin-bottom:18px">${T('otherMatchTxt')}</p><div class="actions" style="justify-content:center"><a class="btn" href="#play-${esc(other.id)}">${T('returnTo')}</a><button class="btn pri" data-act="pNew">${ic('play')}${T('startNew')}</button></div></div>` };
     ss = S.session = newSession(b); save('session');
   }
-  const tl = ss.timeline, timed = b.steps.some((s) => s.time != null);
+  b = withSes(b, ss);
+  const tl = ss.timeline, timed = b.steps.some((s) => s.time != null), ed = !!SES.edit && !(ss.startedAt && !ss.pausedAt);
+  if (!ed) SES.edit = false;
   if (!timed) ss.mode = 'check';
   return { f: b.faction, title: bname(b), after: () => { Object.assign(SES, { lastState: '', lastCur: null, lastClock: '', lastNext: '', first: true }); playerTick(); if (running()) keepAwake(true); }, html: `
-  <div class="player${ss.mode === 'auto' ? ' auto' : ''}" id="player" style="--s:${SIZES[ss.scale] || 1}">
+  <div class="player${ss.mode === 'auto' ? ' auto' : ''}${ed ? ' editing' : ''}" id="player" style="--s:${SIZES[ss.scale] || 1}">
     <aside class="p-side">
-      <div class="p-title">${embHTML(b.faction, 'em-xs')}<div><b>${esc(bname(b))}</b><small>${esc(fname(b.faction))}${b.matchup ? ' · ' + esc(b.matchup) : ''}</small></div><span class="sp"></span><a class="btn ghost sm icon p-min" href="#build-${esc(b.id)}" title="${T('pMin')} (Esc)" aria-label="${T('pMin')}">${ic('arrowL')}</a></div>
+      <div class="p-title"><a class="btn ghost sm icon p-min" href="#build-${esc(b.id)}" title="${T('pMin')} (Esc)" aria-label="${T('pMin')}">${ic('arrowL')}</a>${embHTML(b.faction, 'em-xs')}<div><b>${esc(bname(b))}</b><small>${esc(fname(b.faction))}${b.matchup ? ' · ' + esc(b.matchup) : ''}</small></div><span class="sp"></span>${ss.edited ? `<span class="p-edchip">${ic('edit')}${T('edChanged')}</span>` : ''}</div>
       <div class="p-clockbox hud">
         <div class="p-state" id="p-state"></div>
         <div class="clock" id="p-clock" role="timer">0:00</div>
@@ -3280,12 +3392,14 @@ function vPlay(id) {
         <button class="btn sm p-szb" data-act="pSizeMenu" id="p-szb" aria-haspopup="dialog" aria-expanded="false" title="${T('rowSize')} (− / +)" aria-label="${T('rowSize')}">${ic('textsize')}<span class="p-szl">${SIZE_LABELS[ss.scale]}</span></button>
         <button class="btn sm p-note" data-act="pNote" title="${T('quickNote')} (N)" aria-label="${T('quickNote')}">${ic('note')}<span class="lbl">${T('quickNote')}</span></button>
         <button class="btn sm icon ghost" data-act="pSound" id="p-snd" title="${T('sound')}" aria-label="${T('sound')}">${ic(S.settings.sound === 'off' ? 'mute' : 'vol')}</button>
+        <button class="btn sm icon p-edit" data-act="pEdit" id="p-edit" aria-pressed="${ed}" title="${T('pEditBtn')}" aria-label="${T('pEditBtn')}">${ic('edit')}</button>
       </div>
       ${timed ? '' : `<p class="p-notice">${T('noTimesNotice')}</p>`}
       <p class="muted p-keys">${T('keyHint')}</p>
     </aside>
     <section class="p-main">
-      <ol class="p-steps" id="p-steps">${b.steps.map((s, i) => playRowHTML(b, s, i, tl)).join('')}</ol>
+      ${ed ? `<div class="p-edbar">${ic('edit')}<p><b>${T('edMode')}</b>${T('edModeTxt')}</p><button class="btn sm pri" data-act="pEdit">${ic('check')}${T('edDone')}</button></div>` : ''}
+      <ol class="p-steps" id="p-steps">${b.steps.map((s, i) => playRowHTML(b, s, i, tl, ed)).join('')}</ol>
       <div class="p-end" id="p-end"><b>${T('allDone')}</b><p class="muted" style="margin-bottom:14px">${T('allDoneTxt')}</p><button class="btn pri" data-act="pEnd">${ic('flag')}${T('endMatch')}</button></div>
     </section>
   </div>` };
@@ -3300,6 +3414,9 @@ function renderControls(ss, state) {
   const [act, icon, label, cls, key] = state === 'ready' ? ['pStart', 'play', 'startMatch', 'pri', t('k_spaceKey')] : state === 'live' ? ['pPause', 'pause', 'pause', '', 'P'] : ['pResume', 'play', 'resume', 'pri', 'P'];
   box.innerHTML = `<button class="btn big ${cls}" data-act="${act}" title="${T(label)} (${esc(key)})">${ic(icon)}<span>${T(label)}</span></button>`;
   $$('#p-ctl [data-need]').forEach((el) => { el.disabled = !ss.startedAt; });
+  const pe = $('#p-edit');
+  if (pe) { pe.disabled = state === 'live'; pe.title = t(state === 'live' ? 'pEditLive' : 'pEditBtn'); }
+  if (state === 'live' && SES.edit) { SES.edit = false; setTimeout(() => { if (S.route.name === 'play') rerender(); }, 0); }
   hint.textContent = state === 'ready' ? t('startHint') : '';
 }
 function playerTick() {
@@ -3351,7 +3468,11 @@ function playerTick() {
     if (st.next >= 0) { const tn = st.eff[st.next]; nx += `<div class="ln"><span class="k">${T('next')}</span><span class="v">${esc(nameOf(b, b.steps[st.next]))}</span><span class="w">${tn != null ? T('atT', { t: fmt(tn) }) : ''}</span></div>`; }
   }
   if (nx !== SES.lastNext) { $('#p-next').innerHTML = nx; SES.lastNext = nx; }
-  $('#p-end').classList.toggle('on', st.cur < 0);
+  const endBox = $('#p-end'), endOn = st.cur < 0 && !SES.edit;
+  if (endBox.classList.contains('on') !== endOn) {
+    endBox.classList.toggle('on', endOn);
+    if (endOn && !SES.first) setTimeout(() => { if (endBox.isConnected) scrollToRow(endBox, !matchMedia('(prefers-reduced-motion: reduce)').matches); }, 60);
+  }
   if (st.cur !== SES.lastCur) {
     SES.lastCur = st.cur;
     if (S.settings.autoscroll && st.cur > 0) {
@@ -3385,8 +3506,19 @@ function endSession() {
   try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* ignore */ }
 }
 function leavePlayer() {
-  keepAwake(false);
-  if (S.session && !S.session.startedAt) { S.session = null; save('session'); }
+  keepAwake(false); SES.edit = false;
+  const ss = S.session;
+  if (!ss || ss.startedAt) return;
+  if (ss.edited && ss.steps) {
+    const id = ss.buildId;
+    resolveEdits().then((r) => {
+      if (!r) { go('#play-' + id); return; }
+      if (S.session && !S.session.startedAt) { S.session = null; save('session'); }
+      afterEdits(r, id);
+    });
+    return;
+  }
+  S.session = null; save('session');
 }
 function nudge(d) {
   const ss = S.session; if (!ss) return;
@@ -3470,7 +3602,7 @@ ACT.pResume = () => {
 ACT.pReset = async () => {
   const old = S.session, b = pbuild(); if (!old || !b) return;
   if (!(await confirmBox(t('confirmReset'), '', { ok: t('reset'), danger: true }))) return;
-  S.session = Object.assign(newSession(b), { mode: old.mode, timeline: old.timeline, scale: old.scale });
+  S.session = Object.assign(newSession(b), { mode: old.mode, timeline: old.timeline, scale: old.scale, steps: old.steps || null, edited: !!old.edited });
   save('session'); keepAwake(false); rerender();
 };
 ACT.pCheck = (el) => {
@@ -3504,11 +3636,135 @@ ACT.pSound = (el) => {
   blurActive();
 };
 ACT.pNote = () => quickNote();
-ACT.pEnd = () => {
+ACT.pEnd = async () => {
   const ss = S.session; if (!ss) return;
+  if (!(await resolveEdits())) return;
+  if (S.session !== ss) return;
   if (!ss.startedAt) { const b = pbuild(); endSession(); go(b ? '#build-' + b.id : '#home'); return; }
   openPostMatch();
 };
+
+/* ----- edit mode: change times and units for this match only ----- */
+function ensureSesSteps() {
+  const ss = S.session; if (!ss) return null;
+  if (!ss.steps) { const b = getBuild(ss.buildId); if (!b) return null; ss.steps = deep(b.steps); }
+  return ss.steps;
+}
+/* Replace the steps, keeping the ticks on the same steps when they move. */
+function setSesSteps(next) {
+  const ss = S.session, old = ss.steps, pos = new Map(next.map((s, i) => [s, i]));
+  const checks = {};
+  for (const k of Object.keys(ss.checks)) { const j = pos.get(old[+k]); if (j != null) checks[j] = ss.checks[k]; }
+  ss.checks = checks; ss.order = ss.order.map((k) => pos.get(old[k])).filter((j) => j != null);
+  ss.steps = next; ss.edited = true; save('session');
+}
+ACT.pEdit = () => {
+  const ss = S.session; if (!ss) return;
+  if (ss.startedAt && !ss.pausedAt) { toast(t('pEditLive'), 'bad'); return; }
+  SES.edit = !SES.edit; closePop(); rerender();
+  if (SES.edit && !S.settings.editTip) {
+    S.settings.editTip = true; save('settings');
+    modal({ title: t('edTipT'), body: `<p class="ed-tip">${T('edTip')}</p><p class="muted" style="margin-top:10px">${T('edTip2')}</p>`, foot: `<button class="btn pri" data-close autofocus>${T('gotIt')}</button>` });
+  }
+};
+/* "1:30", "90", "130" (= 1:30) */
+function parseEdTime(v) {
+  v = String(v || '').trim();
+  if (!v) return null;
+  if (/^\d{1,4}$/.test(v)) { if (v.length <= 2) return +v; const sec = +v.slice(-2), min = +v.slice(0, -2); return sec < 60 ? min * 60 + sec : undefined; }
+  const p = parseTime(v);
+  return p == null ? undefined : p;
+}
+function pTimeChange(el) {
+  const ss = S.session, b = pbuild(); if (!ss || !b || !SES.edit) return;
+  const i = +el.dataset.ti, steps = ensureSesSteps(), s = steps && steps[i]; if (!s) return;
+  const v = parseEdTime(el.value);
+  if (v === undefined) { el.classList.add('bad'); toast(t('edBadTime'), 'bad'); return; }
+  const tl = ss.timeline === 1 && hasAlt(b) ? 1 : 0;
+  if (v === timeOf(s, tl)) { el.value = v != null ? fmt(v) : ''; return; }
+  s[tl ? 'alt' : 'time'] = v;
+  const next = steps.slice();
+  if (v != null) {
+    next.splice(i, 1);
+    let j = next.findIndex((x) => { const xt = timeOf(x, tl); return xt != null && xt > v; });
+    if (j < 0) j = next.length;
+    next.splice(j, 0, s);
+  }
+  setSesSteps(next);
+  const y = window.scrollY; rerender(); window.scrollTo(0, y);
+  const k = next.indexOf(s), row = document.getElementById('r' + k);
+  if (row) { row.classList.add('moved'); if (k !== i) scrollToRow(row, true); }
+}
+function pickHTML(f, cur) {
+  const curTier = cur ? cur.tier || (cur.e.tier ? 'I' : '') : '';
+  return CX_KINDS.map((k) => {
+    const items = IDX[f].list.filter((e) => e.k === k); if (!items.length) return '';
+    const btns = [];
+    for (const e of items) for (const tr of e.tier ? ['I', 'II', 'III'] : ['']) {
+      const on = !!cur && cur.e.id === e.id && curTier === tr, base = !tr || tr === 'I';
+      btns.push(`<button class="pk-it${on ? ' on' : ''}" data-e="${esc(e.id)}" data-tier="${tr}" data-q="${esc(norm(e.en + ' ' + e.fr + ' ' + tr))}"${on ? ' aria-current="true" autofocus' : ''}>${S.settings.unitImg ? cxIco(e, '') : ''}<span class="pk-b"><b>${esc(entryName(e) + (tr ? ' ' + tr : ''))}</b><span class="pk-m">${base ? costHTML(cxCost(e.cost)) : ''}${base && e.bt != null ? timeChip(e.bt) : ''}</span></span></button>`);
+    }
+    return `<section class="pk-sec">${secH(t('cx_' + k))}<div class="pk-grid">${btns.join('')}</div></section>`;
+  }).join('');
+}
+ACT.pPick = (el) => {
+  const ss = S.session, b = pbuild(); if (!ss || !b || !SES.edit) return;
+  const i = +el.dataset.i, s = b.steps[i]; if (!s) return;
+  const cur = matchStep(s, b.faction);
+  const m = modal({ title: t('pickTitle'), wide: true, cls: 'pk-modal', body: `<div class="pk-top"><label class="search pk-search">${ic('search')}<input class="inp" type="search" data-filter=".pk-it" placeholder="${T('pickSearch')}" aria-label="${T('pickSearch')}"></label></div><div class="pk-all">${pickHTML(b.faction, cur)}<p class="empty pk-none">${T('cx_none')}</p></div>`,
+    foot: `${b.steps.length > 1 ? `<button class="btn danger" id="pk-del">${ic('trash')}${T('edDelStep')}</button>` : ''}<span class="sp"></span><button class="btn" data-close>${T('cancel')}</button>` });
+  const on = m.el.querySelector('.pk-it.on'); if (on) setTimeout(() => on.scrollIntoView({ block: 'center' }), 40);
+  m.el.addEventListener('click', (e) => {
+    const it = e.target.closest('.pk-it'); if (!it) return;
+    const en = IDX[b.faction].byId[it.dataset.e]; if (!en) return;
+    const steps = ensureSesSteps(), st = steps[i], tier = it.dataset.tier, up = !!tier && tier !== 'I';
+    st.name = en.en + (up ? ' ' + tier : '');
+    st.type = en.k === 'b' && up ? 'upgrade' : KIND_OF[en.k];
+    st.cost = up ? {} : catCost(en); st.bt = up ? null : en.bt ?? null; st.note = '';
+    ss.edited = true; save('session'); m.close();
+    const y = window.scrollY; rerender(); window.scrollTo(0, y);
+    const row = document.getElementById('r' + i); if (row) row.classList.add('moved');
+  });
+  const del = m.el.querySelector('#pk-del');
+  if (del) del.addEventListener('click', () => {
+    const steps = ensureSesSteps(); setSesSteps(steps.filter((_, j) => j !== i));
+    m.close(); toast(t('edStepRemoved'));
+    const y = window.scrollY; rerender(); window.scrollTo(0, y);
+  });
+};
+/* When a match with changed steps ends: update the build, save a copy, or drop the changes.
+   Resolves to null when the player goes back instead. */
+function editsBox(b) {
+  return new Promise((res) => {
+    let done = false;
+    const opt = (v, icon, cls) => `<button class="ed-opt ${cls}" data-v="${v}">${ic(icon)}<span><b>${T('ed' + v)}</b><small>${T('ed' + v + 'Txt')}</small></span></button>`;
+    const m = modal({ title: t('edKeepT'), body: `<p class="muted" style="margin-bottom:14px">${T('edKeepTxt', { n: bname(b) })}</p><div class="ed-opts">${opt('Update', 'check', 'pri')}${opt('Copy', 'copy', '')}${opt('Drop', 'x', '')}</div>`,
+      foot: `<button class="btn" data-close>${T('edBack')}</button>`, onClose: () => { if (!done) res(null); } });
+    m.el.querySelector('.ed-opts').addEventListener('click', (e) => { const x = e.target.closest('[data-v]'); if (!x) return; done = true; m.close(); res(x.dataset.v); });
+  });
+}
+async function resolveEdits() {
+  const ss = S.session; if (!ss || !ss.edited || !ss.steps) return 'none';
+  const b0 = getBuild(ss.buildId); if (!b0) return 'none';
+  const choice = await editsBox(b0);
+  if (!choice) return null;
+  if (choice === 'Update') {
+    const nb = deep(b0); delete nb.builtin; nb.steps = deep(ss.steps); saveBuild(nb); toast(t('edUpdated'));
+  } else if (choice === 'Copy') {
+    const c = deep(b0); delete c.builtin; c.id = uid(); c.name = bname(b0) + ' ' + t('edCopySuffix'); c.created = Date.now(); c.steps = deep(ss.steps);
+    saveBuild(c); toast(t('edCopied', { n: c.name }));
+    if (S.session === ss) ss.buildId = c.id;
+    ss.edited = false; save('session');
+    return 'copy:' + c.id;
+  }
+  ss.edited = false; save('session');
+  return choice.toLowerCase();
+}
+/* After leaving a build whose changes were saved as a copy, show the copy. */
+function afterEdits(r, oldId) {
+  if (typeof r === 'string' && r.startsWith('copy:') && S.route.name === 'build' && S.route.arg === oldId) go('#build-' + r.slice(5));
+  else if (S.route.name === 'build' || S.route.name === 'faction' || S.route.name === 'home') rerender();
+}
 function playerKey(e) {
   if (S.route.name !== 'play' || modalStack.length || e.defaultPrevented) return;
   if (e.key === 'Escape' && $('#pop')) { closePop(); e.preventDefault(); return; }
@@ -3551,6 +3807,7 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-go]')) { e.preventDefault(); go(e.target.dataset.go); return; }
+  if (e.key === 'Enter' && e.target.dataset && e.target.dataset.ti != null) { e.preventDefault(); e.target.blur(); return; }
   playerKey(e);
 });
 document.addEventListener('input', (e) => {
@@ -3563,7 +3820,8 @@ document.addEventListener('input', (e) => {
 });
 document.addEventListener('change', (e) => {
   const el = e.target;
-  if (el.dataset.set != null) onSettingChange(el);
+  if (el.dataset.ti != null) pTimeChange(el);
+  else if (el.dataset.set != null) onSettingChange(el);
   else if (el.tagName === 'SELECT' && (el.dataset.b != null || el.dataset.s != null)) onDraftInput(el);
   else if (el.dataset.s === 'name') autofill(+el.dataset.i, true);
   else if (el.dataset.e != null && (el.tagName === 'SELECT' || el.type === 'datetime-local')) onEntryInput(el, true);
