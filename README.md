@@ -15,7 +15,8 @@ Une petite web app (tout tient dans `index.html`, plus les images et les statist
 - **Page d'une faction** : appuie longuement sur un build puis glisse-le pour changer l'ordre (gardé sur cet appareil). Le crayon à côté de la recherche ouvre le mode modification :
   - à gauche, l'**étoile** met un build en favori : les favoris restent en haut de la liste, séparés des autres builds par une ligne ;
   - la poignée **≡** (à gauche aussi) déplace le build, et toucher le titre le renomme ;
-  - à droite, l'**œil** cache le build (appuie 2 fois). Le bouton œil barré à côté du crayon montre les builds cachés, avec un bouton « Montrer » pour chacun ;
+  - à droite, l'**œil** cache le build (appuie 2 fois). En mode modification, le bouton œil barré à côté du crayon montre les builds cachés, avec un bouton « Montrer » pour chacun ;
+  - sous l'œil, le **X** supprime le build (appuie 2 fois ; « Annuler » le remet). Un build supprimé va dans **Paramètres → Données → Builds supprimés**, d'où tu peux le restaurer ;
   - « Plus récents en premier » remet l'ordre automatique.
 
   Le texte de cette page ne se sélectionne pas.
@@ -103,6 +104,8 @@ Avant d'enregistrer, l'appli affiche un aperçu avec la faction détectée et de
 
 Tout reste **dans ton navigateur** (localStorage) : builds, journal, images, réglages. Rien n'est envoyé ailleurs. Chaque appareil et chaque navigateur a ses propres données. Pour changer d'appareil ou faire une copie : **Paramètres → Données → Exporter une sauvegarde**, puis **Importer une sauvegarde** sur l'autre appareil.
 
+Les builds supprimés restent dans **Paramètres → Données → Builds supprimés** : restaure-les un par un avec « Restaurer », ou tous avec « Tout restaurer ». Un build restauré revient à sa place dans la liste de sa faction.
+
 ### Format JSON
 
 Le format de l'appli (`dow4-build-order`) est décrit en entier dans le prompt IA (bouton **Voir le prompt** dans la fenêtre d'import). Exemple court :
@@ -139,7 +142,8 @@ Projet de fans, sans lien avec Games Workshop, Relic Entertainment, metabot.gg o
 - **Faction page**: long-press a build, then drag it to change the order (kept on this device). The pencil next to the search opens edit mode:
   - on the left, the **star** marks a build as a favourite: favourites stay at the top of the list, with a line between them and the other builds;
   - the **≡** handle (also on the left) moves the build, and tapping the title renames it;
-  - on the right, the **eye** hides the build (tap twice). The crossed-out eye button next to the pencil shows the hidden builds, each with a "Show" button;
+  - on the right, the **eye** hides the build (tap twice). In edit mode, the crossed-out eye button next to the pencil shows the hidden builds, each with a "Show" button;
+  - under the eye, the **X** deletes the build (tap twice; "Undo" puts it back). A deleted build goes to **Settings → Data → Deleted builds**, where you can restore it;
   - "Most recent first" goes back to the automatic order.
 
   Text on this page can't be selected.
@@ -185,6 +189,8 @@ Unit, building and faction pictures are in the `img/` folder (copied from metabo
 ### Data
 
 Everything is stored in your browser (localStorage) and nothing is sent anywhere. Use **Settings → Data → Export backup** to back up your builds or move them to another device.
+
+Deleted builds stay in **Settings → Data → Deleted builds**: restore them one at a time with "Restore", or all at once with "Restore all". A restored build goes back to its place in its faction's list.
 
 ### Credits
 
