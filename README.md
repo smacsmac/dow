@@ -11,7 +11,8 @@ Une petite web app (tout tient dans `index.html`, plus les images et les statist
 ### Ce que fait l'appli
 
 - **Accueil** : les 3 builds joués le plus récemment, puis les 4 factions (Space Marines, Orks, Nécrons, Adeptus Mechanicus).
-- **4 builds par défaut**, un par faction, repris des guides de [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides).
+- **17 builds par défaut** : les 4 guides de [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides) (un par faction) et 13 builds de la communauté [dow4builds.win](https://dow4builds.win/builds), avec leur auteur et un lien vers la page d'origine. Les 4 autres builds de dow4builds.win sont les mêmes guides metabot.gg, donc pas en double.
+- **Page d'une faction** : appuie longuement sur un build puis glisse-le pour changer l'ordre (gardé sur cet appareil). Le bouton crayon à côté de la recherche permet de renommer les builds et de les déplacer avec la poignée ≡ ; « Plus récents en premier » remet l'ordre automatique. Le texte de cette page ne se sélectionne pas.
 - **Ajouter un build** (bouton en haut à droite) :
   - importer un fichier (`.json`, `.txt`, `.md`, sauvegarde de l'appli) ;
   - coller du texte : le format est détecté tout seul (tableau metabot.gg, « Copy as text » de dow4builds.win, liste numérotée ou simple, JSON) ;
@@ -22,7 +23,7 @@ Une petite web app (tout tient dans `index.html`, plus les images et les statist
   - **Chrono** : l'appli suit le temps et considère chaque étape comme faite.
 - Pendant le match, un grand bouton Lancer / Pause / Reprendre qui ne change pas de taille, et en dessous : annuler la dernière étape, recommencer, terminer le match et plein écran.
 - Taille des lignes : bouton **Aa** en match (A− / A+ et « Taille par défaut »), ou dans les paramètres.
-- La flèche ← en haut à gauche du lecteur le quitte sans arrêter le match : une barre en haut des autres pages montre le chrono, avec **Revenir** et un **X** pour fermer le build (appuie 2 fois).
+- La flèche ← (bouton à la couleur du thème, en haut à gauche du lecteur) le quitte sans arrêter le match : une barre en haut des autres pages montre le chrono, avec **Revenir** et un **X** pour fermer le build (appuie 2 fois).
 - **Modifier pendant un match** : le bouton crayon (à droite du son) affiche les temps dans des cases et les unités / bâtiments avec une bordure. Tape un autre temps (par ex. `1:30` ou `130`) et l'ordre du build suit ; touche une unité ou un bâtiment pour en choisir un autre (le coût et le bâtiment de production suivent) ou retirer l'étape. Possible avant de lancer le match, en pause ou après, pas pendant que le chrono tourne. Les changements ne valent que pour ce match : en terminant le match ou en fermant le build, tu choisis de **mettre à jour le build**, de l'**enregistrer comme nouveau build** ou de **ne rien garder**.
 - Sur la page d'un build à deux colonnes de timings (« Revenu de base » / « Avec 2 points + 1 nœud »), une courte explication sous le choix. Son **X** (appuie 2 fois) la masque pour tous les builds ; Paramètres → Suivi en direct la remet.
 - Signal avant chaque étape (bip ou voix), écran gardé allumé pendant le match.
@@ -114,7 +115,7 @@ Le format de l'appli (`dow4-build-order`) est décrit en entier dans le prompt I
 
 ### Crédits
 
-Projet de fans, sans lien avec Games Workshop, Relic Entertainment, metabot.gg ou dow4builds.win. Warhammer 40,000 et Dawn of War sont des marques de leurs propriétaires. Les builds par défaut, les images (© Games Workshop / Relic Entertainment) et les statistiques du Codex (`codex.json`, version du jeu 7037.119288) viennent de [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides) (guides de Dakota Chinnick). Le format texte suit celui de [dow4builds.win](https://dow4builds.win).
+Projet de fans, sans lien avec Games Workshop, Relic Entertainment, metabot.gg ou dow4builds.win. Warhammer 40,000 et Dawn of War sont des marques de leurs propriétaires. Les builds par défaut, les images (© Games Workshop / Relic Entertainment) et les statistiques du Codex (`codex.json`, version du jeu 7037.119288) viennent de [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides) (guides de Dakota Chinnick). Le format texte suit celui de [dow4builds.win](https://dow4builds.win), d'où viennent aussi 13 builds par défaut (auteurs : DoW4Builds, LaNole, guy4546b).
 
 ---
 
@@ -123,10 +124,11 @@ Projet de fans, sans lien avec Games Workshop, Relic Entertainment, metabot.gg o
 ### Features
 
 - **Home**: your 3 most recently played builds, then the 4 factions (Space Marines, Orks, Necrons, Adeptus Mechanicus).
-- **4 default builds**, one per faction, taken from the [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides) guides.
+- **17 default builds**: the 4 [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides) guides (one per faction) and 13 community builds from [dow4builds.win](https://dow4builds.win/builds), with their author and a link to the original page. The 4 other dow4builds.win builds are the same metabot.gg guides, so they are not added twice.
+- **Faction page**: long-press a build, then drag it to change the order (kept on this device). The pencil button next to the search renames builds and moves them with the ≡ handle; "Most recent first" goes back to the automatic order. Text on this page can't be selected.
 - **Add build** (top right): import a file, paste text (metabot.gg tables, dow4builds.win "Copy as text", numbered or plain lists and JSON are detected automatically), type it in, or **copy the AI prompt** to convert a build from any other source with ChatGPT, Claude or Gemini.
 - **Play a build**: the timer waits for **Start match** (or Space) when the game starts. In **Confirm** mode you tick each step and see how early or late you are. In **Timer** mode the app follows the clock and assumes each step is done.
-- During a match: one big Start / Pause / Resume button that keeps its size, with undo, restart, end match and full screen below it. Row size is behind the **Aa** button (A− / A+, "Use as default size"). The ← arrow (top left) leaves the player without stopping the match; the bar shown at the top of other pages has **Return** and an **X** that closes the build (tap it twice).
+- During a match: one big Start / Pause / Resume button that keeps its size, with undo, restart, end match and full screen below it. Row size is behind the **Aa** button (A− / A+, "Use as default size"). The ← arrow (a theme-coloured button, top left) leaves the player without stopping the match; the bar shown at the top of other pages has **Return** and an **X** that closes the build (tap it twice).
 - **Edit during a match**: the pencil button (right of the sound button) puts times in boxes and gives units / buildings a border. Type another time (for example `1:30` or `130`) and the build order follows; tap a unit or building to pick another one (cost and production building follow) or to remove the step. It works before the match starts, while paused or after it, not while the clock runs. Changes are for this match only: when you end the match or close the build, choose **Update the build**, **Save as a new build** or **Keep nothing**.
 - On a build page with two timing columns ("Base income" / "With 2 points + 1 node"), a short explanation sits under the choice. Its **X** (tap twice) hides it for every build; Settings → Live tracking brings it back.
 - Row size can also be set in Settings. There are beep or voice cues before each step, and the screen stays awake during a match.
@@ -163,4 +165,4 @@ Everything is stored in your browser (localStorage) and nothing is sent anywhere
 
 ### Credits
 
-Fan-made, not affiliated with Games Workshop, Relic Entertainment, metabot.gg or dow4builds.win. Warhammer 40,000 and Dawn of War are trademarks of their respective owners. Default builds, pictures (© Games Workshop / Relic Entertainment) and Codex stats (`codex.json`, game build 7037.119288) come from [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides) (guides by Dakota Chinnick). The text format follows [dow4builds.win](https://dow4builds.win).
+Fan-made, not affiliated with Games Workshop, Relic Entertainment, metabot.gg or dow4builds.win. Warhammer 40,000 and Dawn of War are trademarks of their respective owners. Default builds, pictures (© Games Workshop / Relic Entertainment) and Codex stats (`codex.json`, game build 7037.119288) come from [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides) (guides by Dakota Chinnick). The text format follows [dow4builds.win](https://dow4builds.win), which is also where 13 of the default builds come from (authors: DoW4Builds, LaNole, guy4546b).
