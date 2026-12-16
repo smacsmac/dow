@@ -10,9 +10,15 @@ Une petite web app (tout tient dans `index.html`, plus les images et les statist
 
 ### Ce que fait l'appli
 
-- **Accueil** : les 3 builds joués le plus récemment, puis les 4 factions (Space Marines, Orks, Nécrons, Adeptus Mechanicus).
+- **Accueil** : les 3 builds joués le plus récemment, puis les 4 factions (Space Marines, Orks, Nécrons, Adeptus Mechanicus). Glisse un build récent vers la droite pour le retirer de cette liste (il reste dans l'appli ; « Annuler » le remet).
 - **17 builds par défaut** : les 4 guides de [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides) (un par faction) et 13 builds de la communauté [dow4builds.win](https://dow4builds.win/builds), avec leur auteur et un lien vers la page d'origine. Les 4 autres builds de dow4builds.win sont les mêmes guides metabot.gg, donc pas en double.
-- **Page d'une faction** : appuie longuement sur un build puis glisse-le pour changer l'ordre (gardé sur cet appareil). Le bouton crayon à côté de la recherche permet de renommer les builds et de les déplacer avec la poignée ≡ ; « Plus récents en premier » remet l'ordre automatique. Le texte de cette page ne se sélectionne pas.
+- **Page d'une faction** : appuie longuement sur un build puis glisse-le pour changer l'ordre (gardé sur cet appareil). Le crayon à côté de la recherche ouvre le mode modification :
+  - à gauche, l'**étoile** met un build en favori : les favoris restent en haut de la liste, séparés des autres builds par une ligne ;
+  - la poignée **≡** (à gauche aussi) déplace le build, et toucher le titre le renomme ;
+  - à droite, l'**œil** cache le build (appuie 2 fois). Le bouton œil barré à côté du crayon montre les builds cachés, avec un bouton « Montrer » pour chacun ;
+  - « Plus récents en premier » remet l'ordre automatique.
+
+  Le texte de cette page ne se sélectionne pas.
 - **Ajouter un build** (bouton en haut à droite) :
   - importer un fichier (`.json`, `.txt`, `.md`, sauvegarde de l'appli) ;
   - coller du texte : le format est détecté tout seul (tableau metabot.gg, « Copy as text » de dow4builds.win, liste numérotée ou simple, JSON) ;
@@ -49,7 +55,12 @@ Ouvre le site hébergé (`https://…`), puis :
 - **Android, ordinateur (Chrome, Edge)** : **Paramètres → Application → Installer**, ou le menu du navigateur → « Installer l'application ». L'appli s'ouvre alors en plein écran depuis l'écran d'accueil ou le bureau.
 - **iPhone / iPad** : dans Safari, bouton **Partager** → **Sur l'écran d'accueil**.
 - Sans installer : **Paramètres → Application → Plein écran**, le bouton plein écran du lecteur, ou la touche **F** pendant un match.
-- **Boutons d'Android** (Paramètres → Application, sur Android) : garde visibles les boutons du bas (retour, accueil, applis récentes), même en plein écran. Pour l'appli déjà installée, Android ne permet pas de changer ça pendant qu'elle est installée : désinstalle-la puis réinstalle-la après avoir changé l'option (Chrome peut aussi la mettre à jour tout seul après un moment).
+- **Boutons d'Android** (Paramètres → Application, sur Android) : garde visibles les boutons du bas (retour, accueil, applis récentes). L'appli installée garde le mode choisi au moment de l'installation : si elle a été installée en plein écran, Android cache ses boutons (ils ne reviennent qu'en glissant du bas), même avec l'option. Paramètres → Application affiche le mode de l'appli installée et, s'il ne correspond pas à l'option, les étapes :
+  1. désinstalle l'appli (appui long sur son icône → Désinstaller) ;
+  2. ouvre le site dans Chrome, avec l'option activée ;
+  3. Paramètres → Application → Installer.
+
+  Chrome peut aussi mettre l'appli à jour tout seul au bout de quelques jours.
 
 Une fois chargée une première fois, l'appli (et le Codex) s'ouvre aussi sans Internet.
 
@@ -123,9 +134,15 @@ Projet de fans, sans lien avec Games Workshop, Relic Entertainment, metabot.gg o
 
 ### Features
 
-- **Home**: your 3 most recently played builds, then the 4 factions (Space Marines, Orks, Necrons, Adeptus Mechanicus).
+- **Home**: your 3 most recently played builds, then the 4 factions (Space Marines, Orks, Necrons, Adeptus Mechanicus). Swipe a recent build to the right to remove it from that list (it stays in the app; "Undo" puts it back).
 - **17 default builds**: the 4 [metabot.gg](https://metabot.gg/en/dawn-of-war-4/guides) guides (one per faction) and 13 community builds from [dow4builds.win](https://dow4builds.win/builds), with their author and a link to the original page. The 4 other dow4builds.win builds are the same metabot.gg guides, so they are not added twice.
-- **Faction page**: long-press a build, then drag it to change the order (kept on this device). The pencil button next to the search renames builds and moves them with the ≡ handle; "Most recent first" goes back to the automatic order. Text on this page can't be selected.
+- **Faction page**: long-press a build, then drag it to change the order (kept on this device). The pencil next to the search opens edit mode:
+  - on the left, the **star** marks a build as a favourite: favourites stay at the top of the list, with a line between them and the other builds;
+  - the **≡** handle (also on the left) moves the build, and tapping the title renames it;
+  - on the right, the **eye** hides the build (tap twice). The crossed-out eye button next to the pencil shows the hidden builds, each with a "Show" button;
+  - "Most recent first" goes back to the automatic order.
+
+  Text on this page can't be selected.
 - **Add build** (top right): import a file, paste text (metabot.gg tables, dow4builds.win "Copy as text", numbered or plain lists and JSON are detected automatically), type it in, or **copy the AI prompt** to convert a build from any other source with ChatGPT, Claude or Gemini.
 - **Play a build**: the timer waits for **Start match** (or Space) when the game starts. In **Confirm** mode you tick each step and see how early or late you are. In **Timer** mode the app follows the clock and assumes each step is done.
 - During a match: one big Start / Pause / Resume button that keeps its size, with undo, restart, end match and full screen below it. Row size is behind the **Aa** button (A− / A+, "Use as default size"). The ← arrow (a theme-coloured button, top left) leaves the player without stopping the match; the bar shown at the top of other pages has **Return** and an **X** that closes the build (tap it twice).
@@ -153,7 +170,13 @@ You can also just open `index.html` locally. Everything works except share links
 
 On the hosted site: **Settings → App → Install** (Android, Chrome or Edge on a computer), or **Share → Add to Home Screen** in Safari on iPhone / iPad. The app then opens full screen. Without installing, use **Settings → App → Full screen** or the **F** key during a match. Once loaded, the app and the Codex also open without internet.
 
-**Android buttons** (Settings → App, on Android) keeps Android's bottom buttons (back, home, recent apps) visible, even in full screen. An app that is already installed keeps its look until it is installed again (uninstall, change the option, install), or until Chrome updates it by itself.
+**Android buttons** (Settings → App, on Android) keeps Android's bottom buttons (back, home, recent apps) visible. The installed app keeps the mode it was installed with: if it was installed full screen, Android hides its buttons (they only come back when you swipe up from the bottom), even with the option on. Settings → App shows the installed app's mode and, when it doesn't match the option, the steps:
+
+1. Uninstall the app (long-press its icon → Uninstall).
+2. Open the site in Chrome, with the option on.
+3. Settings → App → Install.
+
+Chrome can also update the app by itself after a few days.
 
 ### Images
 
