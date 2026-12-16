@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Cogitator">
 <link rel="manifest" href="manifest.webmanifest">
+<script id="mf">try{var cs=JSON.parse(localStorage.getItem('cog1.settings')||'{}');if(cs&&cs.navBar)document.querySelector('link[rel=manifest]').setAttribute('href','manifest-nav.webmanifest')}catch(e){}</script>
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2 36 11v18L20 38 4 29V11z' fill='%230a0c0f' stroke='%238ecbff' stroke-width='2.5'/%3E%3Ccircle cx='20' cy='20' r='8' fill='none' stroke='%238ecbff' stroke-width='2.5'/%3E%3Cpath d='M20 20V14M20 20l4 3' stroke='%23fff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -709,6 +710,54 @@ body.drag-on .blist .bcard:not(.dragging){transition:transform .16s ease}
 .f-tools .f-edit{margin-left:auto}
 .f-hint{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--ink3);font-size:13px}
 .f-hint .i{width:16px;height:16px;flex:none}
+/* v1.4: theme-coloured icon buttons above the list */
+.f-tbtns{display:flex;gap:8px;margin-left:auto}
+.btn.f-edit,.btn.f-hidt{color:var(--accent);border-color:rgba(var(--accent-rgb),.55);background:rgba(var(--accent-rgb),.1);box-shadow:0 0 14px -4px rgba(var(--accent-rgb),.65)}
+.btn.f-edit .i,.btn.f-hidt .i{filter:drop-shadow(0 0 4px rgba(var(--accent-rgb),.7))}
+.btn.f-edit:hover,.btn.f-hidt:hover{background:rgba(var(--accent-rgb),.2);border-color:var(--accent);color:var(--accent)}
+.btn.f-edit[aria-pressed=true],.btn.f-hidt[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.f-edit[aria-pressed=true] .i,.btn.f-hidt[aria-pressed=true] .i{filter:none}
+.btn.f-hidt{gap:6px;padding:0 12px}
+.btn.f-hidt b{font-family:var(--mono);font-size:13px}
+/* favourites */
+.bl-sep{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:2px 0 -2px;color:var(--ink3);font-family:var(--display);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.bl-sep span{display:inline-flex;align-items:center;gap:6px}
+.bl-sep::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--accent-rgb),.55),rgba(var(--accent-rgb),0))}
+.bl-sep .i{width:14px;height:14px}
+.bl-sep.bl-fav{color:var(--accent)}
+.bl-sep.bl-fav .i{fill:currentColor}
+.bl-sep.bl-hsep{margin:22px 0 12px}
+.fav-i{display:inline-flex;vertical-align:-2px;margin-right:7px;color:var(--accent)}
+.fav-i .i{width:16px;height:16px;fill:currentColor;filter:drop-shadow(0 0 4px rgba(var(--accent-rgb),.7))}
+/* edit mode: star and handle on the left, eye on the right */
+.bcard.bc-ed{grid-template-columns:auto auto minmax(0,1fr) auto}
+.bc-lt{display:flex;flex-direction:column;align-items:center;gap:2px;margin:-4px 0 -4px -6px}
+.bc-lt .btn.icon{width:38px;min-height:38px}
+.btn.bc-star{color:var(--ink3)}
+.btn.bc-star.on{color:var(--accent)}
+.btn.bc-star.on .i{fill:currentColor;filter:drop-shadow(0 0 5px rgba(var(--accent-rgb),.75))}
+.btn.sm.icon.bc-eye{width:auto;min-width:36px;padding:0 8px;gap:6px;white-space:nowrap;color:var(--ink2)}
+.btn.sm.icon.bc-eye .lbl:empty{display:none}
+.btn.sm.icon.bc-eye.arm{color:#fff;background:var(--bad);border-color:var(--bad);padding:0 10px}
+@media(max-width:420px){.bcard.bc-ed{grid-template-columns:auto minmax(0,1fr) auto;gap:10px}.bcard.bc-ed>.em{display:none}}
+/* hidden builds, shown on request */
+.bcard.bc-hid{opacity:.62}
+.bcard.bc-hid:hover{opacity:.9}
+.btn.bc-show{gap:6px;color:var(--accent);border-color:rgba(var(--accent-rgb),.5)}
+/* home: swipe a recent build away */
+.recent{-webkit-user-select:none;user-select:none}
+.sw-wrap{position:relative;border-radius:var(--r2);min-width:0}
+.sw-bg{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 20px;border-radius:var(--r2);border:1px dashed rgba(229,72,77,.55);background:rgba(229,72,77,.1);color:#ff8a8d;font-family:var(--display);font-weight:600;opacity:0;transition:opacity .15s}
+.sw-wrap.sw-on .sw-bg{opacity:1}
+.recent .bcard{touch-action:pan-y}
+.recent .bcard img{-webkit-user-drag:none}
+.bcard.swiping{transition:none!important;z-index:2}
+.bcard.sw-anim{transition:transform .19s ease,opacity .19s ease!important}
+.toast .t-act{margin-left:4px;min-height:30px;padding:0 10px;color:var(--accent)}
+/* Android buttons: state and steps */
+.nb-state small{color:var(--ink2)}
+.nb-steps p{margin:0 0 8px}
+.nb-steps ol{margin:0 0 8px 20px;padding:0;display:flex;flex-direction:column;gap:4px}
 </style>
 </head>
 <body>
@@ -725,7 +774,7 @@ body.drag-on .blist .bcard:not(.dragging){transition:transform .16s ease}
    Cogitator — Dawn of War IV build order tracker
    One self-contained file: open it in a browser or host it on GitHub Pages.
    ===================================================================== */
-const APP = { name: 'Cogitator', version: '1.3.0', ns: 'cog1.' };
+const APP = { name: 'Cogitator', version: '1.4.0', ns: 'cog1.' };
 // Unit, building and faction pictures are loaded from metabot.gg (see the README to use your own).
 const MB = 'https://metabot.gg/web/dawn-of-war-4/';
 
@@ -1082,7 +1131,15 @@ const I18N = {
     tlHelpHide: 'Hide these explanations on every build (tap twice)', tlHelpArm: 'Hide?',
     fEditBtn: 'Rename and reorder builds', fEdMode: 'Edit the list', fEdTxt: 'Tap a title to rename it. Drag ≡ (or long-press a build) to change the order.',
     fRename: 'Build name', fDrag: 'Drag to change the order', fDragHint: 'Long-press a build, then drag it to change the order.',
-    fRenamed: 'Name saved', fOrderSaved: 'Order saved', fOrderDefault: 'Most recent first', fOrderReset: 'Order reset: most recent first', tlHelpHidden: 'Explanations hidden (Settings to show them again)',
+    fRenamed: 'Name saved', fOrderSaved: 'Order saved', fOrderDefault: 'Most recent first', fOrderReset: 'Order reset: most recent first',
+    fFav: 'Add to favourites', fUnfav: 'Remove from favourites', fFavs: 'Favourites', fRest: 'Other builds',
+    fHide: 'Hide this build (tap twice)', fHideArm: 'Hide?', fHidden: 'Build hidden', fShow: 'Show', fShown: 'Build shown again',
+    fHidT: 'Show hidden builds', fHidTOff: 'Stop showing hidden builds', fHiddenH: 'Hidden builds ({n})', nHidden1: '1 hidden', nHidden: '{n} hidden',
+    recHint: 'Swipe a build to the right to take it off this list.', recOff: 'Remove from recent', recRemoved: 'Removed from recent builds', recUndo: 'Undo',
+    s_navMode: 'Installed app', navModeFull: 'full screen (Android buttons hidden)', navModeWin: 'window (Android buttons visible)',
+    nbT: 'Reinstall the app to see the buttons', nbIntro: 'The installed app is still in full screen, so Android hides its buttons. Only installing it again changes that:',
+    nbStep1: 'Uninstall the app (long-press its icon → Uninstall).', nbStep2: 'Open the site in Chrome.', nbStep3: 'Settings → App → Install (or Chrome menu ⋮ → Install app).',
+    nbNote: 'Chrome can also update the app by itself after a few days.', nbToast: 'Android buttons: the installed app is still in full screen. See Settings → App.', tlHelpHidden: 'Explanations hidden (Settings to show them again)',
     s_tlHelp: 'Timing column explanations', s_tlHelpTxt: 'A short explanation under the timing choice on build pages.',
     pMin: 'Leave the player (the match keeps running)', lbClose: 'Close this build (tap twice)', lbArm: 'Close?', buildClosed: 'Build closed', k_spaceKey: 'Space',
     s_navBar: 'Android buttons', s_navBarTxt: 'Keep Android’s bottom buttons (back, home, recent apps) visible, even in full screen.',
@@ -1191,7 +1248,15 @@ const I18N = {
     tlHelpHide: 'Masquer ces explications sur tous les builds (appuie 2 fois)', tlHelpArm: 'Masquer ?',
     fEditBtn: 'Renommer et réordonner les builds', fEdMode: 'Modifier la liste', fEdTxt: 'Touche un titre pour le renommer. Glisse ≡ (ou appuie longuement sur un build) pour changer l\'ordre.',
     fRename: 'Nom du build', fDrag: 'Glisser pour changer l\'ordre', fDragHint: 'Appuie longuement sur un build, puis glisse-le pour changer l\'ordre.',
-    fRenamed: 'Nom enregistré', fOrderSaved: 'Ordre enregistré', fOrderDefault: 'Plus récents en premier', fOrderReset: 'Ordre remis : plus récents en premier', tlHelpHidden: 'Explications masquées (Paramètres pour les remettre)',
+    fRenamed: 'Nom enregistré', fOrderSaved: 'Ordre enregistré', fOrderDefault: 'Plus récents en premier', fOrderReset: 'Ordre remis : plus récents en premier',
+    fFav: 'Ajouter aux favoris', fUnfav: 'Retirer des favoris', fFavs: 'Favoris', fRest: 'Autres builds',
+    fHide: 'Cacher ce build (appuie 2 fois)', fHideArm: 'Cacher ?', fHidden: 'Build caché', fShow: 'Montrer', fShown: 'Build de nouveau visible',
+    fHidT: 'Voir les builds cachés', fHidTOff: 'Ne plus voir les builds cachés', fHiddenH: 'Builds cachés ({n})', nHidden1: '1 caché', nHidden: '{n} cachés',
+    recHint: 'Glisse un build vers la droite pour le retirer de cette liste.', recOff: 'Retirer des récents', recRemoved: 'Retiré des builds récents', recUndo: 'Annuler',
+    s_navMode: 'Appli installée', navModeFull: 'plein écran (boutons d\'Android cachés)', navModeWin: 'fenêtre (boutons d\'Android visibles)',
+    nbT: 'Réinstalle l\'appli pour voir les boutons', nbIntro: 'L\'appli installée est encore en plein écran : Android cache donc ses boutons. Seule une nouvelle installation change ça :',
+    nbStep1: 'Désinstalle l\'appli (appui long sur son icône → Désinstaller).', nbStep2: 'Ouvre le site dans Chrome.', nbStep3: 'Paramètres → Application → Installer (ou menu ⋮ de Chrome → Installer l\'appli).',
+    nbNote: 'Chrome peut aussi mettre l\'appli à jour tout seul au bout de quelques jours.', nbToast: 'Boutons d\'Android : l\'appli installée est encore en plein écran. Voir Paramètres → Application.', tlHelpHidden: 'Explications masquées (Paramètres pour les remettre)',
     s_tlHelp: 'Explications des colonnes de timing', s_tlHelpTxt: 'Une petite explication sous le choix du timing, sur la page des builds.',
     pMin: 'Quitter le lecteur (le match continue)', lbClose: 'Fermer ce build (appuie 2 fois)', lbArm: 'Fermer ?', buildClosed: 'Build fermé', k_spaceKey: 'Espace',
     s_navBar: 'Boutons d\'Android', s_navBarTxt: 'Garde visibles les boutons du bas d\'Android (retour, accueil, applis récentes), même en plein écran.',
@@ -1343,6 +1408,8 @@ const S = {
   images: LS.get('images', {}),
   session: LS.get('session', null),
   order: LS.get('order', {}),
+  favs: LS.get('favs', []),
+  masked: LS.get('masked', []),
   draft: null, entryDraft: null, route: { name: 'home', arg: '' },
 };
 const save = (k) => LS.set(k, S[k]);
@@ -1383,6 +1450,9 @@ function applyTheme(f) {
 
 /* ----- icons (simple line icons drawn for this app) ----- */
 const ICONS = {
+  star: '<path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.5l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/>',
+  eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  eyeOff: '<path d="M3 3l18 18"/><path d="M10.6 5.6A9.7 9.7 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-3 3.6M6.6 6.6C4 8.3 2.5 12 2.5 12S6 18.5 12 18.5c1.8 0 3.3-.5 4.6-1.2"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
   grip: '<path d="M5 9h14M5 15h14"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
   check: '<path d="M4.5 12.5l5 5L19.5 7"/>', back: '<path d="M15 5l-7 7 7 7"/>', next: '<path d="M9 5l7 7-7 7"/>',
@@ -1603,6 +1673,8 @@ function saveBuild(b) {
 function deleteBuild(id) {
   S.builds = S.builds.filter((b) => b.id !== id);
   if (DEFAULT_IDS.includes(id) && !S.hidden.includes(id)) S.hidden.push(id);
+  S.favs = (S.favs || []).filter((x) => x !== id); S.masked = (S.masked || []).filter((x) => x !== id);
+  save('favs'); save('masked');
   delete S.usage[id];
   save('builds'); save('hidden'); save('usage');
 }
@@ -1612,21 +1684,30 @@ function touch(id, played) {
   save('usage');
 }
 const recency = (b) => Math.max(S.usage[b.id] ? S.usage[b.id].last : 0, b.updated || 0);
-function recentBuilds(n) { return allBuilds().slice().sort((a, b) => recency(b) - recency(a)).slice(0, n); }
+const isFav = (id) => (S.favs || []).includes(id);
+const isMasked = (id) => (S.masked || []).includes(id);
+const offRecent = (b) => { const u = S.usage[b.id]; return !!(u && u.off && u.off >= recency(b)); };
+function recentBuilds(n) { return allBuilds().filter((b) => !isMasked(b.id) && !offRecent(b)).sort((a, b) => recency(b) - recency(a)).slice(0, n); }
 const hasAlt = (b) => Array.isArray(b.labels) && b.labels.length > 1 && b.steps.some((s) => s.alt != null);
 const timeOf = (s, tl) => (tl === 1 && s.alt != null ? s.alt : s.time);
 function lastTime(b) { let m = null; for (const s of b.steps) if (s.time != null) m = Math.max(m ?? 0, s.time); return m; }
 const tlLabel = (b, i) => (b.labels && b.labels[i] ? L(b.labels[i]) : t(i ? 'tlSecond' : 'tlFirst'));
 
 /* ----- toasts & dialogs ----- */
-function toast(msg, kind = '') {
+function toast(msg, kind = '', act = null) {
   const box = $('#toasts'); if (!box) return;
   const el = document.createElement('div');
   el.className = 'toast ' + kind;
   el.innerHTML = ic(kind === 'bad' ? 'info' : 'check') + '<span></span>';
   el.lastChild.textContent = msg;
+  if (act) {
+    const b = document.createElement('button');
+    b.className = 'btn ghost sm t-act'; b.textContent = act.label;
+    b.addEventListener('click', () => { act.fn(); el.style.display = 'none'; });
+    el.appendChild(b);
+  }
   box.appendChild(el);
-  setTimeout(() => { el.style.transition = 'opacity .3s'; el.style.opacity = '0'; setTimeout(() => el.remove(), 320); }, kind === 'bad' ? 4200 : 2400);
+  setTimeout(() => { el.style.transition = 'opacity .3s'; el.style.opacity = '0'; setTimeout(() => el.remove(), 320); }, act ? 5000 : kind === 'bad' ? 4200 : 2400);
 }
 let modalStack = [];
 function modal({ title, body = '', foot = '', wide = false, onClose, cls = '' }) {
@@ -2310,7 +2391,8 @@ function route(keep) {
     if (routeKey.startsWith('play-')) leavePlayer();
     if (!/^(edit|new)-/.test(key)) S.draft = null;
     if (key !== 'entry-new') S.entryDraft = null;
-    if (!key.startsWith('faction-')) FED = null;
+    if (!key.startsWith('faction-')) FED = FSH = null;
+    swCancel();
     dragCancel();
   }
   const prevName = S.route ? S.route.name : '';
@@ -2334,13 +2416,15 @@ function route(keep) {
 const rerender = () => route(true);
 
 /* ----- home ----- */
-function bcardHTML(b, ed) {
-  const lt = lastTime(b), id = esc(b.id);
+/* mode: '' (normal), 'edit' (faction page edit mode) or 'hidden' (a hidden build, shown on request) */
+function bcardHTML(b, mode = '') {
+  const lt = lastTime(b), id = esc(b.id), ed = mode === 'edit', hd = mode === 'hidden', fav = isFav(b.id);
   const q = norm([bname(b), b.matchup, b.author, (b.tags || []).join(' '), fname(b.faction), b.steps.map((s) => s.name).join(' ')].join(' '));
-  return `<div class="card bcard${ed ? ' bc-ed' : ''}" ${ed ? '' : `data-go="#build-${id}" tabindex="0" role="link" `}data-id="${id}" data-q="${esc(q)}" style="${fstyle(b.faction)}">
+  return `<div class="card bcard${ed ? ' bc-ed' : ''}${hd ? ' bc-hid' : ''}${fav ? ' fav' : ''}" ${ed ? '' : `data-go="#build-${id}" tabindex="0" role="link" `}data-id="${id}" data-fav="${fav ? 1 : 0}" data-q="${esc(q)}" style="${fstyle(b.faction)}">
+    ${ed ? `<div class="bc-lt"><button class="btn ghost icon bc-star${fav ? ' on' : ''}" data-act="fFav" data-id="${id}" aria-pressed="${fav}" title="${T(fav ? 'fUnfav' : 'fFav')}" aria-label="${T(fav ? 'fUnfav' : 'fFav')}">${ic('star')}</button><button class="btn ghost icon bc-grip" data-grip title="${T('fDrag')}" aria-label="${T('fDrag')}">${ic('grip')}</button></div>` : ''}
     ${embHTML(b.faction, 'em')}
-    <div>${ed ? `<input class="inp bc-name" data-rn="${id}" value="${esc(bname(b))}" maxlength="120" enterkeyhint="done" aria-label="${T('fRename')}">` : `<h3>${esc(bname(b))}</h3>`}<div class="meta"><span class="fac">${esc(fname(b.faction))}</span>${b.matchup ? `<span>${esc(b.matchup)}</span>` : ''}<span>${T('nSteps', { n: b.steps.length })}</span>${lt ? `<span>${T('untilT', { t: fmt(lt) })}</span>` : ''}</div></div>
-    ${ed ? `<button class="btn ghost icon bc-grip" data-grip title="${T('fDrag')}" aria-label="${T('fDrag')}">${ic('grip')}</button>` : `<button class="btn pri icon" data-act="play" data-id="${id}" title="${T('playBuild')}" aria-label="${T('playBuild')}">${ic('play')}</button>`}
+    <div>${ed ? `<input class="inp bc-name" data-rn="${id}" value="${esc(bname(b))}" maxlength="120" enterkeyhint="done" aria-label="${T('fRename')}">` : `<h3>${fav && !hd ? `<span class="fav-i" title="${T('fFavs')}">${ic('star')}</span>` : ''}${esc(bname(b))}</h3>`}<div class="meta"><span class="fac">${esc(fname(b.faction))}</span>${b.matchup ? `<span>${esc(b.matchup)}</span>` : ''}<span>${T('nSteps', { n: b.steps.length })}</span>${lt ? `<span>${T('untilT', { t: fmt(lt) })}</span>` : ''}</div></div>
+    ${hd ? `<button class="btn sm bc-show" data-act="fUnhide" data-id="${id}" title="${T('fShow')}" aria-label="${T('fShow')}">${ic('eye')}<span>${T('fShow')}</span></button>` : ed ? `<button class="btn ghost sm icon bc-eye" data-act="fHide" data-id="${id}" title="${T('fHide')}" aria-label="${T('fHide')}">${ic('eye')}<span class="lbl"></span></button>` : `<button class="btn pri icon" data-act="play" data-id="${id}" title="${T('playBuild')}" aria-label="${T('playBuild')}">${ic('play')}</button>`}
   </div>`;
 }
 function tileHTML(f, count) {
@@ -2353,9 +2437,9 @@ function tileHTML(f, count) {
 const footHTML = () => `<footer class="foot"><span>${APP.name} v${APP.version}</span><span>${T('fanMade')} <a href="https://metabot.gg/en/dawn-of-war-4/guides" target="_blank" rel="noopener">metabot.gg</a></span><a href="#prefs">${T('settings')}</a></footer>`;
 function vHome() {
   const counts = {};
-  for (const b of allBuilds()) counts[b.faction] = (counts[b.faction] || 0) + 1;
+  for (const b of allBuilds()) if (!isMasked(b.id)) counts[b.faction] = (counts[b.faction] || 0) + 1;
   const rec = recentBuilds(3);
-  return { html: `<section class="sec">${secH(t('recent'))}${rec.length ? `<div class="recent">${rec.map(bcardHTML).join('')}</div>` : `<div class="empty">${T('noRecent')}</div>`}</section>
+  return { html: `<section class="sec">${secH(t('recent'))}${rec.length ? `<div class="recent">${rec.map((b) => `<div class="sw-wrap"><div class="sw-bg" aria-hidden="true">${ic('x')}<span>${T('recOff')}</span></div>${bcardHTML(b)}</div>`).join('')}</div><p class="f-hint">${ic('next')}${T('recHint')}</p>` : `<div class="empty">${T('noRecent')}</div>`}</section>
     <section class="sec">${secH(t('factions'))}<div class="tiles">${FIDS.map((f) => tileHTML(f, counts[f] || 0)).join('')}</div></section>
     ${footHTML()}` };
 }
@@ -2364,35 +2448,61 @@ function vHome() {
 /* Builds of a faction: the order the player chose (S.order), with builds
    that are not in it yet (new ones) first, most recent first. */
 let FED = null; // the faction whose list is in rename / reorder mode
-function factionList(f) {
-  const ord = (S.order && S.order[f]) || [];
-  return allBuilds().filter((b) => b.faction === f).sort((a, z) => {
+let FSH = null; // the faction whose hidden builds are shown
+/* which: 'shown' (favourites first, then the others) or 'hidden' */
+function factionList(f, which = 'shown') {
+  const ord = (S.order && S.order[f]) || [], hid = which === 'hidden';
+  const list = allBuilds().filter((b) => b.faction === f && isMasked(b.id) === hid).sort((a, z) => {
     const pa = ord.indexOf(a.id), pz = ord.indexOf(z.id);
     if (pa < 0 && pz < 0) return recency(z) - recency(a);
     if (pa < 0) return -1;
     if (pz < 0) return 1;
     return pa - pz;
   });
+  return hid ? list : [...list.filter((b) => isFav(b.id)), ...list.filter((b) => !isFav(b.id))];
 }
 function vFaction(f) {
   if (!FACTIONS[f]) return { redirect: '#home' };
   if (FED && FED !== f) FED = null;
-  const list = factionList(f), ed = FED === f && list.length > 0;
-  const own = !!(S.order[f] && S.order[f].length);
+  if (FSH && FSH !== f) FSH = null;
+  const list = factionList(f), hid = factionList(f, 'hidden'), any = list.length + hid.length > 0;
+  const ed = FED === f && any, showH = FSH === f && hid.length > 0;
+  const own = !!(S.order[f] && S.order[f].length), favN = list.filter((b) => isFav(b.id)).length;
+  const sep = (cls, txt) => `<div class="bl-sep ${cls}" aria-hidden="true"><span>${txt}</span></div>`;
+  const cards = list.map((b, i) => (favN && i === 0 ? sep('bl-fav', ic('star') + T('fFavs')) : '') + (favN && i === favN ? sep('', T('fRest')) : '') + bcardHTML(b, ed ? 'edit' : '')).join('');
+  const sub = nBuilds(list.length) + (hid.length ? ' · ' + t(hid.length === 1 ? 'nHidden1' : 'nHidden', { n: hid.length }) : '');
   return { f, title: fname(f), html: `<div class="fpage${ed ? ' f-editing' : ''}"><nav class="crumbs"><a href="#home">${ic('back')}${T('home')}</a></nav>
-    <div class="fhead">${facPicButton(f)}<div><h1 class="h1">${esc(fname(f))}</h1><p class="sub">${esc(nBuilds(list.length))}</p></div><span class="sp"></span>
+    <div class="fhead">${facPicButton(f)}<div><h1 class="h1">${esc(fname(f))}</h1><p class="sub">${esc(sub)}</p></div><span class="sp"></span>
       <div class="fh-acts"><a class="btn" href="#codex-${f}">${ic('codex')}${T('codex')}</a><button class="btn" data-act="add" data-f="${f}">${ic('upload')}${T('importShort')}</button><button class="btn pri" data-act="newBuild" data-f="${f}">${ic('plus')}${T('newBuild')}</button></div></div>
-    ${list.length && !ed ? `<div class="toolbar f-tools">${list.length > 4 ? `<label class="search">${ic('search')}<input class="inp" type="search" data-filter=".blist .bcard" placeholder="${T('searchBuilds')}" aria-label="${T('searchBuilds')}"></label>` : ''}<button class="btn f-edit${list.length > 4 ? ' icon' : ''}" data-act="fEdit" data-f="${f}" aria-pressed="false" title="${T('fEditBtn')}" aria-label="${T('fEditBtn')}">${ic('edit')}${list.length > 4 ? '' : `<span>${T('fEdMode')}</span>`}</button></div>` : ''}
+    ${any ? `<div class="toolbar f-tools">${!ed && list.length > 4 ? `<label class="search">${ic('search')}<input class="inp" type="search" data-filter=".blist .bcard" placeholder="${T('searchBuilds')}" aria-label="${T('searchBuilds')}"></label>` : ''}<span class="f-tbtns">${hid.length ? `<button class="btn f-hidt" data-act="fShowHid" data-f="${f}" aria-pressed="${showH}" title="${T(showH ? 'fHidTOff' : 'fHidT')}" aria-label="${T(showH ? 'fHidTOff' : 'fHidT')}">${ic('eyeOff')}<b>${hid.length}</b></button>` : ''}<button class="btn icon f-edit" data-act="fEdit" data-f="${f}" aria-pressed="${ed}" title="${T(ed ? 'edDone' : 'fEditBtn')}" aria-label="${T(ed ? 'edDone' : 'fEditBtn')}">${ic(ed ? 'check' : 'edit')}</button></span></div>` : ''}
     ${ed ? `<div class="f-edbar">${ic('edit')}<div><b>${T('fEdMode')}</b><span>${T('fEdTxt')}</span></div><div class="f-edacts">${own ? `<button class="btn ghost sm" data-act="fOrderReset" data-f="${f}">${T('fOrderDefault')}</button>` : ''}<button class="btn pri sm" data-act="fEdit" data-f="${f}">${ic('check')}${T('edDone')}</button></div></div>` : ''}
-    ${list.length ? `<div class="blist" id="blist" data-f="${f}">${list.map((b) => bcardHTML(b, ed)).join('')}</div>${!ed && list.length > 1 ? `<p class="f-hint">${ic('grip')}${T('fDragHint')}</p>` : ''}` : `<div class="empty">${T('noBuilds')}</div>`}</div>` };
+    ${list.length ? `<div class="blist" id="blist" data-f="${f}">${cards}</div>${!ed && list.length > 1 ? `<p class="f-hint">${ic('grip')}${T('fDragHint')}</p>` : ''}` : `<div class="empty">${T('noBuilds')}</div>`}
+    ${showH ? `${sep('bl-hsep', ic('eyeOff') + T('fHiddenH', { n: hid.length }))}<div class="blist bl-hidden">${hid.map((b) => bcardHTML(b, 'hidden')).join('')}</div>` : ''}</div>` };
 }
+ACT.fFav = (el) => {
+  const id = el.dataset.id, on = isFav(id);
+  S.favs = on ? S.favs.filter((x) => x !== id) : S.favs.concat(id); save('favs');
+  rerender();
+};
+ACT.fHide = (el) => twice(el, t('fHideArm'), () => {
+  const id = el.dataset.id, b = getBuild(id); if (!b) return;
+  freezeOrder(b.faction);
+  S.masked = S.masked.filter((x) => x !== id).concat(id); save('masked');
+  toast(t('fHidden') + ' · ' + bname(b), '', { label: t('recUndo'), fn: () => { S.masked = S.masked.filter((x) => x !== id); save('masked'); rerender(); } });
+  rerender();
+});
+ACT.fUnhide = (el) => {
+  const id = el.dataset.id; S.masked = S.masked.filter((x) => x !== id); save('masked');
+  toast(t('fShown')); rerender();
+};
+ACT.fShowHid = (el) => { FSH = FSH === el.dataset.f ? null : el.dataset.f; rerender(); };
 ACT.fEdit = (el) => {
   const a = document.activeElement; if (a && a.dataset && a.dataset.rn != null) fRename(a);
   FED = FED === el.dataset.f ? null : el.dataset.f; rerender();
 };
 ACT.fOrderReset = (el) => { delete S.order[el.dataset.f]; save('order'); toast(t('fOrderReset')); rerender(); };
 /* keep what the player sees: write the current order down before a rename */
-function freezeOrder(f) { S.order[f] = factionList(f).map((b) => b.id); save('order'); }
+function freezeOrder(f) { S.order[f] = [...factionList(f), ...factionList(f, 'hidden')].map((b) => b.id); save('order'); }
 function fRename(el) {
   const id = el.dataset.rn, b = getBuild(id); if (!b) return;
   const v = el.value.replace(/\s+/g, ' ').trim();
@@ -2408,7 +2518,7 @@ function fRename(el) {
 const DRAG = { t: 0, st: null, on: false, el: null, tx: 0, ty: 0, x: 0, y: 0, gx: 0, gy: 0, raf: 0, dropped: 0 };
 function dragDown(e) {
   if (e.button > 0 || DRAG.st) return;
-  const card = e.target.closest && e.target.closest('.fpage .blist .bcard'); if (!card) return;
+  const card = e.target.closest && e.target.closest('.fpage #blist .bcard'); if (!card) return;
   const grip = e.target.closest('[data-grip]');
   if (!grip && e.target.closest('input,button,a,select,textarea,label')) return;
   const r = card.getBoundingClientRect();
@@ -2439,7 +2549,7 @@ const layRect = (c, lr) => { const x = lr.left + c.offsetLeft, y = lr.top + c.of
 function dragPlace() {
   const card = DRAG.el; if (!card) return;
   const list = card.parentNode, lr = list.getBoundingClientRect();
-  const sibs = [...list.children].filter((c) => c !== card && c.classList.contains('bcard') && !c.hidden);
+  const sibs = [...list.children].filter((c) => c !== card && c.classList.contains('bcard') && !c.hidden && c.dataset.fav === card.dataset.fav);
   const c0 = layRect(card, lr), px = DRAG.x, py = DRAG.y;
   for (const s of sibs) {
     const r = layRect(s, lr);
@@ -2498,15 +2608,66 @@ function dragCancel() {
   document.body.classList.remove('drag-on');
   Object.assign(DRAG, { t: 0, st: null, on: false, el: null, raf: 0, tx: 0, ty: 0 });
 }
+/* ----- home: swipe a recent build to the right to take it off the recent list ----- */
+const SW = { st: null, on: false, dropped: 0 };
+function swDown(e) {
+  if (e.button > 0 || SW.st) return;
+  const card = e.target.closest && e.target.closest('.recent .bcard'); if (!card) return;
+  if (e.target.closest('button,a,input')) return;
+  SW.st = { id: e.pointerId, x: e.clientX, y: e.clientY, card, dx: 0 };
+}
+function swMove(e) {
+  const st = SW.st; if (!st || e.pointerId !== st.id) return;
+  const dx = e.clientX - st.x, dy = e.clientY - st.y;
+  if (!SW.on) {
+    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { swCancel(); return; }
+    if (!(dx > 12 && dx > Math.abs(dy) * 1.3)) return;
+    SW.on = true; st.card.classList.add('swiping'); st.card.parentNode.classList.add('sw-on');
+    try { st.card.setPointerCapture(st.id); } catch (err) { /* ignore */ }
+  }
+  st.dx = Math.max(0, dx);
+  st.card.style.transform = `translateX(${st.dx}px)`;
+  st.card.style.opacity = String(Math.max(0.3, 1 - st.dx / (st.card.offsetWidth * 1.3)));
+}
+function swUp(e) {
+  const st = SW.st; if (!st || (e && e.pointerId !== st.id)) return;
+  if (SW.on) {
+    SW.dropped = Date.now();
+    const card = st.card, w = card.offsetWidth, id = card.dataset.id;
+    card.classList.remove('swiping');
+    if (e && e.type === 'pointerup' && st.dx > w * 0.35) {
+      card.classList.add('sw-anim'); card.style.transform = `translateX(${w + 40}px)`; card.style.opacity = '0';
+      setTimeout(() => dismissRecent(id), 190);
+    } else {
+      card.classList.add('sw-anim'); card.style.transform = ''; card.style.opacity = '';
+      setTimeout(() => { card.classList.remove('sw-anim'); if (card.parentNode) card.parentNode.classList.remove('sw-on'); }, 220);
+    }
+  }
+  SW.st = null; SW.on = false;
+}
+function swCancel() {
+  const st = SW.st;
+  if (st && SW.on) { st.card.classList.remove('swiping'); st.card.style.transform = ''; st.card.style.opacity = ''; if (st.card.parentNode) st.card.parentNode.classList.remove('sw-on'); }
+  SW.st = null; SW.on = false;
+}
+function dismissRecent(id) {
+  const u = S.usage[id] || (S.usage[id] = { last: 0, plays: 0 });
+  u.off = Date.now(); save('usage');
+  if (S.route.name === 'home') rerender();
+  toast(t('recRemoved'), '', { label: t('recUndo'), fn: () => { const v = S.usage[id]; if (v) delete v.off; save('usage'); if (S.route.name === 'home') rerender(); } });
+}
+
 /* keyboard: arrow keys on a ≡ handle move its build */
 function gripKey(e) {
   const g = e.target.closest && e.target.closest('[data-grip]'); if (!g || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return false;
   e.preventDefault();
   const card = g.closest('.bcard'), list = card.parentNode, f = list.dataset.f;
-  if (e.key === 'ArrowUp' && card.previousElementSibling) list.insertBefore(card, card.previousElementSibling);
-  else if (e.key === 'ArrowDown' && card.nextElementSibling) list.insertBefore(card.nextElementSibling, card);
+  const same = (c) => c && c.classList.contains('bcard') && c.dataset.fav === card.dataset.fav;
+  if (e.key === 'ArrowUp' && same(card.previousElementSibling)) list.insertBefore(card, card.previousElementSibling);
+  else if (e.key === 'ArrowDown' && same(card.nextElementSibling)) list.insertBefore(card.nextElementSibling, card);
   else return true;
-  S.order[f] = [...list.querySelectorAll('.bcard')].map((c) => c.dataset.id); save('order');
+  const ids = [...list.querySelectorAll('.bcard')].map((c) => c.dataset.id);
+  S.order[f] = ids.concat((S.order[f] || []).filter((id) => !ids.includes(id))); save('order');
   g.focus();
   return true;
 }
@@ -3025,7 +3186,7 @@ function onSettingChange(el) {
   if (el.type === 'checkbox') {
     S.settings[k] = el.checked; save('settings');
     if (k === 'remoteImg') badImg.clear();
-    if (k === 'navBar') setManifest();
+    if (k === 'navBar') { setManifest(); navBarChanged(); }
     rerender();
   } else if (el.type === 'color') { S.settings[k] = el.value; save('settings'); rerender(); }
 }
@@ -3336,6 +3497,17 @@ function setManifest() {
   if (l && l.getAttribute('href') !== want) l.setAttribute('href', want);
 }
 setManifest();
+/* the installed app keeps the look it was installed with: say so, with the steps */
+const nbStepsHTML = () => `<p>${T('nbIntro')}</p><ol><li>${T('nbStep1')}</li><li>${T('nbStep2')}</li><li>${T('nbStep3')}</li></ol><p class="muted">${T('nbNote')}</p>`;
+function navBarChanged() {
+  if (!isAndroid()) return;
+  if (S.settings.navBar && installedMode() === 'fullscreen') {
+    modal({ title: t('nbT'), body: `<div class="nb-steps">${nbStepsHTML()}</div>`, foot: `<button class="btn pri" data-close>${T('gotIt')}</button>` });
+  } else if (HOSTED && !standalone()) {
+    /* in Chrome: reload so that installing now uses the right manifest */
+    setTimeout(() => location.reload(), 350);
+  }
+}
 const installedMode = () => (fsEl() ? '' : !window.matchMedia ? '' : matchMedia('(display-mode: fullscreen)').matches ? 'fullscreen' : matchMedia('(display-mode: standalone)').matches ? 'standalone' : '');
 const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 let installEvt = null;
@@ -3478,7 +3650,9 @@ function appCardHTML(card, row, trow) {
     `<div class="set-row"><div class="txt"><b>${T('s_install')}</b><small>${T('s_installTxt')}</small></div><div class="set-ctl">${inst}</div></div>`,
     row(t('s_full'), t('s_fullTxt'), fs),
     isAndroid() ? trow('navBar', t('s_navBar'), t('s_navBarTxt')) : '',
-    isAndroid() && ((S.settings.navBar && installedMode() === 'fullscreen') || (!S.settings.navBar && installedMode() === 'standalone')) ? `<div class="set-row"><p class="p-notice">${T('navBarReinstall')}</p></div>` : '',
+    isAndroid() && installedMode() ? `<div class="set-row nb-state"><small>${T('s_navMode')} : <b>${T(installedMode() === 'fullscreen' ? 'navModeFull' : 'navModeWin')}</b></small></div>` : '',
+    isAndroid() && S.settings.navBar && installedMode() === 'fullscreen' ? `<div class="set-row"><div class="p-notice nb-steps">${nbStepsHTML()}</div></div>` : '',
+    isAndroid() && !S.settings.navBar && installedMode() === 'standalone' ? `<div class="set-row"><p class="p-notice">${T('navBarReinstall')}</p></div>` : '',
     `<div class="set-row off-row"><div class="txt"><b>${T('s_offline')}</b><small>${T('s_offlineTxt', { n, mb: mbTxt(IMG_MB) })}</small><div class="off-state" id="off-state" aria-live="polite">${offlineStateHTML()}</div></div>
       <div class="set-ctl">${cacheOK() ? `<button class="btn" data-act="offDl" id="off-dl">${ic('cloud')}${T('offDl', { mb: mbTxt(IMG_MB) })}</button><button class="btn ghost danger" data-act="offDel" id="off-del" hidden>${ic('trash')}${T('offDel')}</button>` : ''}</div></div>`,
   ].join(''));
@@ -3983,7 +4157,11 @@ function playerKey(e) {
    Start-up & event wiring
    ===================================================================== */
 /* a long-press drag ends with a click: it must not open the build */
-document.addEventListener('click', (e) => { if (Date.now() - DRAG.dropped < 300) { e.stopPropagation(); e.preventDefault(); } }, true);
+document.addEventListener('click', (e) => { if (Date.now() - Math.max(DRAG.dropped, SW.dropped) < 300) { e.stopPropagation(); e.preventDefault(); } }, true);
+document.addEventListener('pointerdown', swDown);
+document.addEventListener('pointermove', swMove);
+document.addEventListener('pointerup', swUp);
+document.addEventListener('pointercancel', swUp);
 document.addEventListener('pointerdown', dragDown);
 document.addEventListener('pointermove', dragMove);
 document.addEventListener('pointerup', dragUp);
@@ -4038,6 +4216,8 @@ if (!Array.isArray(S.builds)) S.builds = [];
 S.builds = S.builds.filter((b) => isObj(b) && b.id && Array.isArray(b.steps));
 if (!Array.isArray(S.hidden)) S.hidden = [];
 if (!isObj(S.order)) S.order = {};
+if (!Array.isArray(S.favs)) S.favs = [];
+if (!Array.isArray(S.masked)) S.masked = [];
 if (!isObj(S.usage)) S.usage = {};
 if (!isObj(S.images)) S.images = {};
 S.journal = Array.isArray(S.journal) ? S.journal.filter(isObj).map(sanitizeEntry) : [];
@@ -4045,6 +4225,8 @@ if (!isObj(S.session) || !getBuild(S.session.buildId)) S.session = null;
 S.settings.size = clamp(+S.settings.size || 0, 0, SIZES.length - 1);
 route();
 if (!storageOK) setTimeout(() => toast(t('storageOff'), 'bad'), 800);
+/* Android buttons asked for, but the installed app still runs full screen */
+if (isAndroid() && S.settings.navBar && installedMode() === 'fullscreen') setTimeout(() => toast(t('nbToast'), 'bad'), 1500);
 window.COG = { S, parseAny, toText, toJSONBuild, aiPrompt, matchItem, go };
 }
 </script>
